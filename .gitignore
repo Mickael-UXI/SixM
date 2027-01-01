@@ -1,0 +1,22 @@
+# Credenciais e bancos criados localmente
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite*
+*.db
+*.db-*
+**/.dados/
+**/dados/
+node_modules/
+.next/
+dist/
+coverage/
+*.log
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+__pycache__/
+provas-*/
