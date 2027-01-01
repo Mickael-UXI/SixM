@@ -1,0 +1,4 @@
+interface:
+  display_name: "SixM V4 · Ultimate Studio"
+  short_description: "Crie, personalize e teste sites e aplicações"
+  default_prompt: "Use $sixm-v4 para criar um site responsivo para meu projeto, personalizar o design e testar a ação principal."

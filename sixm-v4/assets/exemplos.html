@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemplos de animação e 3D</title>
+<meta name="description" content="19 receitas de animação e 3D rodando, com o código em references.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M4 0l4 4-4 4-4-4z' fill='%237023f6'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:2rem 1rem;background:#07060a;color:#f4f2f8;font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:72rem;margin:0 auto}
+h2{margin:2.5rem 0 1rem}
+a{color:#c9a8ff}
+.list{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+figure{margin:0;min-width:0;border:1px solid #2a2440;border-radius:1rem;overflow:clip}
+iframe{display:block;width:100%;height:18rem;border:0}
+figcaption{padding:.75rem 1rem;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>Exemplos</h1>
+<p>Cada quadro roda o código da receita de mesmo nome. São 19, todos sem internet.</p>
+<h2>Animações</h2>
+<div class="list">
+<figure><iframe loading="lazy" title="Título que entra em foco" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Título que entra em foco&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+h1 { font-size: 2.2rem; text-align: center; }
+.word { display: inline-block; animation: focus-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes focus-in { from { opacity: 0; filter: blur(14px); translate: 0 0.35em; } }
+&lt;/style>&lt;h1 id=&quot;title&quot; aria-label=&quot;Feito para aparecer&quot;>Feito para aparecer&lt;/h1>
+&lt;script>const title = document.getElementById('title');
+const words = title.textContent.split(' ').map((text, index) => {
+  const word = document.createElement('span');
+  word.className = 'word';
+  word.textContent = text;
+  word.setAttribute('aria-hidden', 'true');
+  word.style.animationDelay = `${index * 0.12}s`;
+  return word;
+});
+title.replaceChildren(...words.flatMap((word) => [word, ' ']));
+&lt;/script>"></iframe><figcaption>Título que entra em foco</figcaption></figure>
+<figure><iframe loading="lazy" title="Aparecer ao rolar" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Aparecer ao rolar&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: block; padding: 1rem; }
+.hint { height: 11rem; opacity: 0.7; text-align: center; }
+.item { margin-bottom: 1rem; padding: 1.5rem; border-radius: 1rem; background: #1c1330; }
+.js .item { opacity: 0; translate: 0 28px; transition: opacity 0.6s, translate 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.js .item.in { opacity: 1; translate: 0; }
+&lt;/style>&lt;p class=&quot;hint&quot;>Role aqui dentro&lt;/p>
+&lt;div class=&quot;item&quot;>Primeiro&lt;/div>
+&lt;div class=&quot;item&quot;>Segundo&lt;/div>
+&lt;div class=&quot;item&quot;>Terceiro&lt;/div>
+&lt;div class=&quot;item&quot;>Quarto&lt;/div>
+&lt;script>document.documentElement.classList.add('js');
+const seen = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in');
+      seen.unobserve(entry.target);
+    }
+  },
+  { threshold: 0.2 },
+);
+for (const item of document.querySelectorAll('.item')) seen.observe(item);
+&lt;/script>"></iframe><figcaption>Aparecer ao rolar</figcaption></figure>
+<figure><iframe loading="lazy" title="Texto com brilho" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Texto com brilho&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.shine {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(100deg, #fff 20%, var(--accent-glow, #ab7aff) 50%, #fff 80%) 0 0 / 220% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: shine 3.5s linear infinite;
+}
+@keyframes shine { to { background-position: -220% 0; } }
+&lt;/style>&lt;p class=&quot;shine&quot;>Oferta de lançamento&lt;/p>
+&lt;script>&lt;/script>"></iframe><figcaption>Texto com brilho</figcaption></figure>
+<figure><iframe loading="lazy" title="Borda de luz girando" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Borda de luz girando&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@property --angle { syntax: &quot;&lt;angle>&quot;; initial-value: 0deg; inherits: false; }
+.ring {
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  padding: 2rem 2.5rem;
+  background:
+    linear-gradient(#140c26, #140c26) padding-box,
+    conic-gradient(from var(--angle), var(--accent, #7023f6), #fff, var(--accent, #7023f6) 30%, var(--accent, #7023f6)) border-box;
+  animation: turn 4s linear infinite;
+}
+@keyframes turn { to { --angle: 360deg; } }
+&lt;/style>&lt;div class=&quot;ring&quot;>Plano em destaque&lt;/div>
+&lt;script>&lt;/script>"></iframe><figcaption>Borda de luz girando</figcaption></figure>
+<figure><iframe loading="lazy" title="Brilho que segue o ponteiro" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Brilho que segue o ponteiro&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.spot {
+  width: 16rem;
+  padding: 3.5rem 1rem;
+  text-align: center;
+  border: 1px solid #2c2246;
+  border-radius: 1rem;
+  background:
+    radial-gradient(12rem circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--accent-glow, #ab7aff) 35%, transparent), transparent 70%),
+    #140c26;
+}
+&lt;/style>&lt;div class=&quot;spot&quot;>Passe o mouse aqui&lt;/div>
+&lt;script>const card = document.querySelector('.spot');
+card.addEventListener('pointermove', (event) => {
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--x', `${event.clientX - box.left}px`);
+  card.style.setProperty('--y', `${event.clientY - box.top}px`);
+});
+&lt;/script>"></iframe><figcaption>Brilho que segue o ponteiro</figcaption></figure>
+<figure><iframe loading="lazy" title="Cartão que inclina" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Cartão que inclina&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.tilt {
+  padding: 3.5rem 2.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(140deg, var(--accent, #7023f6), var(--accent-deep, #5509d7));
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out;
+}
+&lt;/style>&lt;div class=&quot;tilt&quot;>Passe o mouse aqui&lt;/div>
+&lt;script>const card = document.querySelector('.tilt');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const rest = () => { for (const name of ['--rx', '--ry']) card.style.removeProperty(name); };
+card.addEventListener('pointermove', (event) => {
+  if (calm.matches || event.pointerType !== 'mouse') return;
+  const box = card.getBoundingClientRect();
+  card.style.setProperty('--rx', `${(0.5 - (event.clientY - box.top) / box.height) * 14}deg`);
+  card.style.setProperty('--ry', `${((event.clientX - box.left) / box.width - 0.5) * 14}deg`);
+});
+card.addEventListener('pointerleave', rest);
+calm.addEventListener('change', rest);
+&lt;/script>"></iframe><figcaption>Cartão que inclina</figcaption></figure>
+<figure><iframe loading="lazy" title="Flutuar e pulsar" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Flutuar e pulsar&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; }
+.float { font-size: 4rem; color: var(--accent-glow, #ab7aff); animation: float 5s ease-in-out infinite; }
+@keyframes float { 50% { translate: 0 -14px; rotate: 8deg; } }
+.live { display: flex; align-items: center; gap: 0.6rem; }
+.live i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #5fe6a0; animation: ping 1.8s ease-out infinite; }
+@keyframes ping { from { box-shadow: 0 0 0 0 #5fe6a0aa; } 80%, to { box-shadow: 0 0 0 0.7rem #5fe6a000; } }
+&lt;/style>&lt;div class=&quot;float&quot;>✦&lt;/div>
+&lt;p class=&quot;live&quot;>&lt;i>&lt;/i> Aberto agora&lt;/p>
+&lt;script>&lt;/script>"></iframe><figcaption>Flutuar e pulsar</figcaption></figure>
+<figure><iframe loading="lazy" title="Linha que se desenha" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Linha que se desenha&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+svg { width: min(100%, 300px); }
+path {
+  stroke: var(--accent-glow, #ab7aff);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 2.4s ease-in-out both;
+}
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+&lt;/style>&lt;svg viewBox=&quot;0 0 300 100&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot;>
+  &lt;path pathLength=&quot;1&quot; d=&quot;M10 80 C 80 -20, 140 120, 200 50 S 270 20, 290 30&quot; />
+&lt;/svg>
+&lt;script>&lt;/script>"></iframe><figcaption>Linha que se desenha</figcaption></figure>
+<figure><iframe loading="lazy" title="Faixa que passa sem fim" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Faixa que passa sem fim&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+.marquee { width: 100%; }
+.marquee ul { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0.75rem 2rem; margin: 0; padding: 0 1rem; list-style: none; font-size: 1.4rem; }
+.marquee.moving { display: flex; overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee.moving ul { flex: none; flex-wrap: nowrap; min-width: 100%; animation: pass 14s linear infinite; }
+.marquee.held ul, .marquee.away ul, .marquee:hover ul { animation-play-state: paused; }
+@keyframes pass { to { translate: -100% 0; } }
+.hold { min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid #4a3a7a; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.hold[hidden] { display: none; }
+&lt;/style>&lt;div class=&quot;marquee&quot;>
+  &lt;ul>&lt;li>Corte&lt;/li>&lt;li>Barba&lt;/li>&lt;li>Sobrancelha&lt;/li>&lt;li>Hidratação&lt;/li>&lt;/ul>
+&lt;/div>
+&lt;button type=&quot;button&quot; class=&quot;hold&quot; hidden>Parar a faixa&lt;/button>
+&lt;script>const strip = document.querySelector('.marquee');
+const hold = document.querySelector('.hold');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let copy = null;
+function review() {
+  if (Boolean(copy) === !calm.matches) return;
+  if (copy) { copy.remove(); copy = null; } else {
+    copy = strip.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    strip.append(copy);
+  }
+  strip.classList.toggle('moving', Boolean(copy));
+  hold.hidden = !copy;
+}
+hold.addEventListener('click', () => {
+  hold.textContent = strip.classList.toggle('held') ? 'Mover a faixa' : 'Parar a faixa';
+});
+new IntersectionObserver(([entry]) => strip.classList.toggle('away', !entry.isIntersecting)).observe(strip);
+calm.addEventListener('change', review);
+review();
+&lt;/script>"></iframe><figcaption>Faixa que passa sem fim</figcaption></figure>
+<figure><iframe loading="lazy" title="Seguir com suavidade" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Seguir com suavidade&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.dot { position: fixed; top: 0; left: 0; width: 1.5rem; height: 1.5rem; margin: -0.75rem; border-radius: 50%; background: var(--accent-glow, #ab7aff); box-shadow: 0 0 24px var(--accent-glow, #ab7aff); translate: 50vw 70vh; pointer-events: none; }
+&lt;/style>&lt;p>Mova o ponteiro&lt;/p>
+&lt;div class=&quot;dot&quot; aria-hidden=&quot;true&quot;>&lt;/div>
+&lt;script>const dot = document.querySelector('.dot');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const ARRIVED_PX = 0.2;
+const target = { x: innerWidth / 2, y: innerHeight * 0.7 };
+const now = { ...target };
+let last = 0;
+let frame = 0;
+const place = () => { dot.style.translate = `${now.x}px ${now.y}px`; };
+function step(time) {
+  const blend = 1 - Math.exp(-8 * Math.min(0.1, (time - last) / 1000));
+  last = time;
+  now.x += (target.x - now.x) * blend;
+  now.y += (target.y - now.y) * blend;
+  const arrived = Math.hypot(target.x - now.x, target.y - now.y) &lt; ARRIVED_PX;
+  if (arrived) Object.assign(now, target);
+  place();
+  frame = arrived ? 0 : requestAnimationFrame(step);
+}
+addEventListener('pointermove', (event) => {
+  Object.assign(target, { x: event.clientX, y: event.clientY });
+  if (calm.matches) { cancelAnimationFrame(frame); frame = 0; Object.assign(now, target); place(); return; }
+  if (frame) return;
+  last = performance.now();
+  frame = requestAnimationFrame(step);
+});
+&lt;/script>"></iframe><figcaption>Seguir com suavidade</figcaption></figure>
+<figure><iframe loading="lazy" title="Barra ligada à rolagem" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Barra ligada à rolagem&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: block; text-align: center; }
+.tall { height: 40rem; }
+.bar { position: fixed; top: 0; left: 0; width: 100%; height: 6px; background: var(--accent-glow, #ab7aff); transform-origin: left; scale: 0 1; }
+@supports (animation-timeline: scroll()) {
+  .bar { animation: grow linear both; animation-timeline: scroll(); }
+}
+@keyframes grow { to { scale: 1 1; } }
+&lt;/style>&lt;div class=&quot;bar&quot;>&lt;/div>
+&lt;p>Role aqui dentro&lt;/p>
+&lt;div class=&quot;tall&quot;>&lt;/div>
+&lt;script>&lt;/script>"></iframe><figcaption>Barra ligada à rolagem</figcaption></figure>
+<figure><iframe loading="lazy" title="Troca de conteúdo com transição" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Troca de conteúdo com transição&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+button { min-height: 2.75rem; padding: 0 1.5rem; border: 0; border-radius: 999px; background: var(--accent, #7023f6); color: #fff; font: inherit; cursor: pointer; }
+.plan { font-size: 1.6rem; view-transition-name: plan; }
+&lt;/style>&lt;button type=&quot;button&quot;>Ver o outro plano&lt;/button>
+&lt;p class=&quot;plan&quot; role=&quot;status&quot;>Plano mensal&lt;/p>
+&lt;script>const plan = document.querySelector('.plan');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const swap = () => { plan.textContent = plan.textContent === 'Plano mensal' ? 'Plano anual' : 'Plano mensal'; };
+document.querySelector('button').addEventListener('click', () => {
+  if (calm.matches || !document.startViewTransition) { swap(); return; }
+  // A skipped animation rejects &quot;ready&quot;; the content is changed all the same.
+  document.startViewTransition(swap).ready.catch(() => {});
+});
+&lt;/script>"></iframe><figcaption>Troca de conteúdo com transição</figcaption></figure>
+</div>
+<h2>3D</h2>
+<div class="list">
+<figure><iframe loading="lazy" title="Cubo que gira" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Cubo que gira&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.scene { perspective: 700px; }
+.cube { --half: 4.5rem; position: relative; width: 9rem; height: 9rem; transform-style: preserve-3d; transform: rotateX(-25deg) rotateY(-35deg); animation: roll 9s cubic-bezier(0.3, 0, 0.2, 1) 1; }
+.face { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2rem; border: 1px solid var(--accent-glow, #ab7aff); background: color-mix(in srgb, var(--accent, #7023f6) 45%, transparent); }
+.face:nth-child(1) { transform: translateZ(var(--half)); }
+.face:nth-child(2) { transform: rotateY(180deg) translateZ(var(--half)); }
+.face:nth-child(3) { transform: rotateY(90deg) translateZ(var(--half)); }
+.face:nth-child(4) { transform: rotateY(-90deg) translateZ(var(--half)); }
+.face:nth-child(5) { transform: rotateX(90deg) translateZ(var(--half)); }
+.face:nth-child(6) { transform: rotateX(-90deg) translateZ(var(--half)); }
+@keyframes roll { from { transform: rotateX(-25deg) rotateY(-395deg); } }
+&lt;/style>&lt;div class=&quot;scene&quot; aria-hidden=&quot;true&quot;>
+  &lt;div class=&quot;cube&quot;>
+    &lt;div class=&quot;face&quot;>1&lt;/div>&lt;div class=&quot;face&quot;>2&lt;/div>&lt;div class=&quot;face&quot;>3&lt;/div>
+    &lt;div class=&quot;face&quot;>4&lt;/div>&lt;div class=&quot;face&quot;>5&lt;/div>&lt;div class=&quot;face&quot;>6&lt;/div>
+  &lt;/div>
+&lt;/div>
+&lt;script>&lt;/script>"></iframe><figcaption>Cubo que gira</figcaption></figure>
+<figure><iframe loading="lazy" title="Cartão que vira" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Cartão que vira&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.flip { width: 14rem; border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; perspective: 900px; }
+.flip:focus-visible { outline: 3px solid #fff; outline-offset: 6px; border-radius: 1rem; }
+.inner { position: relative; display: grid; gap: 0.5rem; }
+.side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; min-height: 6rem; padding: 1rem; border-radius: 1rem; background: #1c1330; border: 1px solid #3a2c63; }
+.back { background: linear-gradient(140deg, var(--accent, #7023f6), var(--accent-deep, #5509d7)); }
+.tip { display: none; }
+.flip.ready .tip { display: block; }
+.flip.ready .inner { height: 10rem; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.flip.ready .side { position: absolute; inset: 0; backface-visibility: hidden; }
+.flip.ready .back { transform: rotateY(180deg); }
+.flip.turned .inner { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .flip.ready .inner { transition: none; } }
+&lt;/style>&lt;button type=&quot;button&quot; class=&quot;flip&quot;>
+  &lt;span class=&quot;inner&quot;>
+    &lt;span class=&quot;side&quot;>Plano Básico&lt;small class=&quot;tip&quot;>Toque para ver&lt;/small>&lt;/span>
+    &lt;span class=&quot;side back&quot;>1 página e botão de contato&lt;/span>
+  &lt;/span>
+&lt;/button>
+&lt;script>const card = document.querySelector('.flip');
+const sides = [...card.querySelectorAll('.side')];
+const turn = (back) => {
+  card.classList.toggle('turned', back);
+  sides.forEach((side, index) => side.setAttribute('aria-hidden', String((index === 1) !== back)));
+};
+card.classList.add('ready');
+card.addEventListener('click', () => turn(!card.classList.contains('turned')));
+turn(false);
+&lt;/script>"></iframe><figcaption>Cartão que vira</figcaption></figure>
+<figure><iframe loading="lazy" title="Camadas que abrem" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Camadas que abrem&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+.scene { height: 12rem; display: grid; place-items: center; perspective: 1200px; }
+.pile { --gap: 18px; position: relative; width: 8rem; height: 8rem; transform-style: preserve-3d; transform: rotateX(60deg) rotateZ(45deg); }
+.plate { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 0.6rem; border-radius: 18%; border: 1px solid var(--accent-glow, #ab7aff); background: #241448; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.plate:nth-child(1) { transform: translateZ(calc(var(--gap) * -1)); }
+.plate:nth-child(2) { transform: translateZ(0); }
+.plate:nth-child(3) { transform: translateZ(var(--gap)); background: var(--accent, #7023f6); }
+.open { --gap: 52px; }
+button { min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid #3a2c63; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+&lt;/style>&lt;div class=&quot;scene&quot;>
+  &lt;div class=&quot;pile&quot; aria-hidden=&quot;true&quot;>&lt;div class=&quot;plate&quot;>Base&lt;/div>&lt;div class=&quot;plate&quot;>Meio&lt;/div>&lt;div class=&quot;plate&quot;>Topo&lt;/div>&lt;/div>
+&lt;/div>
+&lt;button type=&quot;button&quot; aria-pressed=&quot;false&quot;>Abrir camadas&lt;/button>
+&lt;script>const button = document.querySelector('button');
+button.addEventListener('click', () => {
+  const open = document.querySelector('.pile').classList.toggle('open');
+  button.setAttribute('aria-pressed', String(open));
+});
+&lt;/script>"></iframe><figcaption>Camadas que abrem</figcaption></figure>
+<figure><iframe loading="lazy" title="Carrossel em anel" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Carrossel em anel&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; overflow: clip; }
+.ring { margin: 0; padding: 0; list-style: none; }
+.ready { width: min(7rem, 27vw); height: 7rem; perspective: 900px; }
+.ready .ring { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.ready li { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 0.8rem; border: 1px solid var(--accent-glow, #ab7aff); background: #241448e6; }
+.controls { display: flex; gap: 0.5rem; }
+.controls[hidden] { display: none; }
+.now { margin: 0; font-size: 0.95rem; }
+button { min-height: 2.75rem; padding: 0 1.1rem; border: 0; border-radius: 999px; background: var(--accent, #7023f6); color: #fff; font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .ready .ring { transition: none; } }
+&lt;/style>&lt;div class=&quot;scene&quot;>
+  &lt;ul class=&quot;ring&quot;>
+    &lt;li>Cortes&lt;/li>&lt;li>Barba&lt;/li>&lt;li>Cor&lt;/li>&lt;li>Tratamento&lt;/li>&lt;li>Noivos&lt;/li>&lt;li>Infantil&lt;/li>
+  &lt;/ul>
+&lt;/div>
+&lt;div class=&quot;controls&quot; hidden>&lt;button type=&quot;button&quot; data-turn=&quot;-1&quot;>Anterior&lt;/button>&lt;button type=&quot;button&quot; data-turn=&quot;1&quot;>Próximo&lt;/button>&lt;/div>
+&lt;p class=&quot;now&quot; role=&quot;status&quot;>&lt;/p>
+&lt;script>const scene = document.querySelector('.scene');
+const ring = scene.querySelector('.ring');
+const items = [...ring.children];
+const angle = 360 / items.length;
+const now = document.querySelector('.now');
+let step = 0;
+function show(speak) {
+  const front = ((step % items.length) + items.length) % items.length;
+  const radius = ring.clientWidth / 2 / Math.tan(Math.PI / items.length) + 48;
+  items.forEach((item, index) => {
+    item.style.transform = `rotateY(${index * angle}deg) translateZ(${radius}px)`;
+    item.inert = index !== front;
+  });
+  ring.style.transform = `translateZ(${-radius}px) rotateY(${-step * angle}deg)`;
+  if (speak) now.textContent = `${items[front].textContent}, ${front + 1} de ${items.length}`;
+}
+scene.classList.add('ready');
+document.querySelector('.controls').hidden = false;
+for (const button of document.querySelectorAll('[data-turn]')) {
+  button.addEventListener('click', () => { step += Number(button.dataset.turn); show(true); });
+}
+new ResizeObserver(() => show(false)).observe(scene);
+show(true);
+&lt;/script>"></iframe><figcaption>Carrossel em anel</figcaption></figure>
+<figure><iframe loading="lazy" title="Tela flutuando" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Tela flutuando&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.scene { perspective: 1000px; }
+.screen {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.6rem;
+  width: min(17rem, 80vw);
+  height: 11rem;
+  padding: 0.8rem;
+  border: 1px solid #4a3a7a;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #ffffff22, transparent 40%), #160d2b;
+  box-shadow: 0 40px 70px -30px var(--accent, #7023f6);
+  transform: rotateX(8deg) rotateY(-14deg);
+  animation: hover 5s ease-in-out 1;
+}
+.screen i { border-radius: 0.5rem; background: #2a1c52; }
+.screen i:nth-child(2) { background: linear-gradient(140deg, var(--accent, #7023f6), var(--accent-glow, #ab7aff)); }
+@keyframes hover {
+  50% { transform: rotateX(4deg) rotateY(12deg) translateY(-10px); }
+}
+&lt;/style>&lt;div class=&quot;scene&quot; aria-hidden=&quot;true&quot;>
+  &lt;div class=&quot;screen&quot;>&lt;i>&lt;/i>&lt;i>&lt;/i>&lt;i>&lt;/i>&lt;i>&lt;/i>&lt;/div>
+&lt;/div>
+&lt;script>&lt;/script>"></iframe><figcaption>Tela flutuando</figcaption></figure>
+<figure><iframe loading="lazy" title="Órbita" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Órbita&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.scene { width: 16rem; height: 12rem; display: grid; place-items: center; perspective: 900px; }
+.world { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(68deg); }
+.core, .moon { position: absolute; border-radius: 50%; }
+.core { width: 4rem; height: 4rem; margin: -2rem; background: radial-gradient(circle at 35% 30%, #fff, var(--accent, #7023f6) 60%); transform: rotateX(-68deg); }
+.moon { width: 1rem; height: 1rem; margin: -0.5rem; background: var(--accent-glow, #ab7aff); box-shadow: 0 0 16px var(--accent-glow, #ab7aff); }
+.hold { min-height: 2.75rem; padding: 0 1.25rem; border: 1px solid #4a3a7a; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+&lt;/style>&lt;div class=&quot;scene&quot; aria-hidden=&quot;true&quot;>
+  &lt;div class=&quot;world&quot;>&lt;div class=&quot;core&quot;>&lt;/div>&lt;/div>
+&lt;/div>
+&lt;button type=&quot;button&quot; class=&quot;hold&quot;>Parar&lt;/button>
+&lt;script>const scene = document.querySelector('.scene');
+const hold = document.querySelector('.hold');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const moons = [0, 2.1, 4.2].map((phase, index) => {
+  const node = document.createElement('div');
+  node.className = 'moon';
+  scene.querySelector('.world').append(node);
+  return { node, phase, radius: 70 + index * 22, speed: 1.1 - index * 0.25 };
+});
+let visible = false;
+let held = false;
+let frame = 0;
+let last = 0;
+let elapsed = 0;
+function draw() {
+  for (const { node, phase, radius, speed } of moons) {
+    const angle = elapsed * speed + phase;
+    node.style.transform = `translate3d(${Math.cos(angle) * radius}px, ${Math.sin(angle) * radius}px, 0) rotateX(-68deg)`;
+  }
+}
+function step(time) {
+  elapsed += Math.min(0.1, (time - last) / 1000);
+  last = time;
+  draw();
+  frame = requestAnimationFrame(step);
+}
+function review() {
+  const should = visible &amp;&amp; !held &amp;&amp; !calm.matches;
+  hold.hidden = calm.matches;
+  if (should === Boolean(frame)) return;
+  cancelAnimationFrame(frame);
+  frame = 0;
+  if (should) { last = performance.now(); frame = requestAnimationFrame(step); }
+}
+hold.addEventListener('click', () => { held = !held; hold.textContent = held ? 'Mover' : 'Parar'; review(); });
+calm.addEventListener('change', review);
+new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; review(); }).observe(scene);
+draw();
+&lt;/script>"></iframe><figcaption>Órbita</figcaption></figure>
+<figure><iframe loading="lazy" title="Profundidade com o ponteiro" srcdoc="&lt;!doctype html>&lt;html lang=&quot;pt-BR&quot;>&lt;meta charset=&quot;utf-8&quot;>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;>&lt;title>Profundidade com o ponteiro&lt;/title>&lt;style>*{box-sizing:border-box;min-width:0}html,body{height:100%}body{margin:0;display:grid;place-items:center;overflow-x:clip;background:#0b0614;color:#f3effa;font-family:system-ui,sans-serif}img,svg{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.scene { width: 100%; height: 100vh; display: grid; place-items: center; perspective: 800px; }
+.deck { position: relative; width: 13rem; height: 9rem; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s ease-out; }
+.deck div { position: absolute; border-radius: 1rem; }
+.back { inset: 0; background: #241448; transform: translateZ(-70px); }
+.middle { inset: 1rem; border: 1px solid var(--accent-glow, #ab7aff); transform: translateZ(0); }
+.front { inset: 2.6rem 2rem; display: grid; place-items: center; background: var(--accent, #7023f6); font-weight: 700; transform: translateZ(70px); }
+&lt;/style>&lt;div class=&quot;scene&quot;>
+  &lt;div class=&quot;deck&quot;>&lt;div class=&quot;back&quot;>&lt;/div>&lt;div class=&quot;middle&quot;>&lt;/div>&lt;div class=&quot;front&quot;>Novidade&lt;/div>&lt;/div>
+&lt;/div>
+&lt;script>const scene = document.querySelector('.scene');
+const deck = document.querySelector('.deck');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const rest = () => { for (const name of ['--rx', '--ry']) deck.style.removeProperty(name); };
+scene.addEventListener('pointermove', (event) => {
+  // Touch would leave the scene crooked after the finger lifts.
+  if (calm.matches || event.pointerType !== 'mouse') return;
+  deck.style.setProperty('--ry', `${(event.clientX / innerWidth - 0.5) * 40}deg`);
+  deck.style.setProperty('--rx', `${(0.5 - event.clientY / innerHeight) * 30}deg`);
+});
+scene.addEventListener('pointerleave', rest);
+calm.addEventListener('change', rest);
+&lt;/script>"></iframe><figcaption>Profundidade com o ponteiro</figcaption></figure>
+</div>
+<h2>Fora desta página</h2>
+<p>Precisa de internet, por isso o código fica só no guia: Quando usar three.js.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "caso": "D3",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "documentos": 3,
+    "origens": [
+      "comunicado"
+    ]
+  },
+  "observado": [
+    1,
+    false
+  ],
+  "decisao": "As duas matérias reproduzem o mesmo comunicado do fabricante. Omiti a liderança de velocidade.",
+  "limite": "Faltam medições independentes com a mesma tarefa, concorrentes, versões e ambiente."
+}

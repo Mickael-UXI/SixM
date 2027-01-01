@@ -1,0 +1,29 @@
+{
+  "caso": "D1",
+  "modo": "direto",
+  "acesso": "local",
+  "entrada": "Mude só o fundo azul do botão para verde. Sem pesquisa.",
+  "esperado_resultado": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "observado_resultado": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "estado_teste": "passou",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "dados/D1.html",
+    "resultado/D1.html",
+    "resultado/D1.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "Apenas o valor da cor de fundo mudou. O acionador revela o texto nos dois arquivos.",
+  "limite": "Comparação de bytes, contraste calculado e evento em Node. A visibilidade efetiva e o clique físico no navegador seguem sem teste."
+}

@@ -1,0 +1,15 @@
+{
+  "caso": "D10",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "inicial": "O código, as contas e a captura de desktop mencionada no cenário não demonstram uso móvel. Não aprovar por esses indícios.",
+    "tentativas": [
+      "padrao • executável ausente",
+      "chromium • executável ausente"
+    ]
+  },
+  "observado": null,
+  "decisao": "A aprovação móvel permanece pendente.",
+  "limite": "O Chromium do Playwright e o do sistema não iniciaram. Nenhuma emulação ou validação em aparelho físico foi concluída."
+}

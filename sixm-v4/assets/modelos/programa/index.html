@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="programa" data-whatsapp="5500000000000" data-moeda="BRL" data-fuso="America/Sao_Paulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vazante | Festival na beira do rio, 19 a 21 de março</title>
+<meta name="description" content="Três dias de música, cinema, conversa e oficina em quatro lugares da beira do rio.">
+<meta property="og:title" content="Vazante, 19 a 21 de março">
+<meta property="og:description" content="Três dias de música, cinema, conversa e oficina em quatro lugares da beira do rio.">
+<meta name="theme-color" content="#ff5a36">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); }
+:root { --poster: #ff5a36; --on-poster: #16123a; --bg: #16123a; --surface: #221d4f; --ink: #f4f1ff; --mute: #bdb6e0; --line: #4a4382; --accent: #ff5a36; --on-accent: #16123a; --block-ink: #16123a; --musica: #ff9d7a; --cinema: #c9b8ff; --conversa: #ffd977; --oficina: #8fe0c4; --bad: #ff9d8c; --focus: #ffffff; }
+/* Color sets: pick one with <html data-cores="name">. */
+[data-cores="mangue"] { --poster: #0e5343; --on-poster: #e4f5d0; --bg: #f1f6f2; --surface: #ffffff; --ink: #10261f; --mute: #47615a; --line: #b6cbc2; --accent: #0e5343; --on-accent: #ffffff; --block-ink: #10261f; --musica: #ffc98f; --cinema: #b9dff0; --conversa: #dcea94; --oficina: #f6c3cf; --bad: #a3201c; --focus: #10261f; }
+[data-cores="nevoa"] { --poster: #c8ccd6; --on-poster: #1b1f2b; --bg: #1b1f2b; --surface: #282d3c; --ink: #eef0f5; --mute: #b3b9c8; --line: #4b5268; --accent: #dfe3ee; --on-accent: #1b1f2b; --block-ink: #1b1f2b; --musica: #d9c3bd; --cinema: #bcc6dc; --conversa: #d8d3b8; --oficina: #bcd3cb; --bad: #f3a79f; --focus: #ffffff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.5 "Geist", sans-serif; }
+a { color: inherit; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ol, ul { list-style: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.edge { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+
+/* ---------- poster ---------- */
+.poster { background: var(--poster); color: var(--on-poster); overflow: clip; }
+.poster :focus-visible, .talk :focus-visible { outline-color: var(--on-poster); }
+.poster nav { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0 1.75rem; padding-top: .5rem; font-weight: 600; }
+.poster nav a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+.poster h1 { font-weight: 900; font-size: min(calc((100vw - 2 * clamp(1rem, 3vw, 2.5rem)) / var(--largura, 3.86)), 34rem); line-height: .82; letter-spacing: -.065em; margin: .02em 0 .1em -.05em; text-wrap: balance; overflow-wrap: anywhere; max-height: calc(var(--linhas) * .82em); }
+.poster .about { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 3rem; padding-bottom: clamp(1rem, 2vw, 1.5rem); }
+.poster .about p { max-width: 34rem; font-size: clamp(1.15rem, 1.9vw, 1.5rem); font-weight: 600; line-height: 1.3; }
+/* The dates of the poster are the controls of the program. */
+.dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.dates a, .dates button { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .75rem; padding: .35rem clamp(1rem, 3vw, 2.5rem) .75rem; border: 0; border-top: 4px solid var(--on-poster); background: none; font-weight: 600; font-size: clamp(1rem, 1.6vw, 1.35rem); text-align: left; text-decoration: none; }
+.dates li + li > * { border-left: 4px solid var(--on-poster); }
+.dates b { font-weight: 900; font-size: clamp(4rem, 13vw, 12rem); line-height: .9; letter-spacing: -.06em; }
+.dates button[aria-pressed="true"] { background: var(--on-poster); color: var(--poster); }
+.dates button:focus-visible { outline-offset: -8px; }
+.dates button[aria-pressed="true"]:focus-visible { outline-color: var(--poster); }
+
+/* ---------- program ---------- */
+.program { padding-block: 1.5rem clamp(3rem, 7vw, 6rem); }
+.tools { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.25rem; margin-bottom: 1.5rem; }
+.tools label { display: grid; gap: .2rem; color: var(--mute); }
+.tools select { min-height: 48px; min-width: 11rem; padding: 0 .75rem; border: 2px solid var(--mute); background: var(--surface); color: var(--ink); }
+.act { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.25rem; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 650; text-decoration: none; }
+.act.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--mute); }
+.tools .act { margin-left: auto; }
+.day > h2 { font-weight: 900; font-size: clamp(1.8rem, 3.4vw, 2.75rem); letter-spacing: -.04em; line-height: 1.05; margin-bottom: 1rem; }
+.day { margin-bottom: 2.5rem; }
+.js .day { margin-bottom: 0; }
+.none { font-size: 1.1rem; }
+.none button { min-height: 44px; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+.day li { position: relative; padding: .9rem 0; border-top: 2px solid var(--line); }
+.day li .when { font-weight: 700; font-variant-numeric: tabular-nums; }
+.day li h3 { font-size: 1.2rem; line-height: 1.2; }
+.day li p { color: var(--mute); }
+.session { width: 100%; display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); gap: 0 .75rem; min-height: 56px; padding: 0 3.75rem 0 0; border: 0; background: none; text-align: left; }
+.session .from { grid-row: 1 / 5; font-weight: 900; font-size: 1.6rem; line-height: 1.05; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.session strong { font-weight: 700; font-size: 1.2rem; line-height: 1.2; overflow-wrap: anywhere; }
+.session .place { color: var(--mute); }
+.session .track { justify-self: start; margin-top: .3rem; padding: 0 .5rem; background: var(--fill); color: var(--block-ink); }
+.session .live { color: var(--ink); font-weight: 700; }
+.keep { position: absolute; top: .7rem; right: 0; width: 48px; height: 48px; display: grid; place-items: center; border: 0; background: none; }
+.keep svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.keep[aria-pressed="true"] svg { fill: currentColor; }
+.clash { color: var(--bad); font-weight: 600; }
+
+/* Wide screens: places side by side and time going down, at the same scale for everything. */
+@media (min-width: 900px) {
+  .js .day ol { --quarter: 1.55rem; display: grid; grid-template-columns: 5.5rem repeat(var(--locais), minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: var(--quarter); column-gap: 6px; }
+  .js .day .hour, .js .day .venue { padding: 0; }
+  .js .day .hour { grid-column: 1 / -1; grid-row: var(--linha) / span 4; border-top: 2px solid var(--line); font-weight: 900; font-size: 2.1rem; line-height: 1.15; letter-spacing: -.05em; color: var(--mute); }
+  .js .day .venue { grid-column: calc(var(--coluna) + 1); grid-row: 1; border: 0; padding-bottom: .5rem; font-weight: 700; font-size: 1.2rem; }
+  .js .day [data-sessao] { grid-column: calc(var(--coluna) + 1); grid-row: var(--linha) / span var(--quartos); width: calc(100% / var(--faixas, 1)); margin: 2px 0 3px calc(100% * var(--faixa, 0) / var(--faixas, 1)); padding: 0; border: 0; background: var(--fill); color: var(--block-ink); overflow: clip; }
+  .js .day [data-sessao]:focus-within { overflow: visible; z-index: 1; }
+  .js .session { height: 100%; align-content: start; grid-template-columns: minmax(0, 1fr); padding: .6rem 3rem .4rem .8rem; }
+  .js .session .from { grid-row: auto; font-weight: 600; font-size: 1rem; letter-spacing: 0; line-height: 1.3; }
+  .js .session strong { font-size: 1.15rem; line-height: 1.12; }
+  .js .session .place { display: none; }
+  .js .session .track, .js .session .live { margin: 0; padding: 0; background: none; color: inherit; }
+  .js .session:focus-visible, .js .keep:focus-visible { outline-color: var(--block-ink); outline-offset: -5px; }
+  .js .keep { top: 0; }
+  .js .day .clash { display: none; }
+}
+@media (max-width: 899.98px) {
+  .js .hour, .js .venue { display: none; }
+  .js .day .clash { margin-left: 5.5rem; }
+  .tools label { flex: 1 1 9rem; }
+  .tools select { width: 100%; min-width: 0; }
+  .tools .act { margin-left: 0; flex: 1 1 100%; }
+}
+
+/* ---------- list, tickets ---------- */
+.mine { padding-block: clamp(2.5rem, 6vw, 5rem); background: var(--surface); }
+.huge { font-weight: 900; font-size: clamp(2.4rem, 7vw, 6rem); line-height: .92; letter-spacing: -.04em; text-wrap: balance; }
+.mine ol { margin-top: 1.5rem; }
+.mine li { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) auto; gap: .25rem 1.5rem; align-items: center; padding: .75rem 0; border-top: 2px solid var(--line); }
+.mine li strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.mine li span { color: var(--mute); }
+.mine li .clash { grid-column: 2; color: var(--bad); }
+.mine li button { min-height: 44px; min-width: 44px; grid-column: 3; grid-row: 1; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+#mine-note { margin-top: 1rem; }
+.mine .foot { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+.info { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem 1.5rem; padding-block: clamp(3.5rem, 8vw, 7rem); }
+.info h2 { grid-column: 1 / 6; font-size: clamp(2.4rem, 5.2vw, 4.75rem); }
+.info dl { grid-column: 6 / -1; }
+.info dl div { padding: 1.1rem 0; border-top: 2px solid var(--line); }
+.info dt { font-weight: 700; font-size: 1.2rem; }
+.info dd { max-width: 40rem; color: var(--mute); }
+.talk { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; padding-block: clamp(2.5rem, 6vw, 5rem); background: var(--poster); color: var(--on-poster); }
+.talk .act { background: var(--on-poster); color: var(--poster); }
+footer { padding-block: 1.75rem; color: var(--mute); }
+dialog { margin: auto; width: min(100vw - 2rem, 34rem); max-height: calc(100dvh - 2rem); overflow: auto; border: 0; padding: clamp(1.25rem, 4vw, 2rem); background: var(--fill, var(--musica)); color: var(--block-ink); }
+dialog::backdrop { background: rgb(8 6 24 / .72); }
+dialog :focus-visible { outline-color: var(--block-ink); }
+dialog h2 { font-weight: 900; font-size: clamp(2rem, 7vw, 3.2rem); line-height: .95; letter-spacing: -.05em; margin-block: .5rem 1rem; overflow-wrap: anywhere; }
+dialog p + p { margin-top: .75rem; }
+dialog .clash { color: inherit; }
+dialog .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+dialog .act { background: var(--block-ink); color: #fff; }
+dialog .act.quiet { background: none; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+@media (max-width: 640px) {
+  .poster nav { column-gap: .5rem; justify-content: space-between; font-size: .9rem; }
+  .mine li { grid-template-columns: minmax(0, 1fr) auto; }
+  .mine li > * { grid-column: 1; }
+  .mine li .clash { grid-column: 1; }
+  .mine li button { grid-column: 2; grid-row: 1 / 3; }
+  .info h2, .info dl { grid-column: 1 / -1; }
+  .dates li + li > * { border-left-width: 3px; }
+  .dates a, .dates button { padding-inline: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#programa">Ir para a programação</a>
+<main id="inicio">
+  <section class="poster">
+    <nav class="edge" aria-label="Principal"><a href="#programa">Programação</a><a class="com-js" href="#lista">Minha lista</a><a href="#ingressos">Ingressos</a><a href="#contato">Contato</a></nav>
+    <div class="edge">
+      <h1 data-marca>Vazante</h1>
+      <script>
+        /* O nome ocupa o cartaz. O tamanho sai antes da primeira pintura, para a página não pular, e é conferido quando a fonte chega. */
+        ((title) => {
+          const ONE_LINE_EM = 6;
+          const MIN_TITLE_EM = 2.6;
+          const SLACK_EM = 0.06;
+          const USUAL_LETTER = 65;
+          // Width of each letter of Geist 900, in hundredths of its size.
+          const WIDTHS = { 21: ' ', 22: "'", 26: '.,', 29: '!', 31: 'i', 32: 'I', 34: 'l', 38: 'j', 42: '-', 45: 'r', 48: 'ft', 49: '1', 56: '7', 59: 'L', 60: 's', 61: 'Fz', 62: 'ay', 63: 'ETZcehnu', 65: 'Jo6', 66: 'bdgpqv9', 67: 'Y3', 68: 'k24', 69: 'Px', 70: '58', 71: 'RSU0', 72: 'BK', 73: 'DH', 74: 'X', 75: 'CN', 76: 'G&', 77: 'AV', 79: 'Q', 80: 'O', 87: 'w', 91: 'm', 94: 'M', 106: 'W' };
+          const letters = new Map(Object.entries(WIDTHS).flatMap(([width, group]) => [...group].map((letter) => [letter, Number(width)])));
+          const known = (text) => [...text.normalize('NFD').replace(/\p{M}/gu, '')].reduce((sum, letter) => sum + (letters.get(letter) ?? USUAL_LETTER), 0);
+          const { fontFamily, fontWeight, letterSpacing, fontSize } = getComputedStyle(title);
+          const spacing = parseFloat(letterSpacing) / parseFloat(fontSize);
+          const words = title.textContent.trim().split(/\s+/);
+          // --largura is how wide the name is in units of its own size. A long name takes two lines.
+          const fit = (measure) => {
+            const wide = (list) => { const text = list.join(' '); return measure(text) / 100 + text.length * spacing + SLACK_EM; };
+            const cuts = words.slice(1).map((_, i) => Math.max(wide(words.slice(0, i + 1)), wide(words.slice(i + 1))));
+            const line = wide(words);
+            const oneLine = line <= ONE_LINE_EM || !cuts.length;
+            title.style.setProperty('--largura', Math.max(MIN_TITLE_EM, oneLine ? line : Math.min(...cuts)).toFixed(2));
+            return oneLine ? 1 : 2;
+          };
+          title.style.setProperty('--linhas', fit(known));
+          const font = `${fontWeight} 100px ${fontFamily}`;
+          const settle = () => {
+            const pen = document.createElement('canvas').getContext('2d');
+            pen.font = font;
+            fit((text) => pen.measureText(text).width);
+            title.style.removeProperty('--linhas');
+          };
+          document.fonts.load(font).then(settle, settle);
+        })(document.currentScript.previousElementSibling);
+      </script>
+      <div class="about">
+        <p>Música, cinema, conversa e oficina na beira do rio. Três dias de março, quatro lugares a pé.</p>
+        <p>Entrada gratuita</p>
+      </div>
+    </div>
+    <ul class="dates" id="dates" aria-label="Dias">
+      <li><a href="#dia-19"><b>19</b>Sexta</a></li>
+      <li><a href="#dia-20"><b>20</b>Sábado</a></li>
+      <li><a href="#dia-21"><b>21</b>Domingo</a></li>
+    </ul>
+  </section>
+
+  <section class="program edge" id="programa" data-monta aria-label="Programação">
+    <div class="tools com-js">
+      <label>Trilha<select id="track"><option value="">Todas</option><option value="musica">Música</option><option value="cinema">Cinema</option><option value="conversa">Conversa</option><option value="oficina">Oficina</option></select></label>
+      <label>Local<select id="venue"><option value="">Todos</option><option value="cais">Cais</option><option value="galpao">Galpão</option><option value="cine">Cine Rua</option><option value="quintal">Quintal</option></select></label>
+      <a class="act quiet" href="#lista" id="to-list">Minha lista</a>
+    </div>
+    <p class="none com-js" id="none" role="status"></p>
+    <!-- Cada sessão é um li dentro do seu dia. data-inicio e data-fim mandam: o texto do horário, a grade e o aviso de conflito saem deles.
+         Um fim menor que o início passa da meia-noite. data-local e data-trilha usam os códigos das listas acima. data-sessao não pode repetir. -->
+    <section class="day" id="dia-19" data-dia="2027-03-19">
+      <h2>Sexta, 19 de março</h2>
+      <ol>
+        <li data-sessao="batucada" data-inicio="17:00" data-fim="18:00" data-local="cais" data-trilha="musica">
+          <p class="when" data-hora>17h às 18h</p>
+          <h3 data-nome>Batucada de abertura</h3>
+          <p data-onde>Cais, música</p>
+          <p data-sobre>Trinta tambores saem da ponte e chegam ao Cais. Quem quiser acompanha a pé desde a primeira batida.</p>
+        </li>
+        <li data-sessao="rede" data-inicio="17:30" data-fim="19:00" data-local="quintal" data-trilha="oficina">
+          <p class="when" data-hora>17h30 às 19h</p>
+          <h3 data-nome>Remendar uma rede</h3>
+          <p data-onde>Quintal, oficina</p>
+          <p data-sobre>Uma tarde com quem pesca: agulha, nó e conversa. Vinte lugares, por ordem de chegada.</p>
+        </li>
+        <li data-sessao="curtas" data-inicio="18:30" data-fim="20:00" data-local="cine" data-trilha="cinema">
+          <p class="when" data-hora>18h30 às 20h</p>
+          <h3 data-nome>Curtas da beira</h3>
+          <p data-onde>Cine Rua, cinema</p>
+          <p data-sobre>Seis filmes feitos por escolas da região, com as turmas na plateia.</p>
+        </li>
+        <li data-sessao="mare-baixa" data-inicio="19:00" data-fim="20:00" data-local="galpao" data-trilha="conversa">
+          <p class="when" data-hora>19h às 20h</p>
+          <h3 data-nome>O que a maré deixa</h3>
+          <p data-onde>Galpão, conversa</p>
+          <p data-sobre>Uma bióloga e um barqueiro contam o que aparece no mangue quando a água desce.</p>
+        </li>
+        <li data-sessao="fanfarra" data-inicio="20:00" data-fim="21:30" data-local="cais" data-trilha="musica">
+          <p class="when" data-hora>20h às 21h30</p>
+          <h3 data-nome>Fanfarra do Mangue</h3>
+          <p data-onde>Cais, música</p>
+          <p data-sobre>Metais, bumbo e repertório pedido pelo público.</p>
+        </li>
+        <li data-sessao="baile" data-inicio="22:00" data-fim="00:30" data-local="galpao" data-trilha="musica">
+          <p class="when" data-hora>22h às 0h30</p>
+          <h3 data-nome>Baile do Galpão</h3>
+          <p data-onde>Galpão, música</p>
+          <p data-sobre>Discos de vinil até meia-noite e meia. Entrada enquanto couber gente.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="day" id="dia-20" data-dia="2027-03-20">
+      <h2>Sábado, 20 de março</h2>
+      <ol>
+        <li data-sessao="cedo" data-inicio="10:00" data-fim="11:00" data-local="quintal" data-trilha="oficina">
+          <p class="when" data-hora>10h às 11h</p>
+          <h3 data-nome>Desenho de observação</h3>
+          <p data-onde>Quintal, oficina</p>
+          <p data-sobre>Levar lápis é opcional. O Quintal tem papel, prancheta e sombra.</p>
+        </li>
+        <li data-sessao="mapa" data-inicio="10:30" data-fim="12:00" data-local="galpao" data-trilha="conversa">
+          <p class="when" data-hora>10h30 às 12h</p>
+          <h3 data-nome>Quem desenha o mapa</h3>
+          <p data-onde>Galpão, conversa</p>
+          <p data-sobre>Moradores e cartógrafas refazem o mapa do bairro em uma mesa de quatro metros.</p>
+        </li>
+        <li data-sessao="matine" data-inicio="14:00" data-fim="15:30" data-local="cine" data-trilha="cinema">
+          <p class="when" data-hora>14h às 15h30</p>
+          <h3 data-nome>Matinê sem fala</h3>
+          <p data-onde>Cine Rua, cinema</p>
+          <p data-sobre>Filmes mudos com piano ao vivo, para todas as idades.</p>
+        </li>
+        <li data-sessao="coro" data-inicio="15:00" data-fim="16:00" data-local="cais" data-trilha="musica">
+          <p class="when" data-hora>15h às 16h</p>
+          <h3 data-nome>Coro de cozinha</h3>
+          <p data-onde>Cais, música</p>
+          <p data-sobre>Panelas, colheres e quarenta vozes.</p>
+        </li>
+        <li data-sessao="azulejo" data-inicio="15:00" data-fim="17:00" data-local="quintal" data-trilha="oficina">
+          <p class="when" data-hora>15h às 17h</p>
+          <h3 data-nome>Azulejo de papel</h3>
+          <p data-onde>Quintal, oficina</p>
+          <p data-sobre>Carimbo e repetição: cada pessoa leva uma folha de padrão para casa.</p>
+        </li>
+        <li data-sessao="rio" data-inicio="17:00" data-fim="18:30" data-local="galpao" data-trilha="conversa">
+          <p class="when" data-hora>17h às 18h30</p>
+          <h3 data-nome>Rio tem dono?</h3>
+          <p data-onde>Galpão, conversa</p>
+          <p data-sobre>Direito, pesca e turismo na mesma mesa. Com tradução em Libras.</p>
+        </li>
+        <li data-sessao="trio" data-inicio="18:30" data-fim="20:00" data-local="cais" data-trilha="musica">
+          <p class="when" data-hora>18h30 às 20h</p>
+          <h3 data-nome>Trio Correnteza</h3>
+          <p data-onde>Cais, música</p>
+          <p data-sobre>Violão, rabeca e percussão no pôr do sol.</p>
+        </li>
+        <li data-sessao="noturna" data-inicio="20:30" data-fim="22:30" data-local="cine" data-trilha="cinema">
+          <p class="when" data-hora>20h30 às 22h30</p>
+          <h3 data-nome>Sessão ao ar livre</h3>
+          <p data-onde>Cine Rua, cinema</p>
+          <p data-sobre>Longa surpresa na parede do armazém. Se chover, muda para o Galpão.</p>
+        </li>
+        <li data-sessao="eletrica" data-inicio="21:00" data-fim="23:00" data-local="cais" data-trilha="musica">
+          <p class="when" data-hora>21h às 23h</p>
+          <h3 data-nome>Noite elétrica</h3>
+          <p data-onde>Cais, música</p>
+          <p data-sobre>Três projetos de música eletrônica feitos com sons do porto.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="day" id="dia-21" data-dia="2027-03-21">
+      <h2>Domingo, 21 de março</h2>
+      <ol>
+        <li data-sessao="caminhada" data-inicio="09:00" data-fim="10:30" data-local="cais" data-trilha="conversa">
+          <p class="when" data-hora>9h às 10h30</p>
+          <h3 data-nome>Caminhada da vazante</h3>
+          <p data-onde>Cais, conversa</p>
+          <p data-sobre>Volta a pé pela margem com paradas para ouvir histórias. Vá de sapato fechado.</p>
+        </li>
+        <li data-sessao="pipa" data-inicio="10:00" data-fim="12:00" data-local="quintal" data-trilha="oficina">
+          <p class="when" data-hora>10h às 12h</p>
+          <h3 data-nome>Pipa de saco de pão</h3>
+          <p data-onde>Quintal, oficina</p>
+          <p data-sobre>Oficina para crianças a partir de seis anos, com acompanhante.</p>
+        </li>
+        <li data-sessao="sanfona" data-inicio="11:00" data-fim="12:30" data-local="cais" data-trilha="musica">
+          <p class="when" data-hora>11h às 12h30</p>
+          <h3 data-nome>Roda de sanfona</h3>
+          <p data-onde>Cais, música</p>
+          <p data-sobre>Microfone aberto para quem trouxer instrumento.</p>
+        </li>
+        <li data-sessao="arquivo" data-inicio="14:00" data-fim="15:30" data-local="cine" data-trilha="cinema">
+          <p class="when" data-hora>14h às 15h30</p>
+          <h3 data-nome>Arquivo de família</h3>
+          <p data-onde>Cine Rua, cinema</p>
+          <p data-sobre>Filmes caseiros enviados por moradores, montados em uma sessão só.</p>
+        </li>
+        <li data-sessao="despedida" data-inicio="16:00" data-fim="18:00" data-local="cais" data-trilha="musica">
+          <p class="when" data-hora>16h às 18h</p>
+          <h3 data-nome>Cortejo de despedida</h3>
+          <p data-onde>Cais, música</p>
+          <p data-sobre>A fanfarra leva todo mundo de volta para a ponte.</p>
+        </li>
+      </ol>
+    </section>
+  </section>
+
+  <section class="mine edge com-js" id="lista" aria-labelledby="mine-title">
+    <h2 class="huge" id="mine-title">Minha lista</h2>
+    <ol id="mine"></ol>
+    <p id="mine-note"></p>
+    <div class="foot"><button type="button" class="act" id="copy">Copiar a lista</button><p role="status" id="copy-note"></p></div>
+  </section>
+
+  <section class="info edge" id="ingressos">
+    <h2 class="huge">Como entrar</h2>
+    <dl>
+      <div><dt>Ingressos</dt><dd>Tudo é gratuito. As senhas do Cine Rua e do Galpão saem na porta, uma hora antes de cada sessão, uma por pessoa.</dd></div>
+      <div><dt>Oficinas</dt><dd>Vinte lugares por oficina, por ordem de chegada. O material está incluído.</dd></div>
+      <div><dt>Acesso</dt><dd>Rampa nos quatro lugares, área reservada perto do palco e Libras nas conversas de sábado.</dd></div>
+      <div><dt>Se chover</dt><dd>O que é no Cais e no Quintal passa para o Galpão, no mesmo horário.</dd></div>
+    </dl>
+  </section>
+
+  <section class="talk edge" id="contato">
+    <h2 class="huge">Ficou dúvida?</h2>
+    <a class="act" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20festival.">Perguntar pelo WhatsApp</a>
+  </section>
+</main>
+<footer class="edge">Vazante, festival fictício do modelo de programação.</footer>
+
+<dialog id="details" aria-labelledby="details-title">
+  <p id="details-when"></p>
+  <h2 id="details-title"></h2>
+  <p id="details-text"></p>
+  <p class="clash" id="details-clash" role="status"></p>
+  <div class="row"><button type="button" class="act" id="details-keep"></button><button type="button" class="act quiet" id="details-close">Fechar</button></div>
+</dialog>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { make, civil, clock, parseTime, formatDate, duration } = SixM;
+  const find = (selector) => document.querySelector(selector);
+  /* agenda:inicio */
+  const DAY_MINUTES = 1440;
+  const dayNumber = (date) => Date.parse(date + 'T00:00:00Z') / 86_400_000;
+  function intervalo(date, from, until) {
+    const base = dayNumber(date) * DAY_MINUTES;
+    const to = until > from ? until : until + DAY_MINUTES;
+    return { from, to, start: base + from, end: base + to };
+  }
+  const conflita = (a,b) => a.start < b.end && b.start < a.end;
+  /* agenda:fim */
+  const QUARTER = 15;
+  const STORE_KEY = 'programa:guardadas';
+
+  /* ---------- names come from the two filters ---------- */
+  const track = find('#track');
+  const venue = find('#venue');
+  const names = (select) => new Map([...select.options].filter((option) => option.value).map((option) => [option.value, option.textContent]));
+  const tracks = names(track);
+  const venues = names(venue);
+
+
+  /* ---------- days and sessions, read from the lists ---------- */
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.9 6.3.7-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.7z"/></svg>';
+  const days = [...document.querySelectorAll('[data-dia]')].map((section) => ({ section, date: section.dataset.dia, list: section.querySelector('ol') }));
+  const sessions = days.flatMap((day) => [...day.list.querySelectorAll('[data-sessao]')].map((item) => {
+    const { dataset } = item;
+    const from = parseTime(dataset.inicio);
+    const until = parseTime(dataset.fim);
+    const session = {
+      id: dataset.sessao, item, day, ...intervalo(day.date, from, until), track: dataset.trilha, venue: dataset.local,
+      name: item.querySelector('[data-nome]').textContent.trim(),
+      about: item.querySelector('[data-sobre]')?.textContent.trim() ?? '',
+    };
+    session.hours = `${clock(session.from)} às ${clock(session.to)}`;
+    session.trackName = tracks.get(session.track) ?? session.track;
+    session.venueName = venues.get(session.venue) ?? session.venue;
+    session.live = make('span', { class: 'live' });
+    session.clash = make('p', { class: 'clash' });
+    session.open = make('button', { type: 'button', class: 'session', 'aria-haspopup': 'dialog' },
+      make('span', { class: 'from', text: clock(session.from) }), make('strong', { text: session.name }),
+      make('span', { class: 'place', text: `${session.venueName}, até ${clock(session.to)}` }), make('span', { class: 'track', text: session.trackName }), session.live);
+    session.keep = make('button', { type: 'button', class: 'keep' });
+    session.keep.innerHTML = STAR;
+    session.open.addEventListener('click', () => showDetails(session));
+    session.keep.addEventListener('click', () => toggle(session));
+    item.style.setProperty('--fill', `var(--${session.track}, var(--musica))`);
+    item.replaceChildren(session.open, session.keep, session.clash);
+    return session;
+  }));
+
+  /* ---------- wide grid: one column per place, one line per quarter of an hour ---------- */
+  function layGrid(day, shown) {
+    for (const extra of day.list.querySelectorAll('.hour, .venue')) extra.remove();
+    if (!shown.length) return;
+    const columns = [...venues.keys()].filter((name) => shown.some((session) => session.venue === name));
+    for (const { venue: name } of shown) if (!columns.includes(name)) columns.push(name);
+    const first = Math.floor(Math.min(...shown.map(({ from }) => from)) / 60) * 60;
+    const last = Math.ceil(Math.max(...shown.map(({ to }) => to)) / 60) * 60;
+    const line = (minutes) => Math.floor((minutes - first) / QUARTER) + 2;
+    day.list.style.setProperty('--locais', columns.length);
+    const extras = columns.map((name, i) => {
+      const node = make('li', { class: 'venue', 'aria-hidden': 'true', text: venues.get(name) ?? name });
+      node.style.setProperty('--coluna', i + 1);
+      return node;
+    });
+    for (let hour = first; hour < last; hour += 60) {
+      const node = make('li', { class: 'hour', 'aria-hidden': 'true', text: clock(hour) });
+      node.style.setProperty('--linha', line(hour));
+      extras.push(node);
+    }
+    day.list.prepend(...extras);
+    for (const session of shown) {
+      session.item.style.setProperty('--coluna', columns.indexOf(session.venue) + 1);
+      session.item.style.setProperty('--linha', line(session.from));
+      session.item.style.setProperty('--quartos', Math.max(3, Math.ceil((session.to - session.from) / QUARTER)));
+    }
+    // Sessions at the same time in the same place share the column side by side.
+    for (const name of columns) {
+      let group = [];
+      let groupEnd = 0;
+      const close = () => {
+        const lanes = [];
+        for (const session of group) {
+          const free = lanes.findIndex((end) => end <= session.from);
+          const lane = free < 0 ? lanes.length : free;
+          lanes[lane] = session.to;
+          session.item.style.setProperty('--faixa', lane);
+        }
+        for (const session of group) session.item.style.setProperty('--faixas', lanes.length);
+        group = [];
+        groupEnd = 0;
+      };
+      for (const session of shown.filter((other) => other.venue === name).sort((a, b) => a.from - b.from)) {
+        if (session.from >= groupEnd) close();
+        group.push(session);
+        groupEnd = Math.max(groupEnd, session.to);
+      }
+      close();
+    }
+  }
+
+  /* ---------- day and filters ---------- */
+  const dates = [...document.querySelectorAll('#dates a')].map((link, i) => {
+    const button = make('button', { type: 'button', 'aria-pressed': 'false' }, ...link.childNodes);
+    button.addEventListener('click', () => { current = days[i]; refresh(); });
+    link.replaceWith(button);
+    return button;
+  });
+  let current = days.find((day) => day.date === civil().date) ?? days[0];
+  function refresh() {
+    days.forEach((day, i) => {
+      day.section.hidden = day !== current;
+      dates[i]?.setAttribute('aria-pressed', String(day === current));
+    });
+    const shown = sessions.filter((session) => session.day === current && (!track.value || session.track === track.value) && (!venue.value || session.venue === venue.value));
+    for (const session of sessions) if (session.day === current) session.item.hidden = !shown.includes(session);
+    const none = find('#none');
+    none.replaceChildren();
+    if (!shown.length) {
+      const filtered = track.value || venue.value;
+      none.append(filtered ? 'Nenhuma sessão com esses filtros neste dia. ' : 'A programação deste dia entra aqui em breve.');
+      if (filtered) none.append(make('button', { type: 'button', text: 'Limpar filtros', onclick: () => { track.value = ''; venue.value = ''; refresh(); track.focus(); } }));
+    }
+    layGrid(current, shown);
+    markLive();
+  }
+  track.addEventListener('change', refresh);
+  venue.addEventListener('change', refresh);
+  function markLive() {
+    const now = civil();
+    const minute = dayNumber(now.date) * DAY_MINUTES + now.minutes;
+    for (const session of sessions) session.live.textContent = minute >= session.start && minute < session.end ? 'Acontecendo agora' : '';
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) markLive(); });
+
+  /* ---------- kept sessions ---------- */
+  const known = new Map(sessions.map((session) => [session.id, session]));
+  let stored = true;
+  function load() {
+    try {
+      const list = JSON.parse(localStorage.getItem(STORE_KEY) ?? '[]');
+      return new Set(Array.isArray(list) ? list.filter((id) => known.has(id)) : []);
+    } catch {
+      stored = false;
+      return new Set();
+    }
+  }
+  let kept = load();
+  function store() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify([...kept]));
+      stored = true;
+    } catch {
+      stored = false;
+    }
+  }
+  const mine = () => sessions.filter(({ id }) => kept.has(id)).sort((a, b) => a.start - b.start);
+  const clashesOf = (session) => mine().filter((other) => other !== session && conflita(session, other));
+  const clashText = (session) => clashesOf(session).map((other) => `Bate com “${other.name}”, das ${clock(Math.max(session.from, session.from + other.start - session.start))} às ${clock(Math.min(session.to, session.from + other.end - session.start))}.`).join(' ');
+  const shortDay = (date) => formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' });
+
+  function showKept() {
+    for (const session of sessions) {
+      const on = kept.has(session.id);
+      session.keep.setAttribute('aria-pressed', String(on));
+      session.keep.setAttribute('aria-label', `Guardar ${session.name}`);
+      session.clash.textContent = on ? clashText(session) : '';
+    }
+    const list = mine();
+    find('#to-list').textContent = list.length ? `Minha lista (${list.length})` : 'Minha lista';
+    find('#mine').replaceChildren(...list.map((session) => {
+      const clash = clashText(session);
+      return make('li', {}, make('span', { text: `${shortDay(session.day.date)}, ${session.hours}` }),
+        make('strong', { text: `${session.name}, ${session.venueName}` }),
+        make('button', { type: 'button', text: 'Tirar', 'aria-label': `Tirar ${session.name} da lista`, onclick: () => { toggle(session); (find('#mine button') ?? find('#track')).focus(); } }),
+        clash ? make('p', { class: 'clash', text: clash }) : null);
+    }));
+    find('#mine-note').textContent = !list.length ? 'Nada guardado ainda. Toque na estrela de uma sessão e ela aparece aqui, com aviso quando dois horários baterem.'
+      : stored ? 'A lista fica guardada só neste aparelho.'
+        : 'Este navegador não deixou guardar a lista. Ela vale até a página fechar: copie antes de sair.';
+    find('#copy').hidden = !list.length;
+    find('#copy-note').textContent = '';
+  }
+  function toggle(session) {
+    if (kept.has(session.id)) kept.delete(session.id);
+    else kept.add(session.id);
+    store();
+    showKept();
+  }
+  window.addEventListener('storage', (event) => { if (event.key === STORE_KEY) { kept = load(); showKept(); } });
+  find('#copy').addEventListener('click', async () => {
+    const text = mine().map((session) => `${shortDay(session.day.date)}, ${session.hours}: ${session.name} (${session.venueName})`).join('\n');
+    const note = find('#copy-note');
+    try {
+      await navigator.clipboard.writeText(text);
+      note.textContent = 'Lista copiada.';
+    } catch {
+      const box = make('textarea', { class: 'sixm-texto', readonly: true, rows: '5', 'aria-label': 'Minha lista em texto' });
+      box.value = text;
+      note.replaceChildren('Selecione e copie:', box);
+      box.select();
+    }
+  });
+
+  /* ---------- details ---------- */
+  const details = find('#details');
+  let inView = null;
+  function showDetails(session) {
+    inView = session;
+    details.style.setProperty('--fill', `var(--${session.track}, var(--musica))`);
+    find('#details-title').textContent = session.name;
+    find('#details-when').textContent = `${shortDay(session.day.date)}, ${session.hours} (${duration(session.to - session.from)}). ${session.venueName}, ${session.trackName.toLocaleLowerCase(SixM.locale)}.`;
+    find('#details-text').textContent = session.about;
+    showDetailsKept();
+    if (!details.open) details.showModal();
+  }
+  function showDetailsKept() {
+    const on = kept.has(inView.id);
+    find('#details-keep').textContent = on ? 'Tirar da minha lista' : 'Guardar na minha lista';
+    find('#details-clash').textContent = on ? clashText(inView) : '';
+  }
+  find('#details-keep').addEventListener('click', () => { toggle(inView); showDetailsKept(); });
+  find('#details-close').addEventListener('click', () => details.close());
+  details.addEventListener('click', (event) => { if (event.target === details) details.close(); });
+
+  refresh();
+  showKept();
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

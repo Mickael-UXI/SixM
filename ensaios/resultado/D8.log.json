@@ -1,0 +1,17 @@
+{
+  "caso": "D8",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "origem": "Botica • SixM.contact, whatsapp e render",
+    "mensagem": "Olá! Quero fazer este pedido:\n1x Amostra, 100 ml: R$ 48,00\n1x Amostra, 100 ml: R$ 62,00\nTotal dos produtos: R$ 110,00. Frete a combinar."
+  },
+  "observado": [
+    "https:",
+    "wa.me",
+    true,
+    "Olá! Quero fazer este pedido:\n1x Amostra, 100 ml: R$ 48,00\n1x Amostra, 100 ml: R$ 62,00\nTotal dos produtos: R$ 110,00. Frete a combinar."
+  ],
+  "decisao": "O endereço gerado para o destinatário de teste e o texto decodificado conferem com os dois itens e o total.",
+  "limite": "Somente geração local do link. Nenhuma abertura do aplicativo, entrega, leitura, cobrança ou reserva foi verificada."
+}

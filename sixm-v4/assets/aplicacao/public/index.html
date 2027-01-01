@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cais · Caderno de projetos</title>
+  <link rel="stylesheet" href="/cais.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="marca"><svg width="35" height="32" viewBox="0 0 35 32" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+      <path d="M2 32V18A15 15 0 0 1 32 18V32M9 32V18A8 8 0 0 1 25 18V32M17 32V17"/>
+    </svg>Cais</div>
+    <span class="rotulo">Caderno de projetos</span>
+    <button id="sair" type="button" class="leve" hidden>Sair</button>
+  </header>
+  <main>
+    <noscript>Ative o JavaScript para entrar no Cais.</noscript>
+    <p id="aviso" role="status" aria-live="polite">Consultando sua sessão…</p>
+    <section id="acesso" aria-labelledby="titulo" hidden>
+      <div class="capa">
+        <p class="rotulo">Arquivo do estúdio</p>
+        <h1 id="titulo">Cada projeto<br>no seu <em>tempo.</em></h1>
+        <p>Guarde o pedido de cada cliente e acompanhe o trabalho da primeira conversa à entrega.</p>
+        <svg viewBox="0 0 480 136" fill="none" aria-hidden="true">
+          <circle cx="343" cy="52" r="44" fill="#ffb28e"/>
+          <path d="M0 64Q100 30 225 66T480 72V136H0" fill="#124538"/>
+          <g stroke="#82b3a5" stroke-width="1.5">
+            <path id="onda" d="M0 64Q100 30 225 66T480 72"/>
+            <use href="#onda" y="12"/><use href="#onda" y="24"/><use href="#onda" y="36"/><use href="#onda" y="48"/>
+          </g>
+        </svg>
+      </div>
+      <form id="conta" method="post">
+        <h2 id="modo">Entrar</h2>
+        <label>Usuário<input name="usuario" required minlength="3" maxlength="32" pattern="[a-zA-Z0-9._\-]{3,32}" autocomplete="username" aria-describedby="dica"></label>
+        <small id="dica">Use letras sem acento, números, ponto, traço ou sublinhado.</small>
+        <label>Senha<input name="senha" required type="password" minlength="12" maxlength="128" autocomplete="current-password"></label>
+        <small>De 12 a 128 caracteres.</small>
+        <button id="entrar">Entrar</button>
+        <button type="button" id="trocar" class="leve">Criar conta local</button>
+      </form>
+    </section>
+    <section id="painel" aria-labelledby="boas-vindas" hidden>
+      <p class="rotulo" id="autor"></p>
+      <h1 id="boas-vindas" tabindex="-1">Meus projetos</h1>
+      <div class="colunas">
+        <form id="novo" method="post">
+          <h2>Novo briefing</h2>
+          <label>Cliente<input name="cliente" required maxlength="80"></label>
+          <label>Projeto<input name="projeto" required maxlength="100"></label>
+          <label>Pedido do cliente<textarea name="resumo" required rows="5" maxlength="2000"></textarea></label>
+          <button>Salvar briefing</button>
+        </form>
+        <div>
+          <div class="barra"><h2 id="contagem">Briefings</h2><button class="leve" id="atualizar" type="button">Atualizar</button></div>
+          <div id="itens"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <template id="cartao">
+    <article>
+      <p class="rotulo"></p>
+      <h3></h3>
+      <p class="pedido"></p>
+      <div class="barra">
+        <time></time>
+        <select>
+          <option value="entrada">Entrada</option>
+          <option value="producao">Em produção</option>
+          <option value="entregue">Entregue</option>
+        </select>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

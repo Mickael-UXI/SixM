@@ -1,0 +1,16 @@
+{
+  "caso": "D4",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "dataSimulada": "2026-07-02",
+    "validas": []
+  },
+  "observado": [
+    0,
+    false,
+    true
+  ],
+  "decisao": "A vigência de € 20 acabou em 30/06. A tabela de R$ 20 se aplica ao Brasil. Mantive a estrutura sem preço.",
+  "limite": "Solicitar a tabela portuguesa em euros vigente em 02/07/2026."
+}

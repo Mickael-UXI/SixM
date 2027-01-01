@@ -1,0 +1,326 @@
+{
+  "noite/violet": {
+    "top": "#0a0512",
+    "title": "#f3effa",
+    "page": "#0b0614",
+    "text": "#b4a9c6",
+    "button": "#7023f6",
+    "label": "#ffffff",
+    "accent": "#ab7aff"
+  },
+  "noite/ocean": {
+    "top": "#050912",
+    "title": "#eff3fb",
+    "page": "#060a14",
+    "text": "#a9b3c6",
+    "button": "#0f56e6",
+    "label": "#ffffff",
+    "accent": "#7de3fc"
+  },
+  "noite/aurora": {
+    "top": "#070512",
+    "title": "#f1f0fa",
+    "page": "#080613",
+    "text": "#aeaac5",
+    "button": "#472ee5",
+    "label": "#ffffff",
+    "accent": "#86f3d2"
+  },
+  "noite/sunset": {
+    "top": "#11060a",
+    "title": "#f9f0f4",
+    "page": "#13070b",
+    "text": "#c4abb4",
+    "button": "#d3175c",
+    "label": "#ffffff",
+    "accent": "#ffb87a"
+  },
+  "noite/rose": {
+    "top": "#11060d",
+    "title": "#f9f1f6",
+    "page": "#12070e",
+    "text": "#c3adbb",
+    "button": "#bf1d83",
+    "label": "#ffffff",
+    "accent": "#fa809e"
+  },
+  "noite/ruby": {
+    "top": "#110607",
+    "title": "#f9f0f1",
+    "page": "#120708",
+    "text": "#c3acae",
+    "button": "#cf1729",
+    "label": "#ffffff",
+    "accent": "#fc9b7d"
+  },
+  "noite/emerald": {
+    "top": "#06110c",
+    "title": "#f1f9f5",
+    "page": "#07120d",
+    "text": "#adc3b8",
+    "button": "#0b7a46",
+    "label": "#ffffff",
+    "accent": "#8eeb9e"
+  },
+  "noite/lagoon": {
+    "top": "#051012",
+    "title": "#eff9fa",
+    "page": "#061213",
+    "text": "#aac2c5",
+    "button": "#077283",
+    "label": "#ffffff",
+    "accent": "#88f2e0"
+  },
+  "noite/amber": {
+    "top": "#100b07",
+    "title": "#f8f5f1",
+    "page": "#110c08",
+    "text": "#c1b7af",
+    "button": "#a24f07",
+    "label": "#ffffff",
+    "accent": "#ffd77a"
+  },
+  "noite/gold": {
+    "top": "#0e0c0a",
+    "title": "#f6f5f3",
+    "page": "#0f0d0b",
+    "text": "#bbb9b4",
+    "button": "#875c12",
+    "label": "#ffffff",
+    "accent": "#f3da86"
+  },
+  "noite/graphite": {
+    "top": "#0a0b0d",
+    "title": "#f4f4f6",
+    "page": "#0b0c0e",
+    "text": "#b4b7bb",
+    "button": "#555d6d",
+    "label": "#ffffff",
+    "accent": "#adbdcd"
+  },
+  "noite/neon": {
+    "top": "#100413",
+    "title": "#f9effb",
+    "page": "#120514",
+    "text": "#c2a8c7",
+    "button": "#b510d5",
+    "label": "#ffffff",
+    "accent": "#7aedff"
+  },
+  "prancheta/": {
+    "top": "#f1f1ee",
+    "title": "#111216",
+    "page": "#f1f1ee",
+    "text": "#55585f",
+    "button": "#1b36c4",
+    "label": "#ffffff",
+    "accent": "#1b36c4"
+  },
+  "prancheta/terra": {
+    "top": "#f1efea",
+    "title": "#1a1511",
+    "page": "#f1efea",
+    "text": "#5f564e",
+    "button": "#8a3b12",
+    "label": "#ffffff",
+    "accent": "#8a3b12"
+  },
+  "prancheta/mata": {
+    "top": "#eef1ec",
+    "title": "#101612",
+    "page": "#eef1ec",
+    "text": "#4f5a53",
+    "button": "#14603a",
+    "label": "#ffffff",
+    "accent": "#14603a"
+  },
+  "botica/": {
+    "top": "#e6e8e0",
+    "title": "#1d281f",
+    "page": "#2c4a35",
+    "text": "#eef1e8",
+    "button": "#2c4a35",
+    "label": "#ffffff",
+    "accent": "#2c4a35"
+  },
+  "botica/argila": {
+    "top": "#ede5dd",
+    "title": "#2b1d18",
+    "page": "#6b3326",
+    "text": "#f8efe8",
+    "button": "#6b3326",
+    "label": "#ffffff",
+    "accent": "#6b3326"
+  },
+  "botica/azul": {
+    "top": "#e3e8ec",
+    "title": "#17222c",
+    "page": "#22405c",
+    "text": "#edf3f7",
+    "button": "#22405c",
+    "label": "#ffffff",
+    "accent": "#22405c"
+  },
+  "grito/": {
+    "top": "#ffd60a",
+    "title": "#1c0530",
+    "page": "#ffd60a",
+    "text": "#1c0530",
+    "button": "#3b0a66",
+    "label": "#ffffff",
+    "accent": "#3b0a66"
+  },
+  "grito/morango": {
+    "top": "#ffc9d6",
+    "title": "#33040f",
+    "page": "#ffc9d6",
+    "text": "#33040f",
+    "button": "#9d0f3b",
+    "label": "#ffffff",
+    "accent": "#9d0f3b"
+  },
+  "grito/limao": {
+    "top": "#c8f169",
+    "title": "#08210f",
+    "page": "#c8f169",
+    "text": "#08210f",
+    "button": "#0d4d2f",
+    "label": "#ffffff",
+    "accent": "#0d4d2f"
+  },
+  "painel/": {
+    "top": "#fbfcfc",
+    "title": "#0f1715",
+    "page": "#ffffff",
+    "text": "#56625f",
+    "button": "#0b6b57",
+    "label": "#ffffff",
+    "accent": "#0b6b57"
+  },
+  "painel/indigo": {
+    "top": "#fbfbfe",
+    "title": "#12132b",
+    "page": "#ffffff",
+    "text": "#585a74",
+    "button": "#3a3fbf",
+    "label": "#ffffff",
+    "accent": "#3a3fbf"
+  },
+  "painel/grafite": {
+    "top": "#fbfbfb",
+    "title": "#111317",
+    "page": "#ffffff",
+    "text": "#575c66",
+    "button": "#23262d",
+    "label": "#ffffff",
+    "accent": "#23262d"
+  },
+  "cadeira/": {
+    "top": "#0f2340",
+    "title": "#efece4",
+    "page": "#efece4",
+    "text": "#575d69",
+    "button": "#b92a1e",
+    "label": "#ffffff",
+    "accent": "#b92a1e"
+  },
+  "cadeira/couro": {
+    "top": "#17130f",
+    "title": "#f1eade",
+    "page": "#f1eade",
+    "text": "#575d69",
+    "button": "#83520a",
+    "label": "#ffffff",
+    "accent": "#83520a"
+  },
+  "cadeira/mata": {
+    "top": "#11332a",
+    "title": "#eef0e8",
+    "page": "#eef0e8",
+    "text": "#575d69",
+    "button": "#a03a10",
+    "label": "#ffffff",
+    "accent": "#a03a10"
+  },
+  "fluxo/": {
+    "top": "#1b1f23",
+    "title": "#f0f3f4",
+    "page": "#c4f042",
+    "text": "#161a08",
+    "button": "#c4f042",
+    "label": "#161a08",
+    "accent": "#c4f042"
+  },
+  "fluxo/papel": {
+    "top": "#eef1f2",
+    "title": "#14191c",
+    "page": "#0b5e58",
+    "text": "#ffffff",
+    "button": "#0b5e58",
+    "label": "#ffffff",
+    "accent": "#0b5e58"
+  },
+  "fluxo/ardosia": {
+    "top": "#2a2d38",
+    "title": "#f2f2f6",
+    "page": "#f0c987",
+    "text": "#241a08",
+    "button": "#f0c987",
+    "label": "#241a08",
+    "accent": "#f0c987"
+  },
+  "ensaio/": {
+    "top": "#d4d6d3",
+    "title": "#16181a",
+    "page": "#d4d6d3",
+    "text": "#45494b",
+    "button": "#16181a",
+    "label": "#f4f5f3",
+    "accent": "#16181a"
+  },
+  "ensaio/camara": {
+    "top": "#200e0d",
+    "title": "#f8dfd8",
+    "page": "#200e0d",
+    "text": "#d2a79d",
+    "button": "#ff7a5f",
+    "label": "#200e0d",
+    "accent": "#ff7a5f"
+  },
+  "ensaio/neblina": {
+    "top": "#eceff4",
+    "title": "#1f2630",
+    "page": "#eceff4",
+    "text": "#4d5866",
+    "button": "#2f4b6b",
+    "label": "#ffffff",
+    "accent": "#2f4b6b"
+  },
+  "programa/": {
+    "top": "#ff5a36",
+    "title": "#16123a",
+    "page": "#16123a",
+    "text": "#bdb6e0",
+    "button": "#16123a",
+    "label": "#ff5a36",
+    "accent": "#ff5a36"
+  },
+  "programa/mangue": {
+    "top": "#0e5343",
+    "title": "#e4f5d0",
+    "page": "#f1f6f2",
+    "text": "#47615a",
+    "button": "#e4f5d0",
+    "label": "#0e5343",
+    "accent": "#0e5343"
+  },
+  "programa/nevoa": {
+    "top": "#c8ccd6",
+    "title": "#1b1f2b",
+    "page": "#1b1f2b",
+    "text": "#b3b9c8",
+    "button": "#1b1f2b",
+    "label": "#c8ccd6",
+    "accent": "#dfe3ee"
+  }
+}

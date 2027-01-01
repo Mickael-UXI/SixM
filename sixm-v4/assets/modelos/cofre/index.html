@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="cofre" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipamentos · Acervo 12</title>
+<meta name="description" content="Registrar saídas e devoluções com limites e desfazer a última operação. Acervo 12 em demonstração local.">
+<meta property="og:title" content="Equipamentos · Acervo 12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%20-4%2040%2040%22%3E%3Crect%20x=%22-4%22%20y=%22-4%22%20width=%2240%22%20height=%2240%22%20rx=%228%22%20fill=%22%238f340f%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%23ffffff%22%20d=%22M2%205H30V28H2ZM5%209V24H27V9ZM11%2012H21V16H11Z%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#ece9df;--ink:#27251c;--paper:#fffdf5;--accent:#8f340f;--on:#ffffff;}
+[data-cores="forja"]{--bg:#271e18;--ink:#fff1de;--paper:#372920;--accent:#ffa765;--on:#301b08;}
+[data-cores="frio"]{--bg:#edf0f5;--ink:#1f2c42;--paper:#ffffff;--accent:#264c87;--on:#ffffff;}
+*{box-sizing:border-box;min-width:0}
+html{--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--hint:color-mix(in srgb,var(--ink) 79%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--pad:clamp(1rem,3vw,2.1rem);scroll-padding:1rem}
+body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden],html:not(.js) [data-ui],html.js [data-static]{display:none!important}
+main{width:min(92%,72rem);margin:auto;padding:clamp(1rem,3vw,2.75rem) 0 3rem}
+header,.row,.spread,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+.brand{font-size:1.23rem;letter-spacing:-.04em;flex-wrap:nowrap}
+.mark{width:2.1rem;flex:none;color:var(--accent)}
+.art{display:block;width:100%;height:auto;color:var(--accent)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.8rem)}
+h2{font-size:1.35rem}
+small,.note,[data-static]{font-size:.92rem;color:var(--hint)}
+.tag{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+button,input,select,summary,textarea{font:inherit;color:inherit;max-width:100%;min-height:46px;touch-action:manipulation;scroll-margin:1rem;accent-color:var(--accent)}
+button,input,select,textarea{padding:.62rem .85rem;border-radius:.5rem;border:1px solid var(--hint);background:var(--paper);min-width:min(46px,100%)}
+input,select,textarea{width:100%;color:var(--ink)}
+button{cursor:pointer;font-weight:650;border-color:var(--line)}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.18em}
+button:disabled{cursor:default;border-style:dashed;color:var(--hint)}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+summary{cursor:pointer;padding:.7rem 0}
+label{display:block;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+[data-static]{padding:1rem 0}
+main{max-width:67rem}
+header{margin-bottom:2.4rem}
+.brand,.tag,h2,button,dd{font-family:var(--mono)}
+h1{font-size:clamp(2rem,7vw,5.25rem);font-weight:850;letter-spacing:-.06em}
+.ficha{display:grid;grid-template-columns:1fr 1.15fr;border:2px solid;margin:1.55rem 0;background:var(--paper);box-shadow:5px 5px var(--ink)}
+section,aside{padding:var(--pad)}
+section{border-right:2px dashed var(--line)}
+.art{max-width:23rem;margin:1.45rem auto}
+select,input,button{border-radius:0;border-color:var(--ink)}
+select,input{font-family:var(--mono);margin:.35rem 0 1rem}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+dt{font-weight:600}
+dd{font-size:2rem;color:var(--accent);font-weight:700}
+.row button{flex-grow:1}
+h2{font-size:1.22rem}
+#aviso{margin-top:1rem;color:var(--accent);font-weight:650}
+ol{padding:0;list-style-position:inside;margin-top:1.25rem}
+li{padding:.75rem 0;border-top:1px solid var(--line)}
+#vazio{margin:1rem 0}
+footer{padding-top:.75rem}
+@media(max-width:46rem){.ficha{grid-template-columns:1fr}section{border-right:0;border-bottom:2px dashed var(--line)}.art{max-width:14rem;margin:.75rem auto}}
+.consulta{padding:var(--pad);margin-top:1.6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);font-size:1rem}
+.consulta h2{margin-bottom:1rem}
+.consulta ul{padding-left:1.3rem}
+.consulta li{margin:.45rem 0}
+</style>
+</head>
+<body data-demo>
+<main>
+<header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M2 5H30V28H2ZM5 9V24H27V9ZM11 12H21V16H11Z"/></svg><strong data-marca>Acervo 12</strong></div><span class="tag">Almoxarifado · Estúdio A</span></header>
+<h1>Equipamentos</h1>
+<div data-static class="consulta">
+  <h2>Saldo inicial de demonstração</h2>
+  <ul>
+    <li>CA01 · Câmera digital · 4 disponíveis e 2 em uso.</li>
+    <li>TR02 · Tripé · 8 disponíveis e nenhuma unidade em uso.</li>
+    <li>LE03 · Lente 50 mm · Todas as 3 unidades estão em uso.</li>
+  </ul>
+  <p>Ative o JavaScript para registrar uma movimentação local.</p>
+</div>
+<div class="ficha">
+  <section>
+    <p class="tag">Ficha de circulação</p>
+    <svg class="art" viewBox="0 0 320 144" aria-hidden="true">
+      <g fill="var(--tint)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+        <path d="M37 24H95L103 10H168L176 24H201Q215 24 215 36V119Q215 131 203 131H35Q21 131 21 117V39Q21 24 37 24Z"/>
+        <path d="M21 51H215M21 114H215M61 51V114M32 36H53M181 36H202M36 17H65"/>
+        <circle cx="132" cy="79" r="52" fill="var(--paper)"/><circle cx="132" cy="79" r="43" stroke-dasharray="2 4"/>
+        <circle cx="132" cy="79" r="33" fill="currentColor"/><circle cx="132" cy="79" r="22" stroke="var(--paper)"/>
+        <path d="M230 48H303V129H230ZM236 39H297V48H236ZM230 93H303M230 115H303M237 60H296M237 66H296M237 72H296M237 78H296"/>
+      </g>
+      <circle cx="122" cy="67" r="7" fill="var(--paper)"/>
+      <path d="M11 137H310" stroke="currentColor" stroke-width="2"/>
+    </svg>
+    <div data-ui>
+      <label for="item">Equipamento</label>
+      <select id="item">
+        <option value="CA01" data-total="6" data-saldo="4">CA01 · Câmera digital</option>
+        <option value="TR02" data-total="8" data-saldo="8">TR02 · Tripé</option>
+        <option value="LE03" data-total="3" data-saldo="0">LE03 · Lente 50 mm</option>
+      </select>
+      <dl><div><dt>Disponíveis</dt><dd id="livres"></dd></div><div><dt>Em uso</dt><dd id="uso"></dd></div></dl>
+      <label for="qtd">Quantidade</label>
+      <input id="qtd" type="number" step="1" min="1" value="1" inputmode="numeric" required>
+      <div class="row"><button id="retirar" class="primary">Retirar</button><button id="devolver">Devolver</button></div>
+      <p role="status" id="aviso"></p>
+    </div>
+  </section>
+  <aside>
+    <div class="spread"><h2>Movimentações</h2><button id="desfazer" data-ui disabled>Desfazer última</button></div>
+    <p id="vazio">Nenhuma movimentação nesta sessão.</p>
+    <ol id="lista" reversed></ol>
+  </aside>
+</div>
+<footer class="spread"><p class="note">Acervo fictício. Restaurar ou recarregar apaga as alterações locais.</p><button id="reset" data-ui>Restaurar acervo</button></footer>
+</main>
+<script>
+'use strict';
+const tema = new URLSearchParams(location.search).get('cores');
+if (["forja", "frio"].includes(tema)) document.documentElement.dataset.cores = tema;
+const el = id => document.getElementById(id);
+const itens = [...el('item').options];
+const saldos = new Map();
+const historico = [];
+const atual = () => el('item').selectedOptions[0];
+function exibir(mensagem = '') {
+  const item = atual();
+  const livres = saldos.get(item);
+  el('livres').textContent = livres;
+  el('uso').textContent = Number(item.dataset.total) - livres;
+  el('aviso').textContent = mensagem || (livres ? livres + ' disponíveis para retirada.' : 'Sem unidades disponíveis.');
+  el('vazio').hidden = historico.length > 0;
+  el('desfazer').disabled = historico.length === 0;
+}
+function mover(sentido) {
+  const item = atual();
+  const n = el('qtd').valueAsNumber;
+  const saldo = saldos.get(item);
+  if (!Number.isSafeInteger(n) || n < 1) return exibir('Use um número inteiro positivo.');
+  const novo = saldo + sentido * n;
+  if (novo < 0) return exibir('Saldo insuficiente para retirar essa quantidade.');
+  if (novo > Number(item.dataset.total)) return exibir('Devolução acima da quantidade em uso.');
+  historico.push({ item, saldo });
+  saldos.set(item, novo);
+  const linha = document.createElement('li');
+  linha.textContent = item.textContent + ' · ' + (sentido > 0 ? 'Devolução' : 'Retirada') + ' de ' + n + ' · Saldo ' + novo;
+  el('lista').prepend(linha);
+  exibir(linha.textContent);
+}
+function restaurar() {
+  historico.length = 0;
+  el('lista').replaceChildren();
+  for (const item of itens) saldos.set(item, Number(item.dataset.saldo));
+  el('item').selectedIndex = 0;
+  el('qtd').value = 1;
+  exibir();
+}
+el('item').onchange = () => { el('qtd').value = 1; exibir(); };
+el('retirar').onclick = () => mover(-1);
+el('devolver').onclick = () => mover(1);
+el('desfazer').onclick = () => {
+  const ultimo = historico.pop();
+  if (!ultimo) return;
+  saldos.set(ultimo.item, ultimo.saldo);
+  ultimo.item.selected = true;
+  el('lista').firstElementChild.remove();
+  exibir('Movimentação desfeita. Saldo de ' + ultimo.saldo + '.');
+  if (!historico.length) el('item').focus();
+};
+el('reset').onclick = restaurar;
+restaurar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

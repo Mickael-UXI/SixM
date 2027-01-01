@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="painel" data-whatsapp="5500000000000" data-moeda="BRL" data-fuso="America/Sao_Paulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balcão | Pedidos do seu negócio em uma tela</title>
+<meta name="description" content="Receba, prepare e entregue pedidos sem caderno e sem conversa perdida.">
+<meta property="og:title" content="Balcão, todo pedido em uma tela só">
+<meta property="og:description" content="Receba, prepare e entregue pedidos sem caderno e sem conversa perdida.">
+<meta name="theme-color" content="#0b6b57">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Geist"; font-weight: 100 900; font-display: swap; src: url("fonts/geist-latin-wght-normal.woff2") format("woff2"); }
+:root { --bg: #fbfcfc; --panel: #fff; --ink: #0f1715; --mute: #56625f; --line: #e0e7e5; --accent: #0b6b57; --soft: #e6f3ef; --warn: #8a5300; --warn-soft: #fdf0d8; }
+/* Color sets: pick one with <html data-cores="name">. */
+[data-cores="indigo"] { --bg: #fbfbfe; --ink: #12132b; --mute: #585a74; --line: #e2e3ee; --accent: #3a3fbf; --soft: #ebecfb; }
+[data-cores="grafite"] { --bg: #fbfbfb; --ink: #111317; --mute: #575c66; --line: #e3e5e8; --accent: #23262d; --soft: #eef0f2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.55 "Geist", sans-serif; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--line); background: var(--panel); }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+header a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+header .mark { gap: .5rem; font-weight: 700; font-size: 1.15rem; }
+.mark i { width: 18px; height: 18px; border-radius: 5px; background: var(--accent); box-shadow: inset 0 -6px 0 rgb(255 255 255 / .35); }
+header nav { display: flex; gap: 2rem; color: var(--mute); }
+.button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.25rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #fff; font-weight: 550; text-decoration: none; white-space: nowrap; }
+.button.quiet { background: var(--panel); border-color: var(--line); color: var(--ink); }
+.button[aria-disabled="true"] { background: var(--bg); border-color: var(--line); color: var(--mute); }
+.hero { padding-block: clamp(3rem, 7vw, 5.5rem) 2.5rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: end; }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 650; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+.hero p { color: var(--mute); font-size: 1.15rem; margin-bottom: 1.5rem; max-width: 28rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.app { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 35%, transparent); overflow: hidden; }
+.app-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 1.25rem; border-bottom: 1px solid var(--line); }
+.app-bar dl { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }
+.app-bar dl div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; }
+.app-bar dt { color: var(--mute); }
+.app-bar dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.app-bar .tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+.stages { display: none; }
+.columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 24rem; }
+.column { padding: 1rem; border-right: 1px solid var(--line); background: var(--bg); }
+.column:last-child { border-right: 0; }
+.column .none { color: var(--mute); font-size: .95rem; }
+.column h2 { display: flex; justify-content: space-between; font-size: .95rem; font-weight: 600; margin-bottom: .75rem; }
+.column h2 span { color: var(--mute); font-variant-numeric: tabular-nums; }
+.column ul { list-style: none; display: grid; gap: .75rem; }
+.order { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .9rem; }
+.order header { border: 0; display: flex; justify-content: space-between; font-weight: 600; }
+.order header span:first-child, .order p { overflow-wrap: anywhere; }
+.order p { color: var(--mute); font-size: .92rem; margin-block: .25rem .6rem; }
+.order footer { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: 0; border: 0; font-variant-numeric: tabular-nums; }
+.order button { min-width: 44px; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 9px; background: var(--soft); font-weight: 550; }
+.tag { border-radius: 99px; padding: .1rem .6rem; background: var(--soft); color: var(--accent); font-size: .85rem; }
+/* What happened is said above the board, near the button that caused it. */
+#demo { display: flex; flex-direction: column; }
+.hint { order: -1; min-height: 3.1em; display: grid; place-content: center; text-align: center; color: var(--mute); margin-bottom: .5rem; font-size: 1rem; }
+.hint.warn { color: var(--ink); font-weight: 600; }
+.features { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; padding-block: clamp(4rem, 9vw, 7rem); }
+.features > h2 { grid-column: 1 / -1; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; line-height: 1.1; margin-bottom: 1rem; }
+.card { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); padding: 1.75rem; }
+.card h3 { font-size: 1.25rem; letter-spacing: -.01em; }
+.card > p { color: var(--mute); margin-top: .35rem; }
+.wide { grid-column: span 4; }
+.narrow { grid-column: span 2; }
+.half { grid-column: span 3; }
+.menu { list-style: none; margin-top: 1.25rem; }
+.menu li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 56px; border-top: 1px solid var(--line); }
+.menu [data-preco] { font-variant-numeric: tabular-nums; }
+.menu .state { margin-left: auto; color: var(--accent); }
+.menu .off .state { color: var(--warn); }
+.switch { flex: none; width: 60px; min-height: 44px; border: 0; background: none; display: grid; place-items: center; }
+.switch i { position: relative; width: 48px; height: 28px; border-radius: 99px; background: var(--accent); transition: background .2s; }
+.switch i::after { content: ""; position: absolute; top: 4px; left: 24px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch[aria-checked="false"] i { background: var(--mute); }
+.switch[aria-checked="false"] i::after { transform: translateX(-20px); }
+.bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; align-items: end; height: 11rem; margin-top: 1.25rem; }
+.bars div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: .35rem; font-size: .9rem; color: var(--mute); }
+.bars i { display: block; width: 100%; background: var(--accent); border-radius: 8px 8px 3px 3px; transform-origin: bottom; transition: height .5s cubic-bezier(.2, .8, .2, 1); }
+.roles { margin-top: 1.25rem; }
+.roles div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; min-height: 56px; align-items: center; border-top: 1px solid var(--line); }
+.roles dt { font-weight: 550; }
+.roles dd { color: var(--mute); }
+.phone { width: 12rem; min-height: 13rem; align-content: start; margin: 1.25rem auto 0; border: 6px solid var(--ink); border-radius: 26px; padding: .9rem .7rem; display: grid; gap: .5rem; list-style: none; }
+.phone li { display: flex; justify-content: space-between; gap: .5rem; border-radius: 8px; padding: .4rem .6rem; background: var(--soft); font-size: .85rem; }
+.phone li:first-child { background: var(--accent); color: var(--bg); }
+.phone li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pricing { padding-bottom: clamp(4rem, 9vw, 7rem); }
+.pricing h2, .faq h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.035em; margin-bottom: 1.5rem; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--line); }
+thead th { font-size: 1.15rem; }
+thead small { display: block; font-size: 1rem; color: var(--mute); font-weight: 400; }
+tbody th { font-weight: 400; color: var(--mute); }
+.faq { padding-bottom: clamp(4rem, 9vw, 7rem); max-width: 46rem; }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 550; list-style: none; }
+summary::after { content: "+"; font-size: 1.4rem; color: var(--accent); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--mute); padding-bottom: 1.25rem; }
+.end { background: var(--ink); color: #fff; padding-block: clamp(4rem, 9vw, 6rem); text-align: center; }
+.end h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.04em; line-height: 1.1; margin-bottom: 1.75rem; }
+.end .button { background: #fff; border-color: #fff; color: var(--ink); }
+.end :focus-visible { outline-color: #fff; }
+.copy { padding-block: 2rem; color: var(--mute); }
+@media (max-width: 800px) {
+  header .wrap { flex-wrap: wrap; row-gap: 0; padding-top: .5rem; }
+  header nav { order: 3; width: 100%; justify-content: space-between; }
+  .hero { grid-template-columns: 1fr; }
+  .columns { grid-template-columns: 1fr; min-height: 0; }
+  .column { border-right: 0; border-bottom: 1px solid var(--line); }
+  .app-bar .tools, .app-bar .tools .button { flex: 1 1 auto; }
+  /* One stage at a time: the three buttons say how many orders wait in each. */
+  .js .stages { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); }
+  .stages button { min-height: 52px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--mute); font-size: .95rem; }
+  .stages button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .js .columns { min-height: 21rem; }
+  .js .column { border-bottom: 0; }
+  .js .column h2, .js .column:not(.active) { display: none; }
+  .wide, .narrow, .half { grid-column: 1 / -1; }
+  .menu li { display: grid; grid-template-columns: 1fr auto auto; column-gap: .75rem; padding-block: .5rem; }
+  .menu [data-nome] { grid-area: 1 / 1; }
+  .menu [data-preco] { grid-area: 2 / 1; color: var(--mute); }
+  .menu .state, .switch { grid-row: 1 / 3; }
+  th, td { padding: .75rem .5rem; font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bars i, summary::after, .switch i, .switch i::after { transition: none; }
+}
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#inicio">Ir para o conteúdo</a>
+<header>
+  <div class="wrap">
+    <a class="mark" href="#inicio" data-marca><i aria-hidden="true"></i>Balcão</a>
+    <nav aria-label="Principal"><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+    <a class="button btn" href="#comecar">Pedir acesso</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <h1>Todo pedido em uma tela só.</h1>
+    <div>
+      <p>Receba, prepare e entregue sem caderno e sem mensagem perdida no meio da conversa.</p>
+      <div class="actions"><a class="button btn" href="#comecar">Pedir acesso</a><a class="button quiet btn" href="#demo">Testar agora</a></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="demo" data-monta aria-label="Demonstração do painel">
+    <div class="app">
+      <div class="app-bar">
+        <dl>
+          <div><dt>No dia</dt><dd id="day">4 pedidos, R$ 128</dd></div>
+          <div><dt>Na fila</dt><dd id="queue">4</dd></div>
+          <div><dt>Entregues</dt><dd id="done">0</dd></div>
+        </dl>
+        <div class="tools com-js"><button type="button" class="button quiet" id="restart">Reiniciar</button><button type="button" class="button" id="new">Novo pedido</button></div>
+      </div>
+      <div class="stages com-js" id="stages" role="group" aria-label="Etapa mostrada"></div>
+      <!-- Estado inicial da demonstração. data-itens usa os códigos do cardápio (#menu); nome e preço vêm de lá. -->
+      <div class="columns" id="board">
+        <div class="column active"><h2>Novos <span>2</span></h2><ul data-etapa="Novos" data-acao="Preparar">
+          <li class="order" data-pedido="42" data-quem="Mesa 4" data-itens="suco pudim"><header><span>Mesa 4</span><span class="tag">#42</span></header><p>Suco natural e Pudim</p><footer><span>R$ 17</span></footer></li>
+          <li class="order" data-pedido="43" data-quem="Retirada Ana" data-itens="pudim suco"><header><span>Retirada Ana</span><span class="tag">#43</span></header><p>Pudim e Suco natural</p><footer><span>R$ 17</span></footer></li>
+        </ul></div>
+        <div class="column"><h2>Preparando <span>1</span></h2><ul data-etapa="Preparando" data-acao="Pronto">
+          <li class="order" data-pedido="44" data-quem="Entrega Rua 7" data-itens="grande media"><header><span>Entrega Rua 7</span><span class="tag">#44</span></header><p>Marmita grande e Marmita média</p><footer><span>R$ 47</span></footer></li>
+        </ul></div>
+        <div class="column"><h2>Prontos <span>1</span></h2><ul data-etapa="Prontos" data-acao="Entregar">
+          <li class="order" data-pedido="45" data-quem="Mesa 1" data-itens="media grande"><header><span>Mesa 1</span><span class="tag">#45</span></header><p>Marmita média e Marmita grande</p><footer><span>R$ 47</span></footer></li>
+        </ul></div>
+      </div>
+    </div>
+    <p class="hint com-js" role="status" id="hint">Demonstração com dados de exemplo. Crie um pedido e avance pelas etapas.</p>
+    <p class="hint sem-js">Exemplo de uma tarde de pedidos, com dados fictícios.</p>
+  </section>
+
+  <section class="wrap features" id="recursos">
+    <h2>O que muda no seu dia</h2>
+    <article class="card wide">
+      <h3>Acabou? Desligue no cardápio.</h3>
+      <p>Item em falta sai dos pedidos novos na hora. Desligue um e crie um pedido lá em cima.</p>
+      <!-- Cardápio da demonstração: data-item é o código, preço em centavos. data-disponivel="nao" começa em falta. -->
+      <ul class="menu" id="menu">
+        <li data-item="grande" data-centavos="2600"><span data-nome>Marmita grande</span><span data-preco>R$ 26</span></li>
+        <li data-item="media" data-centavos="2100"><span data-nome>Marmita média</span><span data-preco>R$ 21</span></li>
+        <li data-item="suco" data-centavos="900"><span data-nome>Suco natural</span><span data-preco>R$ 9</span></li>
+        <li data-item="pudim" data-centavos="800"><span data-nome>Pudim</span><span data-preco>R$ 8</span></li>
+      </ul>
+    </article>
+    <article class="card narrow">
+      <h3>No celular do balcão</h3>
+      <p>Funciona no navegador, sem instalar.</p>
+      <ul class="phone" aria-hidden="true" id="phone"><li><span>Mesa 4</span><span>#42</span></li><li><span>Retirada Ana</span><span>#43</span></li><li><span>Entrega Rua 7</span><span>#44</span></li><li><span>Mesa 1</span><span>#45</span></li></ul>
+    </article>
+    <article class="card half">
+      <h3>Onde a fila está parada</h3>
+      <p>Este gráfico acompanha os pedidos da demonstração.</p>
+      <div class="bars" id="bars" role="img" aria-label="Pedidos por etapa: Novos 2, Preparando 1, Prontos 1"><div><b>2</b><i style="height:70%"></i>Novos</div><div><b>1</b><i style="height:35%"></i>Preparando</div><div><b>1</b><i style="height:35%"></i>Prontos</div></div>
+    </article>
+    <article class="card half">
+      <h3>Cada pessoa com o seu acesso</h3>
+      <p>Três papéis, para ninguém mexer no que não precisa.</p>
+      <dl class="roles"><div><dt>Balcão</dt><dd>Cria e entrega pedidos</dd></div><div><dt>Cozinha</dt><dd>Avança o preparo</dd></div><div><dt>Gerência</dt><dd>Muda o cardápio e vê os valores</dd></div></dl>
+    </article>
+  </section>
+
+  <section class="wrap pricing" id="planos">
+    <h2>Planos</h2>
+    <table>
+      <thead><tr><th><span class="sr-only">Recurso</span></th><th scope="col">Começo<small>R$ 0 por mês</small></th><th scope="col">Casa cheia<small>R$ 49 por mês</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pedidos por mês</th><td>Até 100</td><td>Sem limite</td></tr>
+        <tr><th scope="row">Pessoas</th><td>1</td><td>Até 10</td></tr>
+        <tr><th scope="row">Relatório do dia</th><td>Não</td><td>Sim</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="wrap faq" id="duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>Preciso de computador?</summary><p>Não. Um celular com navegador basta.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Não. Os pedidos ficam salvos online e precisam de conexão.</p></details>
+    <details><summary>Posso cancelar quando quiser?</summary><p>Sim, sem multa. A conta volta para o plano Começo.</p></details>
+  </section>
+
+  <section class="end" id="comecar">
+    <div class="wrap">
+      <h2>Abra o seu balcão hoje.</h2>
+      <a class="button btn" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20acesso%20ao%20Balc%C3%A3o.">Pedir acesso pelo WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap copy">Balcão, pedidos para pequenos negócios.</footer>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { make, money, cents, reduced } = SixM;
+  const find = (selector) => document.querySelector(selector);
+  const short = (value) => money(value, { short: true });
+  const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+  const DELIVERED = 3;
+  const PEOPLE = ['Mesa 4', 'Retirada Ana', 'Entrega Rua 7', 'Mesa 1', 'Retirada Léo', 'Entrega Praça'];
+
+  /* ---------- menu: the list in the page is the source ---------- */
+  const menu = [...document.querySelectorAll('#menu [data-item]')].map((row, index) => {
+    const item = { id: row.dataset.item, name: row.querySelector('[data-nome]').textContent.trim(), cents: cents(row) ?? 0, on: row.dataset.disponivel !== 'nao' };
+    const label = row.querySelector('[data-nome]');
+    label.id = `item-${index}`;
+    row.querySelector('[data-preco]').textContent = short(item.cents);
+    const state = make('span', { class: 'state', 'aria-hidden': 'true' });
+    const button = make('button', { type: 'button', class: 'switch', role: 'switch', 'aria-labelledby': label.id }, make('i'));
+    const show = () => {
+      button.setAttribute('aria-checked', String(item.on));
+      row.classList.toggle('off', !item.on);
+      state.textContent = item.on ? 'Disponível' : 'Em falta';
+    };
+    button.addEventListener('click', () => { item.on = !item.on; show(); stock(); });
+    row.append(state, button);
+    show();
+    return item;
+  });
+
+  /* ---------- orders ---------- */
+  const lists = [...document.querySelectorAll('#board [data-etapa]')];
+  const stages = lists.map((list) => ({ list, name: list.dataset.etapa, action: list.dataset.acao }));
+  const byId = new Map(menu.map((item) => [item.id, item]));
+  /** An order keeps its own names and price: changing the menu later does not rewrite it. */
+  const buildOrder = (id, who, stage, items) => ({ id, who, stage, names: items.map((item) => item.name).join(' e '), cents: items.reduce((sum, item) => sum + item.cents, 0) });
+  const initial = lists.flatMap((list, stage) => [...list.querySelectorAll('[data-pedido]')].map((node) => {
+    const items = node.dataset.itens.split(' ').map((id) => byId.get(id)).filter(Boolean);
+    return items.length ? buildOrder(Number(node.dataset.pedido), node.dataset.quem, stage, items) : null;
+  })).filter(Boolean);
+  const firstSerial = Math.max(0, ...initial.map((order) => order.id));
+  let serial = firstSerial;
+  let orders = [];
+
+  function createOrder() {
+    const available = menu.filter((item) => item.on);
+    if (!available.length) return null;
+    serial += 1;
+    // Deterministic mix: the same clicks always give the same demo.
+    const pair = new Set([available[serial % available.length], available[(serial * 3 + 1) % available.length]]);
+    return buildOrder(serial, PEOPLE[serial % PEOPLE.length], 0, [...pair]);
+  }
+  const inStage = (stage) => orders.filter((order) => order.stage === stage);
+
+  /* ---------- screen ---------- */
+  const tabs = stages.map(({ name }, index) => {
+    const tab = make('button', { type: 'button', onclick: () => showStage(index) });
+    find('#stages').append(tab);
+    return tab;
+  });
+  /** Only matters on narrow screens, where one stage shows at a time. */
+  function showStage(index) {
+    lists.forEach((list, i) => list.parentElement.classList.toggle('active', i === index));
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
+  }
+
+  function card(order) {
+    return make('li', { class: 'order', 'data-pedido': order.id },
+      make('header', {}, make('span', { text: order.who }), make('span', { class: 'tag', text: `#${order.id}` })),
+      make('p', { text: order.names }),
+      make('footer', {}, make('span', { text: short(order.cents) }),
+        make('button', { type: 'button', 'data-avancar': order.id, 'aria-label': `${stages[order.stage].action}, pedido ${order.id}`, text: stages[order.stage].action })));
+  }
+
+  const bars = find('#bars');
+  function render() {
+    const before = new Map([...document.querySelectorAll('.order')].map((node) => [node.dataset.pedido, node.getBoundingClientRect()]));
+    const counts = stages.map((_, stage) => inStage(stage).length);
+    stages.forEach(({ list, name }, stage) => {
+      list.replaceChildren(...(counts[stage] ? inStage(stage).map(card) : [make('li', { class: 'none', text: 'Nenhum pedido nesta etapa.' })]));
+      list.parentElement.querySelector('h2 span').textContent = counts[stage];
+      tabs[stage].textContent = `${name} ${counts[stage]}`;
+    });
+    // Cards slide from where they were to where they are now.
+    if (!reduced.matches) {
+      for (const node of document.querySelectorAll('.order')) {
+        const old = before.get(node.dataset.pedido);
+        const now = node.getBoundingClientRect();
+        if (!now.width) continue;
+        if (!old) node.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+        else if (old.width && (old.x !== now.x || old.y !== now.y)) node.animate([{ transform: `translate(${old.x - now.x}px, ${old.y - now.y}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+    }
+    // The day counts every order once, wherever it is: moving it never changes the total.
+    find('#day').textContent = `${plural(orders.length, 'pedido', 'pedidos')}, ${short(orders.reduce((sum, order) => sum + order.cents, 0))}`;
+    find('#queue').textContent = counts.reduce((sum, count) => sum + count, 0);
+    find('#done').textContent = inStage(DELIVERED).length;
+    const max = Math.max(1, ...counts);
+    [...bars.children].forEach((bar, i) => {
+      bar.querySelector('b').textContent = counts[i];
+      bar.querySelector('i').style.height = `${(counts[i] / max) * 70}%`;
+    });
+    bars.setAttribute('aria-label', `Pedidos por etapa: ${stages.map(({ name }, i) => `${name} ${counts[i]}`).join(', ')}`);
+    find('#phone').replaceChildren(...orders.filter((order) => order.stage < DELIVERED).slice(0, 4).map((order) => make('li', {}, make('span', { text: order.who }), make('span', { text: `#${order.id}` }))));
+  }
+
+  const hint = find('#hint');
+  const ownHint = hint.textContent;
+  const NONE_LEFT = 'Tudo em falta. Religue um item do cardápio, logo abaixo, para criar pedidos.';
+  /** With nothing to sell, the button says so before the click; one item back and the warning leaves. */
+  function stock() {
+    const none = !menu.some((item) => item.on);
+    find('#new').setAttribute('aria-disabled', String(none));
+    hint.classList.toggle('warn', none);
+    if (none) hint.textContent = NONE_LEFT;
+    else if (hint.textContent === NONE_LEFT) hint.textContent = ownHint;
+  }
+  stock();
+  function restart() {
+    serial = firstSerial;
+    orders = initial.map((order) => ({ ...order }));
+    showStage(0);
+    render();
+  }
+  find('#new').addEventListener('click', () => {
+    const order = createOrder();
+    if (!order) { hint.textContent = NONE_LEFT; return; }
+    orders.unshift(order);
+    hint.textContent = `Pedido #${order.id} criado, ${short(order.cents)}.`;
+    showStage(0);
+    render();
+  });
+  find('#restart').addEventListener('click', () => { restart(); hint.textContent = 'Demonstração reiniciada.'; });
+  find('#board').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-avancar]');
+    const order = orders.find(({ id }) => id === Number(button?.dataset.avancar));
+    if (!order || order.stage >= DELIVERED) return;
+    const from = lists[order.stage];
+    order.stage += 1;
+    hint.textContent = order.stage === DELIVERED ? `Pedido #${order.id} entregue.` : `Pedido #${order.id} foi para ${stages[order.stage].name}.`;
+    render();
+    // Keep the keyboard on the same order; when it left the screen, on the next one of that stage.
+    const visible = (node) => node && node.offsetParent !== null;
+    [find(`[data-avancar="${order.id}"]`), from.querySelector('button'), find('#new')].find(visible)?.focus({ preventScroll: true });
+  });
+  restart();
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

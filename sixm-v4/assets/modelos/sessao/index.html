@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="sessao" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cine Órbita | Mapa de lugares</title>
+<meta name="description" content="Escolha uma sessão, compare assentos disponíveis e veja o subtotal em uma demonstração de cinema.">
+<meta property="og:title" content="Cine Órbita | Mapa de lugares">
+<meta property="og:description" content="Escolha uma sessão, compare assentos disponíveis e veja o subtotal em uma demonstração de cinema.">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+<script>
+{const t=new URLSearchParams(location.search).get("cores") ?? new URLSearchParams(location.search).get("tema");
+if(["padrao", "azul", "veludo"].includes(t))document.documentElement.dataset.cores=t}
+</script>
+<script defer src="app.js"></script>
+</head>
+<body data-demo id="inicio">
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>cine<span>órbita</span></strong><a href="#lugares">Escolher lugar ↓</a></header>
+<main id="principal"><div class="bill"><svg role="img" aria-label="Pôster abstrato com duas luas sobre o horizonte" viewBox="0 0 540 730" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="730" fill="#231e49"/><circle cx="270" cy="248" r="189" fill="#ffa896"/><circle cx="215" cy="185" r="141" fill="#ce4766"/><circle cx="321" cy="244" r="86" fill="#ffd7a5"/><path d="M0 337Q314 460 540 310V730H0Z" fill="#534092"/><path d="M0 392Q130 480 540 360" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 404Q142 489 540 375" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 416Q154 498 540 390" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 428Q166 507 540 405" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 440Q178 516 540 420" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 452Q190 525 540 435" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 464Q202 534 540 450" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 476Q214 543 540 465" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 488Q226 552 540 480" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 500Q238 561 540 495" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 512Q250 570 540 510" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 524Q262 579 540 525" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 536Q274 588 540 540" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 548Q286 597 540 555" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 560Q298 606 540 570" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 572Q310 615 540 585" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 584Q322 624 540 600" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 596Q334 633 540 615" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 608Q346 642 540 630" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path d="M0 620Q358 651 540 645" fill="none" stroke="#eba7c8" opacity=".8" stroke-width="2"/><path fill="#131225" d="M0 527 180 410 540 633v97H0Z"/><path fill="#251f52" d="M0 730 540 414v316Z"/><path d="M260 730 290 430 307 730Z" fill="#f1b8c2"/></svg><div><small>SESSÃO ESPECIAL　/　SALA 01</small><h1>Depois<br> da lua</h1><p>Ficção científica　 ·　 92 min</p><p>Uma astrônoma segue o rastro de uma segunda lua até uma estação de rádio abandonada.</p></div></div>
+<section id="lugares"><div class="row"><h2>Seus lugares</h2><span>Sábado · 17 jul 2027</span></div>
+<p class="intro">Simulação local. Selecione até <span data-limite-visivel>4</span> lugares por vez.</p>
+<p data-static>Sessões às <span data-sessao-de="tarde">17h</span> e <span data-sessao-de="noite">20h</span>. Inteira por <span data-preco-de="tarde">R$ 24,00</span> e <span data-preco-de="noite">R$ 30,00</span>, respectivamente. A escolha de lugares requer JavaScript.</p>
+<div data-interactive><div class="sessions"><button id="tarde" data-centavos="2400" data-busy="A2 A3 C6 D4" aria-pressed="true">17h</button><button id="noite" data-centavos="3000" data-busy="B2 B3 C2 D4" aria-pressed="false">20h</button></div>
+<div class="screen">TELA</div><div id="seats" data-rows="ABCD" data-columns="6" data-limit="4" role="group" aria-label="Poltronas por fileira"></div><div class="legend"><span>□ Livre</span><span>✓ Sua escolha</span><span>× Ocupado</span></div>
+<p id="info" role="status"></p><div class="row ticket"><div><p id="chosen">Nenhum lugar</p><output id="total" aria-live="polite"></output></div><button id="review" class="primary" disabled>Ver resumo</button></div><button id="clear">Limpar seleção</button></div>
+<dialog aria-labelledby="heading"><h2 id="heading">Resumo da sessão</h2><p id="summary"></p><p>Esta escolha é uma simulação. Nenhum lugar foi reservado.</p><button id="close">Voltar aos lugares</button></dialog></section></main>
+<footer><strong>Cine Órbita</strong><span>Projeto fictício para demonstração</span><a href="#inicio">Voltar ao início ↑</a></footer>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="turno" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escala da semana · Ponto e Hora</title>
+<meta name="description" content="Distribuir pessoas por turno, evitar conflitos e identificar vagas. Ponto e Hora em demonstração local.">
+<meta property="og:title" content="Escala da semana · Ponto e Hora">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%20-4%2040%2040%22%3E%3Crect%20x=%22-4%22%20y=%22-4%22%20width=%2240%22%20height=%2240%22%20rx=%228%22%20fill=%22%23962e46%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%23ffffff%22%20d=%22M2%205H30V29H2ZM6%2012V25H26V12ZM8%201H12V5H8ZM20%201H24V5H20ZM10%2018%2012%2016%2015%2019%2021%2013%2023%2015%2015%2023Z%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#faf0e9;--ink:#43222a;--paper:#fffdf9;--accent:#962e46;--on:#ffffff;}
+[data-cores="oceano"]{--bg:#e8f3f6;--ink:#152d3e;--paper:#ffffff;--accent:#145771;--on:#ffffff;}
+[data-cores="terra"]{--bg:#f0ecdc;--ink:#2f3020;--paper:#fffef9;--accent:#695123;--on:#ffffff;}
+*{box-sizing:border-box;min-width:0}
+html{--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--hint:color-mix(in srgb,var(--ink) 79%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--pad:clamp(1rem,3vw,2.1rem);scroll-padding:1rem}
+body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden],html:not(.js) [data-ui],html.js [data-static]{display:none!important}
+main{width:min(92%,72rem);margin:auto;padding:clamp(1rem,3vw,2.75rem) 0 3rem}
+header,.row,.spread,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+.brand{font-size:1.23rem;letter-spacing:-.04em;flex-wrap:nowrap}
+.mark{width:2.1rem;flex:none;color:var(--accent)}
+.art{display:block;width:100%;height:auto;color:var(--accent)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.8rem)}
+h2{font-size:1.35rem}
+small,.note,[data-static]{font-size:.92rem;color:var(--hint)}
+.tag{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+button,input,select,summary,textarea{font:inherit;color:inherit;max-width:100%;min-height:46px;touch-action:manipulation;scroll-margin:1rem;accent-color:var(--accent)}
+button,input,select,textarea{padding:.62rem .85rem;border-radius:.5rem;border:1px solid var(--hint);background:var(--paper);min-width:min(46px,100%)}
+input,select,textarea{width:100%;color:var(--ink)}
+button{cursor:pointer;font-weight:650;border-color:var(--line)}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.18em}
+button:disabled{cursor:default;border-style:dashed;color:var(--hint)}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+summary{cursor:pointer;padding:.7rem 0}
+label{display:block;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+[data-static]{padding:1rem 0}
+main{max-width:76rem}
+header{margin-bottom:2rem}
+.agenda{background:var(--paper);padding:var(--pad);border:1px solid var(--line);border-radius:1rem;box-shadow:0 .4rem 0 var(--line)}
+.art{width:7.8rem}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,5.6vw,4.7rem);margin-bottom:.6rem}
+#dias{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin:1.75rem 0}
+section{border-top:3px solid var(--accent)}
+h2{font-size:1.1rem;padding:.9rem 0}
+label{font:600 .85rem var(--mono);letter-spacing:-.03em}
+select{margin:.5rem 0 1rem;background:var(--tint);font:500 1rem system-ui;padding:.55rem;border-color:var(--line)}
+select.livre{background:var(--paper);color:var(--accent);border:1px dashed var(--accent);font-weight:700}
+#aviso{font-weight:650;color:var(--accent);padding-block:1.1rem}
+#carga{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.6rem}
+#carga div{padding:.75rem 1rem;flex:1 1 9rem;border-left:3px solid var(--accent);background:var(--paper)}
+dd{font:600 1.65rem var(--serif)}
+footer{margin-top:1.7rem}
+@media(max-width:63rem){#dias{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:43rem){#dias{grid-template-columns:repeat(2,minmax(0,1fr))}.art{width:5.2rem}}
+@media(max-width:30rem){#dias{grid-template-columns:1fr}}
+.consulta{padding:var(--pad);margin-top:1.6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);font-size:1rem}
+.consulta h2{margin-bottom:1rem}
+.consulta ul{padding-left:1.3rem}
+.consulta li{margin:.45rem 0}
+</style>
+</head>
+<body data-demo>
+<main>
+<header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M2 5H30V29H2ZM6 12V25H26V12ZM8 1H12V5H8ZM20 1H24V5H20ZM10 18 12 16 15 19 21 13 23 15 15 23Z"/></svg><strong data-marca>Ponto e Hora</strong></div><span class="tag">Recepção · Escala de exemplo</span></header>
+<div class="agenda">
+  <div class="spread">
+    <div><h1>Escala da semana</h1><p>Uma pessoa por turno. Cada pessoa pode assumir um turno por dia.</p></div>
+    <svg class="art" viewBox="0 0 130 106" aria-hidden="true">
+      <g transform="rotate(10 65 53)" stroke="currentColor" fill="none" stroke-width="4">
+        <rect x="17" y="12" width="95" height="82" rx="8"/>
+        <path d="M17 37H112M37 5V24M64 5V24M92 5V24"/>
+        <path d="M31 53H45M56 53H70M81 53H95M31 74H45M56 74H70" stroke-width="8" opacity=".55"/>
+        <path d="M77 72 87 82 104 61"/>
+      </g>
+    </svg>
+  </div>
+  <div data-static class="consulta">
+  <h2>Semana de exemplo</h2>
+  <p>O primeiro turno vai das 8h às 12h e o segundo das 13h às 17h.</p>
+  <ul>
+    <li>Segunda · Ana pela manhã e Caio à tarde.</li>
+    <li>Terça · Iara pela manhã e Luís à tarde.</li>
+    <li>Quarta · Caio pela manhã e vaga à tarde.</li>
+    <li>Quinta · Luís pela manhã e Ana à tarde.</li>
+    <li>Sexta · Vaga pela manhã e Iara à tarde.</li>
+  </ul>
+  <p>Ative o JavaScript para redistribuir os horários.</p>
+</div>
+  <div data-ui>
+    <div id="dias"></div>
+    <div class="spread">
+      <button id="vagas" aria-pressed="false">Só vagas</button>
+      <button id="reset">Restaurar semana</button>
+    </div>
+    <p role="status" id="aviso"></p>
+  </div>
+</div>
+<footer data-ui>
+  <h2>Horas por pessoa</h2>
+  <dl id="carga"></dl>
+  <p class="note" style="margin-top:1rem">As alterações duram até recarregar ou restaurar a página.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const tema = new URLSearchParams(location.search).get('cores');
+if (["oceano", "terra"].includes(tema)) document.documentElement.dataset.cores = tema;
+const el = id => document.getElementById(id);
+const equipe = ['Ana','Caio','Iara','Luís'];
+const dias = ['Segunda','Terça','Quarta','Quinta','Sexta'];
+const turnos = [[8,12],[13,17]];
+// Cada linha corresponde a um dia. Uma string vazia representa uma vaga.
+const inicial = [['Ana','Caio'],['Iara','Luís'],['Caio',''],['Luís','Ana'],['','Iara']];
+const campos = [];
+let vagas = false;
+function atualizar(aviso = '') {
+  const carga = new Map(equipe.map(nome => [nome, 0]));
+  let abertas = 0;
+  for (const {campo, horas} of campos) {
+    if (campo.value) carga.set(campo.value, carga.get(campo.value) + horas);
+    else abertas++;
+    campo.classList.toggle('livre', !campo.value);
+    campo.parentElement.hidden = vagas && !!campo.value;
+  }
+  for (const dia of el('dias').children) dia.hidden = !dia.querySelector('label:not([hidden])');
+  el('dias').hidden = vagas && !abertas;
+  el('vagas').setAttribute('aria-pressed', String(vagas));
+  el('aviso').textContent = aviso + (abertas ? abertas + (abertas === 1 ? ' vaga em aberto.' : ' vagas em aberto.') : 'Semana completa, sem vagas.');
+  el('carga').replaceChildren();
+  for (const [nome, horas] of carga) {
+    const bloco = document.createElement('div');
+    const pessoa = document.createElement('dt');
+    const total = document.createElement('dd');
+    pessoa.textContent = nome;
+    total.textContent = horas + ' h';
+    bloco.append(pessoa,total);
+    el('carga').append(bloco);
+  }
+}
+dias.forEach((dia,i) => {
+  const coluna = document.createElement('section');
+  const titulo = document.createElement('h2');
+  titulo.textContent = dia;
+  coluna.append(titulo);
+  turnos.forEach(([inicio,fim],j) => {
+    const rotulo = document.createElement('label');
+    rotulo.textContent = inicio + 'h às ' + fim + 'h';
+    const campo = document.createElement('select');
+    campo.id = 'dia' + i + '-' + j;
+    campo.setAttribute('aria-label', dia + ', ' + rotulo.textContent);
+    campo.add(new Option('Vaga', ''));
+    equipe.forEach(nome => campo.add(new Option(nome, nome)));
+    const registro = {campo, dia, horas: fim - inicio, base: inicial[i][j]};
+    campos.push(registro);
+    campo.onchange = () => {
+      if (campo.value && campos.some(r => r.dia === dia && r.campo !== campo && r.campo.value === campo.value)) {
+        const pessoa = campo.value;
+        campo.value = registro.anterior;
+        return atualizar(pessoa + ' já tem um turno neste dia. Escolha outra pessoa. ');
+      }
+      registro.anterior = campo.value;
+      vagas = false;
+      atualizar(dia + ' · ' + rotulo.firstChild.textContent + ' · ' + (campo.value || 'Vaga livre') + '. ');
+    };
+    rotulo.append(campo);
+    coluna.append(rotulo);
+  });
+  el('dias').append(coluna);
+});
+function restaurar() {
+  vagas = false;
+  campos.forEach(r => { r.campo.value = r.base; r.anterior = r.campo.value; });
+  atualizar();
+}
+el('vagas').onclick = () => { vagas = !vagas; atualizar(vagas ? 'Somente vagas. ' : 'Semana inteira. '); };
+el('reset').onclick = restaurar;
+restaurar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

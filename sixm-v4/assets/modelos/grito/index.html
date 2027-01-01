@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="grito" data-whatsapp="5500000000000" data-moeda="BRL" data-fuso="America/Sao_Paulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roxo | Açaí do seu jeito</title>
+<meta name="description" content="Monte o seu açaí, veja o preço na hora e peça pelo WhatsApp.">
+<meta property="og:title" content="Roxo, açaí do seu jeito">
+<meta property="og:description" content="Monte o copo, veja o preço na hora e peça por mensagem.">
+<meta name="theme-color" content="#ffd60a">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; src: url("fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2"); }
+/* Letra do aparelho na largura da letra do título: o texto não muda de lugar quando a fonte chega. */
+@font-face { font-family: "Reserva"; font-weight: 100 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 67%; }
+:root { --sun: #ffd60a; --accent: #3b0a66; --grape: #6a1fb0; --pink: #ff74b0; --milk: #fff8e6; --ink: #1c0530; }
+/* Color sets: pick one with <html data-cores="name">. */
+[data-cores="limao"] { --sun: #c8f169; --accent: #0d4d2f; --grape: #12694a; --pink: #ff9f1c; --milk: #fbffe9; --ink: #08210f; }
+[data-cores="morango"] { --sun: #ffc9d6; --accent: #9d0f3b; --grape: #b3164a; --pink: #ffd60a; --milk: #fff6f8; --ink: #33040f; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--sun); color: var(--ink); font: 500 1.0625rem/1.45 "Bricolage Grotesque", sans-serif; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button, label { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", "Reserva", sans-serif; font-weight: 800; font-stretch: 75%; line-height: .9; letter-spacing: -.015em; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem clamp(1rem, 4vw, 3rem); }
+header a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+header .mark { font-family: "Bricolage Grotesque", "Reserva", sans-serif; font-size: 2.4rem; font-weight: 800; font-stretch: 75%; }
+header nav { display: flex; gap: 1.75rem; font-weight: 700; }
+.button { min-height: 56px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.75rem; border: 3px solid var(--ink); border-radius: 999px; background: var(--accent); color: #fff; font-weight: 800; font-size: 1.15rem; text-decoration: none; box-shadow: 5px 5px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+header .button { min-height: 48px; font-size: 1rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 1rem; padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem); }
+.hero h1 { font-size: clamp(3.4rem, 13.5vw, 12rem); line-height: .92; }
+.hero p { margin: 1.75rem 0 2rem; font-size: 1.35rem; max-width: 26rem; }
+.art { position: relative; }
+.art svg.bowl { width: 100%; height: auto; display: block; animation: hop .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes hop { from { transform: translateY(80px) scale(.8); opacity: 0; } }
+.sticker { position: absolute; right: 2%; top: -2%; width: clamp(7rem, 12vw, 10rem); aspect-ratio: 1; display: grid; place-items: center; text-align: center; font-weight: 800; font-size: clamp(1rem, 1.7vw, 1.4rem); line-height: 1.05; }
+.sticker svg { position: absolute; inset: 0; fill: var(--pink); stroke: var(--ink); stroke-width: 2; animation: spin 4.5s cubic-bezier(.2, .8, .2, 1); }
+.sticker span { position: relative; transform: rotate(-8deg); }
+@keyframes spin { from { transform: rotate(-1turn); } }
+.tilt { position: relative; overflow: clip; padding-block: 1.5rem; margin-block: -.5rem; }
+.tilt button { position: absolute; z-index: 1; right: clamp(1rem, 4vw, 3rem); bottom: .25rem; min-height: 44px; padding: 0 1rem; border: 3px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; }
+.tilt button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 8px var(--ink); }
+.band { background: var(--accent); color: var(--sun); border-block: 3px solid var(--ink); overflow: hidden; transform: rotate(-1.5deg) scale(1.02); }
+.band div { display: flex; width: max-content; animation: run 22s linear infinite; }
+.band ul { display: flex; list-style: none; }
+.band li { display: flex; align-items: center; gap: 2rem; padding: .75rem 1rem; font-size: 2.2rem; font-weight: 800; font-stretch: 75%; white-space: nowrap; }
+.band li::after { content: ""; width: 1.1rem; height: 1.1rem; background: var(--pink); border-radius: 50% 0; margin-left: 1rem; }
+@keyframes run { to { transform: translateX(-50%); } }
+.builder { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem); background: var(--milk); }
+.builder h2, .where h2 { font-size: clamp(3rem, 7vw, 6rem); }
+fieldset { border: 0; margin-top: 2.5rem; min-width: 0; }
+legend { font-size: 1.5rem; font-weight: 800; margin-bottom: .9rem; }
+.options { display: flex; flex-wrap: wrap; gap: .75rem; }
+.options label { position: relative; }
+.options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.options span { min-height: 56px; display: inline-flex; flex-direction: column; justify-content: center; padding: .25rem 1.25rem; border: 3px solid var(--ink); border-radius: 1.25rem; background: #fff; font-weight: 700; line-height: 1.15; transition: transform .2s; }
+.options small { font-weight: 500; }
+.options input:checked + span { background: var(--accent); color: #fff; transform: rotate(-2deg); }
+.options input:focus-visible + span { outline: 3px solid var(--grape); outline-offset: 3px; }
+.options label { cursor: pointer; }
+.options span:hover { background: var(--milk); }
+.options input:checked + span:hover { background: var(--accent); }
+.order { align-self: start; position: sticky; top: 1rem; background: var(--pink); border: 3px solid var(--ink); border-radius: 2rem; padding: 1.5rem; }
+.order svg { display: block; width: min(100%, 15rem); height: auto; margin-inline: auto; }
+.bill { margin-top: 1rem; }
+.bill div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; font-variant-numeric: tabular-nums; }
+.bill dd { font-weight: 700; white-space: nowrap; }
+.bill .price { align-items: baseline; margin-bottom: 1rem; border-top: 3px solid var(--ink); }
+.bill .price dt { font-weight: 800; font-size: 1.35rem; }
+.price dd { font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 800; font-stretch: 75%; line-height: 1.1; }
+.order .button { width: 100%; }
+/* Phone: the running total stays in sight while the options scroll. It belongs to the form and never floats over the rest. */
+.now { display: none; }
+.piece { animation: fall .5s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+@keyframes fall { from { transform: translateY(-120px); opacity: 0; } }
+.liquid, .layer { transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.where { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem); background: var(--grape); color: #fff; }
+.where dl { font-size: 1.35rem; align-self: center; }
+.where dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 3px dashed rgb(255 255 255 / .4); }
+.where dd { font-weight: 800; }
+.where .button { background: var(--sun); color: var(--ink); margin-top: 2rem; }
+.where :focus-visible { outline-color: #fff; }
+footer { padding: 2rem clamp(1rem, 4vw, 3rem); background: var(--ink); color: var(--milk); }
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; row-gap: 0; }
+  header nav { order: 3; width: 100%; justify-content: center; }
+  .hero, .builder, .where { grid-template-columns: 1fr; }
+  .order { position: static; }
+  .js .now { position: sticky; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 1.5rem calc(clamp(1rem, 4vw, 3rem) * -1) 0; padding: .6rem clamp(1rem, 4vw, 3rem); background: var(--ink); color: var(--milk); }
+  .now b { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .now small { display: block; font-size: 1rem; }
+  .now a { min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+  .now a:focus-visible { outline-color: var(--sun); }
+  .builder { scroll-margin-top: 0; }
+  html { scroll-padding-bottom: 6rem; }
+}
+@media (max-width: 800px) and (max-height: 460px) {
+  .js .now { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .art svg.bowl, .sticker svg, .band div, .piece { animation: none; }
+  .tilt button { display: none; }
+  .button, .options span, .liquid, .layer { transition: none; }
+}
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#monte">Ir para o pedido</a>
+<header>
+  <a class="mark" href="#inicio" data-marca>Roxo</a>
+  <nav aria-label="Principal"><a href="#monte">Monte o seu</a><a href="#onde">Onde fica</a></nav>
+  <a class="button btn" href="#monte">Montar o meu</a>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div>
+      <h1>Açaí sem miséria.</h1>
+      <p>Copo cheio, fruta cortada na hora e o preço na tela antes de você pedir.</p>
+      <a class="button btn" href="#monte">Montar o meu</a>
+    </div>
+    <div class="art">
+      <svg class="bowl" viewBox="0 0 520 440" role="img" aria-label="Tigela de açaí com banana, morango e granola"><ellipse cx="260" cy="404" rx="190" ry="20" style="fill:var(--ink)" opacity=".18"/><path d="M40 190q10 205 220 208q210-3 220-208z" style="fill:var(--pink);stroke:var(--ink)" stroke-width="5"/><path d="M74 260q40 70 96 96" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".7"/><ellipse cx="260" cy="190" rx="220" ry="76" fill="#3b0a66" style="stroke:var(--ink)" stroke-width="5"/><path d="M90 190c40-60 90-40 120-55s70-35 110-5s90 10 110 55c-60 50-270 55-340 5z" fill="#4a1072"/><polygon points="344,204 339,211 332,207 332,200 339,199" fill="#c98a3d"/><polygon points="282,181 275,189 270,186 269,178 276,176" fill="#8a5a24"/><polygon points="358,187 355,194 348,191 348,183 356,180" fill="#8a5a24"/><polygon points="333,205 331,209 326,208 326,202 331,201" fill="#c98a3d"/><polygon points="384,190 378,196 369,195 369,185 379,181" fill="#c98a3d"/><polygon points="302,200 300,204 295,203 295,196 300,195" fill="#8a5a24"/><polygon points="327,196 324,200 319,200 318,193 325,192" fill="#8a5a24"/><polygon points="325,203 321,209 313,208 314,200 322,197" fill="#c98a3d"/><polygon points="281,181 275,187 266,186 267,177 275,175" fill="#8a5a24"/><polygon points="317,198 314,201 309,201 308,195 314,194" fill="#c98a3d"/><polygon points="320,211 315,220 306,216 308,207 315,205" fill="#8a5a24"/><polygon points="358,188 355,193 351,191 351,185 356,184" fill="#8a5a24"/><polygon points="337,204 333,212 325,209 325,200 333,199" fill="#8a5a24"/><polygon points="344,199 341,203 336,202 337,196 341,196" fill="#d9a866"/><polygon points="323,199 318,205 313,202 311,194 319,193" fill="#8a5a24"/><polygon points="375,220 371,226 366,222 366,216 372,216" fill="#8a5a24"/><polygon points="392,159 388,166 381,162 381,155 390,154" fill="#d9a866"/><polygon points="355,193 351,198 347,197 347,191 352,188" fill="#8a5a24"/><polygon points="287,212 284,219 277,216 278,209 285,208" fill="#8a5a24"/><polygon points="397,205 392,210 386,209 385,201 392,198" fill="#d9a866"/><polygon points="309,203 305,210 299,206 299,199 306,196" fill="#8a5a24"/><polygon points="367,190 363,195 358,193 357,185 364,184" fill="#d9a866"/><polygon points="342,189 337,196 328,194 331,185 338,183" fill="#d9a866"/><polygon points="361,208 356,215 349,212 348,205 358,203" fill="#c98a3d"/><polygon points="359,192 356,198 350,194 351,188 357,186" fill="#c98a3d"/><polygon points="362,199 356,204 350,203 350,195 356,194" fill="#d9a866"/><polygon points="385,195 380,201 373,199 373,191 381,187" fill="#8a5a24"/><polygon points="341,213 337,217 332,217 332,211 337,208" fill="#d9a866"/><polygon points="325,178 319,183 313,183 312,175 320,171" fill="#d9a866"/><polygon points="354,194 350,200 343,199 342,189 350,189" fill="#d9a866"/><polygon points="351,197 346,204 341,200 341,194 347,192" fill="#d9a866"/><polygon points="361,213 358,217 354,216 354,210 358,210" fill="#d9a866"/><polygon points="396,180 390,186 385,184 383,176 391,173" fill="#d9a866"/><polygon points="283,195 277,202 268,199 269,191 277,190" fill="#8a5a24"/><polygon points="341,201 337,208 330,206 331,196 339,196" fill="#8a5a24"/><polygon points="300,192 295,197 288,195 287,189 295,187" fill="#c98a3d"/><polygon points="392,202 390,206 384,204 385,200 390,197" fill="#8a5a24"/><polygon points="339,185 335,191 329,188 328,182 335,179" fill="#d9a866"/><polygon points="452,194 449,199 443,198 443,191 449,190" fill="#c98a3d"/><polygon points="284,196 281,201 276,199 276,192 281,191" fill="#c98a3d"/><polygon points="359,190 355,195 348,195 349,184 357,181" fill="#8a5a24"/><polygon points="351,201 345,207 339,205 337,196 346,194" fill="#8a5a24"/><polygon points="415,178 412,184 406,182 405,173 412,173" fill="#8a5a24"/><polygon points="329,202 324,207 318,205 319,200 324,197" fill="#8a5a24"/><polygon points="330,196 324,202 316,200 317,191 325,191" fill="#d9a866"/><polygon points="373,185 368,191 360,189 361,181 370,180" fill="#c98a3d"/><polygon points="347,207 344,214 338,210 337,203 344,202" fill="#d9a866"/><polygon points="420,211 413,217 406,216 405,206 414,204" fill="#8a5a24"/><polygon points="353,179 350,184 343,184 343,176 351,173" fill="#c98a3d"/><polygon points="374,203 369,209 361,208 359,198 370,196" fill="#c98a3d"/><polygon points="356,207 349,216 341,211 342,203 350,200" fill="#8a5a24"/><polygon points="333,173 330,179 324,178 324,170 330,169" fill="#d9a866"/><polygon points="355,183 349,193 342,188 339,180 349,176" fill="#d9a866"/><polygon points="307,208 303,214 297,211 298,204 304,205" fill="#d9a866"/><polygon points="334,183 330,188 325,187 325,180 331,178" fill="#d9a866"/><polygon points="328,221 326,225 321,224 322,219 326,217" fill="#8a5a24"/><polygon points="357,197 355,201 350,200 350,195 355,193" fill="#c98a3d"/><polygon points="353,197 347,203 338,201 338,192 348,190" fill="#8a5a24"/><polygon points="374,209 371,212 366,211 367,206 372,205" fill="#8a5a24"/><polygon points="369,209 365,217 356,212 358,206 365,202" fill="#d9a866"/><polygon points="330,200 324,206 318,203 319,196 325,195" fill="#8a5a24"/><polygon points="347,212 344,216 339,216 339,210 345,207" fill="#c98a3d"/><polygon points="367,196 361,201 356,199 354,192 363,190" fill="#c98a3d"/><polygon points="374,184 370,189 365,187 365,181 370,179" fill="#8a5a24"/><polygon points="336,188 334,191 330,190 329,185 334,184" fill="#d9a866"/><polygon points="375,211 369,217 361,215 362,208 370,204" fill="#d9a866"/><polygon points="380,196 377,200 372,198 371,193 377,192" fill="#8a5a24"/><polygon points="368,199 364,206 357,203 356,193 364,192" fill="#d9a866"/><polygon points="379,159 375,163 369,162 370,156 375,154" fill="#c98a3d"/><polygon points="313,173 306,179 300,177 300,170 307,167" fill="#8a5a24"/><g transform="translate(130 186) scale(1 .62)"><circle r="26" fill="#ffe9a3" stroke="#c99a1f" stroke-width="3"/><circle r="8" fill="none" stroke="#c99a1f" stroke-width="2" stroke-dasharray="3 3"/></g><g transform="translate(170 158) scale(1 .62)"><circle r="26" fill="#ffe9a3" stroke="#c99a1f" stroke-width="3"/><circle r="8" fill="none" stroke="#c99a1f" stroke-width="2" stroke-dasharray="3 3"/></g><g transform="translate(178 208) scale(1 .62)"><circle r="26" fill="#ffe9a3" stroke="#c99a1f" stroke-width="3"/><circle r="8" fill="none" stroke="#c99a1f" stroke-width="2" stroke-dasharray="3 3"/></g><g transform="translate(224 180) scale(1 .62)"><circle r="26" fill="#ffe9a3" stroke="#c99a1f" stroke-width="3"/><circle r="8" fill="none" stroke="#c99a1f" stroke-width="2" stroke-dasharray="3 3"/></g><g transform="translate(262 138) rotate(-18)"><path d="M-22-14q22-18 44 0q-4 30-22 40q-18-10-22-40z" fill="#e8264b" style="stroke:var(--ink)" stroke-width="2.5"/><path d="M-10-20l10 8l10-8" fill="none" stroke="#1d9a4b" stroke-width="5"/><path d="M-8 0h1M8 2h1M0 12h1M2-4h1" stroke="#ffe9a3" stroke-width="3.5" stroke-linecap="round"/></g><g transform="translate(314 150) rotate(14)"><path d="M-22-14q22-18 44 0q-4 30-22 40q-18-10-22-40z" fill="#e8264b" style="stroke:var(--ink)" stroke-width="2.5"/><path d="M-10-20l10 8l10-8" fill="none" stroke="#1d9a4b" stroke-width="5"/><path d="M-8 0h1M8 2h1M0 12h1M2-4h1" stroke="#ffe9a3" stroke-width="3.5" stroke-linecap="round"/></g><g transform="translate(286 206) rotate(42)"><path d="M-22-14q22-18 44 0q-4 30-22 40q-18-10-22-40z" fill="#e8264b" style="stroke:var(--ink)" stroke-width="2.5"/><path d="M-10-20l10 8l10-8" fill="none" stroke="#1d9a4b" stroke-width="5"/><path d="M-8 0h1M8 2h1M0 12h1M2-4h1" stroke="#ffe9a3" stroke-width="3.5" stroke-linecap="round"/></g><path d="M214 132q-6-52 46-62q4 46-46 62z" fill="#1d9a4b" style="stroke:var(--ink)" stroke-width="3"/><path d="M218 128q18-28 36-48" fill="none" style="stroke:var(--ink)" stroke-width="2"/></svg>
+      <div class="sticker">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l7 10 11-7 2 13 13-2-4 12 13 4-9 9 11 8-12 5 7 11-13 1 2 13-12-4-3 13-9-9-8 11-5-12-11 7-1-13-13 2 4-12-13-3 9-9-11-9 12-4-7-12 13-1-2-13 12 4 3-13 9 9z"/></svg>
+        <span id="sticker">Feito<br>na hora</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tilt"><div class="band" aria-hidden="true"><div>
+    <ul id="ribbon"><li>banana</li><li>morango</li><li>granola</li><li>paçoca</li><li>leite em pó</li><li>mel</li></ul>
+    <ul><li>banana</li><li>morango</li><li>granola</li><li>paçoca</li><li>leite em pó</li><li>mel</li></ul>
+  </div></div><button type="button" class="com-js" data-pausar>Pausar movimento</button></div>
+
+  <section class="builder" id="monte" data-monta>
+    <!-- Fonte única dos preços, sempre em centavos. data-inclusos: acompanhamentos que já vêm. data-extra: preço de cada um a mais.
+         data-entrega: taxa fixa; apague o atributo se ela depende do endereço, e o pedido mostra "taxa a combinar". -->
+    <form id="build" data-inclusos="2" data-extra="300" data-entrega="500">
+      <h2>Monte o seu</h2>
+      <fieldset><legend>Tamanho</legend><div class="options">
+        <label><input type="radio" name="size" value="300 ml" data-centavos="1400" data-fill="140"><span>300 ml<small data-preco>R$ 14</small></span></label>
+        <label><input type="radio" name="size" value="500 ml" data-centavos="1900" data-fill="185" checked><span>500 ml<small data-preco>R$ 19</small></span></label>
+        <label><input type="radio" name="size" value="700 ml" data-centavos="2400" data-fill="232"><span>700 ml<small data-preco>R$ 24</small></span></label>
+      </div></fieldset>
+      <fieldset><legend>Acompanhamentos: <span id="rule">2 já vêm no preço, cada um a mais custa&nbsp;R$ 3</span></legend><div class="options">
+        <label><input type="checkbox" name="topping" value="banana" data-desenho="banana" checked><span>Banana</span></label>
+        <label><input type="checkbox" name="topping" value="morango" data-desenho="morango"><span>Morango</span></label>
+        <label><input type="checkbox" name="topping" value="granola" data-desenho="granola" checked><span>Granola</span></label>
+        <label><input type="checkbox" name="topping" value="paçoca" data-desenho="pacoca"><span>Paçoca</span></label>
+        <label><input type="checkbox" name="topping" value="leite em pó" data-desenho="leite"><span>Leite em pó</span></label>
+        <label><input type="checkbox" name="topping" value="mel" data-desenho="mel"><span>Mel</span></label>
+      </div></fieldset>
+      <fieldset><legend>Como você recebe</legend><div class="options">
+        <label><input type="radio" name="delivery" value="retirada" checked><span>Retiro no balcão<small>sem taxa</small></span></label>
+        <label><input type="radio" name="delivery" value="entrega"><span>Entrega no bairro<small id="fee">+ R$ 5</small></span></label>
+      </div></fieldset>
+      <p class="now" id="now"><span><b id="now-price"></b><small id="now-text"></small></span><a href="#pedido">Ver o pedido</a></p>
+    </form>
+    <div class="order" id="pedido">
+      <svg viewBox="0 0 240 330" role="img" aria-label="Copo de açaí de 500 ml com banana e granola" id="cup">
+        <defs><clipPath id="inside"><path d="M38 56h164l-24 250q-1 10-12 10H74q-11 0-12-10z"/></clipPath></defs>
+        <path d="M38 56h164l-24 250q-1 10-12 10H74q-11 0-12-10z" fill="#fff"/>
+        <g clip-path="url(#inside)"><g class="liquid" id="liquid"><rect y="0" width="240" height="340" fill="#4a1072"/><ellipse cx="120" cy="2" rx="100" ry="12" fill="#5e1c8c"/></g><g id="pieces"></g></g>
+        <path d="M38 56h164l-24 250q-1 10-12 10H74q-11 0-12-10z" fill="none" style="stroke:var(--ink)" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="30" y="46" width="180" height="14" rx="7" style="fill:var(--sun);stroke:var(--ink)" stroke-width="4"/>
+      </svg>
+      <dl class="bill com-js" id="bill"></dl>
+      <p class="sr-only" role="status" id="price-status"></p>
+      <a class="button btn com-js" id="send" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+      <div class="sem-js">
+        <p>Escolha pelo cardápio ao lado e mande o pedido por mensagem.</p><br>
+        <a class="button btn" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20pedir%20um%20a%C3%A7a%C3%AD.">Pedir pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="where" id="onde">
+    <div>
+      <h2>Cola aqui</h2>
+      <a class="button btn" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Onde%20fica%3F">Pedir o endereço</a>
+    </div>
+    <!-- Fonte única dos horários: o selo do topo é calculado daqui. data-dias: 0 é domingo. "18:00-01:00" passa da meia-noite. -->
+    <dl>
+      <div data-dias="1 2 3 4" data-turnos="14:00-22:00"><dt>Segunda a quinta</dt><dd>14h às 22h</dd></div>
+      <div data-dias="5 6" data-turnos="14:00-23:00"><dt>Sexta e sábado</dt><dd>14h às 23h</dd></div>
+      <div data-dias="0" data-turnos="15:00-21:00"><dt>Domingo</dt><dd>15h às 21h</dd></div>
+      <div><dt>Entrega no bairro</dt><dd id="fee-table">R$ 5</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>Roxo, açaí do seu jeito.</footer>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { make, money, civil, addDays, weekday, clock, periods, openPeriod } = SixM;
+  const find = (selector) => document.querySelector(selector);
+  const form = find('#build');
+  const short = (cents) => money(cents, { short: true });
+
+  /* ---------- opening hours: table and sticker share the same rows ---------- */
+  const weekly = new Map();
+  for (const row of document.querySelectorAll('[data-dias]')) {
+    const list = periods(row.dataset.turnos);
+    for (const day of row.dataset.dias.split(' ')) weekly.set(Number(day), list);
+    row.querySelector('dd').textContent = list.map(([from, to]) => `${clock(from)} às ${clock(to)}`).join(', ') || 'Fechado';
+  }
+  function sticker() {
+    const now = civil();
+    const hoursOn = (date) => weekly.get(weekday(date)) ?? [];
+    const today = hoursOn(now.date);
+    const current = openPeriod(hoursOn, now);
+    const later = today.find(([from]) => from > now.minutes);
+    const tomorrow = weekly.get(weekday(addDays(now.date, 1)))?.[0];
+    const lines = current ? ['Aberto', `até ${clock(current[1])}`]
+      : later ? ['Abre', `às ${clock(later[0])}`]
+        : tomorrow ? ['Abre', 'amanhã', `às ${clock(tomorrow[0])}`] : null;
+    if (lines) find('#sticker').replaceChildren(...lines.flatMap((line, i) => (i ? [make('br'), line] : [line])));
+  }
+
+  /* ---------- price ---------- */
+  const INCLUDED = Number(form.dataset.inclusos ?? 0);
+  const EXTRA = SixM.cents(form, 'extra') ?? 0;
+  const FEE = SixM.cents(form, 'entrega');
+  for (const size of form.querySelectorAll('input[name="size"]')) size.parentElement.querySelector('[data-preco]').textContent = short(SixM.cents(size));
+  find('#rule').textContent = `${INCLUDED === 1 ? '1 já vem' : `${INCLUDED} já vêm`} no preço, cada um a mais custa\u00a0${short(EXTRA)}`;
+  find('#fee').textContent = FEE === null ? 'taxa a combinar' : FEE === 0 ? 'grátis' : `+ ${short(FEE)}`;
+  find('#fee-table').textContent = FEE === null ? 'A combinar' : FEE === 0 ? 'Grátis' : short(FEE);
+
+  /** Pure sum: everything shown or sent comes from here. */
+  function quote() {
+    const size = form.querySelector('input[name="size"]:checked');
+    const toppings = [...form.querySelectorAll('input[name="topping"]:checked')].map((box) => ({
+      id: box.value,
+      name: box.parentElement.textContent.trim().toLocaleLowerCase(SixM.locale),
+      drawing: box.dataset.desenho,
+    }));
+    const extras = Math.max(0, toppings.length - INCLUDED);
+    const delivery = form.querySelector('input[name="delivery"]:checked').value === 'entrega';
+    const lines = [{ text: `Copo de ${size.value}`, cents: SixM.cents(size) }];
+    if (extras) lines.push({ text: extras === 1 ? '1 acompanhamento a mais' : `${extras} acompanhamentos a mais`, cents: extras * EXTRA });
+    if (delivery) lines.push({ text: 'Entrega no bairro', cents: FEE });
+    return {
+      size, toppings, extras, delivery, lines,
+      open: delivery && FEE === null,
+      total: lines.reduce((sum, line) => sum + (line.cents ?? 0), 0),
+    };
+  }
+  const listOf = (names) => (names.length > 1 ? `${names.slice(0, -1).join(', ')} e ${names.at(-1)}` : names.join(''));
+  const withToppings = (toppings) => (toppings.length ? `com ${listOf(toppings.map((topping) => topping.name))}` : 'puro');
+
+  /* ---------- drawing ---------- */
+  const CUP_BOTTOM = 316;
+  const COLUMNS = [72, 108, 144, 176];
+  // One drawing per topping, around the point (x, 0). A topping without a drawing gets the plain one.
+  const SHAPES = {
+    banana: (x) => `<circle cx="${x}" r="13" fill="#ffe9a3" stroke="#c99a1f" stroke-width="2.5"/><circle cx="${x}" r="4" fill="none" stroke="#c99a1f" stroke-dasharray="2 2"/>`,
+    morango: (x) => `<path d="M${x - 12}-8q12-10 24 0q-2 16-12 22q-10-6-12-22z" fill="#e8264b"/><path d="M${x - 6}-11l6 5l6-5" fill="none" stroke="#1d9a4b" stroke-width="3"/><path d="M${x - 4} 0h1M${x + 4} 1h1M${x} 6h1" stroke="#ffe9a3" stroke-width="2.5" stroke-linecap="round"/>`,
+    granola: (x) => `<path d="M${x - 10} 0l5-8l10 2l5 7l-7 7l-10-1z" fill="#c98a3d"/><circle cx="${x + 9}" cy="-6" r="4" fill="#8a5a24"/>`,
+    pacoca: (x) => `<rect x="${x - 10}" y="-8" width="20" height="15" rx="4" fill="#d9a866" transform="rotate(${(x % 5) * 8 - 16} ${x} 0)"/><path d="M${x - 14} 8h3M${x + 12}-9h3" stroke="#d9a866" stroke-width="4" stroke-linecap="round"/>`,
+    leite: (x) => `<path d="M${x - 20} 6q8-18 20-10q10-10 20 8q-20 8-40 2z" fill="#fff8e6"/>`,
+    mel: (x) => `<path d="M${x - 26}-4q13 14 26 0t26 0v5q-6 4-10 2q-1 14-6 14t-4-10q-10 6-32-6z" fill="#ffb000"/>`,
+  };
+  const plain = (x) => `<circle cx="${x}" r="9" style="fill:var(--sun)" stroke="#fff" stroke-width="2.5"/>`;
+  const pieces = find('#pieces');
+  const layers = new Map();
+
+  function drawCup({ size, toppings }) {
+    const top = CUP_BOTTOM - Number(size.dataset.fill ?? 185);
+    find('#liquid').style.transform = `translateY(${top}px)`;
+    // Toppings share the height of the drink, the first one on top.
+    const gap = toppings.length ? (CUP_BOTTOM - top - 30) / toppings.length : 0;
+    const chosen = new Set(toppings.map((topping) => topping.id));
+    for (const [id, layer] of layers) {
+      if (chosen.has(id)) continue;
+      layer.remove();
+      layers.delete(id);
+    }
+    toppings.forEach(({ id, drawing }, index) => {
+      let layer = layers.get(id);
+      if (!layer) {
+        // Only what has just been added falls into the cup.
+        layer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        layer.setAttribute('class', 'layer');
+        const shape = Object.hasOwn(SHAPES, drawing ?? '') ? SHAPES[drawing] : plain;
+        layer.innerHTML = COLUMNS.map((x, i) => `<g transform="translate(0 ${(i % 2) * 7})"><g class="piece" style="animation-delay:${i * 70}ms">${shape(x)}</g></g>`).join('');
+        layers.set(id, layer);
+        pieces.append(layer);
+      }
+      layer.style.transform = `translate(${(index % 2) * 10 - 5}px, ${top + index * gap + 4}px)`;
+    });
+    find('#cup').setAttribute('aria-label', `Copo de açaí de ${size.value} ${withToppings(toppings)}`);
+  }
+
+  /* ---------- screen and message ---------- */
+  const send = SixM.contact(find('#send'), 'Copiar o pedido');
+  function update() {
+    const order = quote();
+    const { size, toppings, delivery, lines, open, total } = order;
+    const word = open ? 'Subtotal' : 'Total';
+    find('#bill').replaceChildren(
+      ...lines.map((line) => make('div', {}, make('dt', { text: line.text }), make('dd', { text: line.cents === null ? 'a combinar' : short(line.cents) }))),
+      make('div', { class: 'price' }, make('dt', { text: word }), make('dd', { id: 'price', text: short(total) })),
+    );
+    find('#now-price').textContent = short(total);
+    find('#now-text').textContent = `${size.value}, ${toppings.length === 1 ? '1 acompanhamento' : `${toppings.length} acompanhamentos`}`;
+    find('#price-status').textContent = `${word}: ${short(total)}`;
+    const detail = lines.map((line) => `${line.text}: ${line.cents === null ? 'a combinar' : short(line.cents)}`).join('\n');
+    send.set(`Olá! Quero um açaí de ${size.value} ${withToppings(toppings)}, para ${delivery ? 'entrega no bairro' : 'retirar no balcão'}.\n${detail}\n${word}: ${short(total)}.`);
+    // The drawing is a plus: if it fails, the price and the message are already right.
+    try { drawCup(order); } catch (error) { console.warn('O desenho do copo não pôde ser atualizado.', error); }
+  }
+  form.addEventListener('change', update);
+  form.addEventListener('submit', (event) => event.preventDefault());
+  sticker();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) sticker(); });
+  update();
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

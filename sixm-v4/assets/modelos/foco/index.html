@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="foco" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foco Norte | Comparador de iluminação</title>
+<meta name="description" content="Compare luz fria e luz quente no mesmo enquadramento de uma natureza-morta com duas esferas e um vaso.">
+<meta property="og:title" content="Foco Norte | Comparador de iluminação">
+<meta property="og:description" content="Compare luz fria e luz quente no mesmo enquadramento de uma natureza-morta com duas esferas e um vaso.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f5edca'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='24' text-anchor='middle' fill='%23201f19'%3EF%3C/text%3E%3C/svg%3E">
+<script>
+{
+  const tema = new URLSearchParams(location.search).get('cores');
+  if (["safira", "bronze"].includes(tema)) document.documentElement.dataset.cores = tema;
+  if (tema === 'padrao') delete document.documentElement.dataset.cores;
+}
+</script>
+<style>
+:root{--bg:#181919;--ink:#f1f0eb;--paper:#282927;--accent:#f5edca;--on:#201f19;}
+[data-cores="safira"]{--bg:#151932;--ink:#edf1ff;--paper:#232947;--accent:#aab7ff;--on:#12162d;}
+[data-cores="bronze"]{--bg:#231b19;--ink:#f6e9e2;--paper:#342724;--accent:#f3b996;--on:#281818;}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,1310px);background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;--line:color-mix(in srgb,var(--ink) 32%,transparent);padding-bottom:3rem;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header{padding:1.45rem 0;border-bottom:1px solid var(--ink);margin-bottom:clamp(1.2rem,4vw,3rem)}
+[data-marca]{font-size:1.36rem;letter-spacing:-.04em}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,6.3rem);letter-spacing:-.06em}
+h2{font-size:1.45rem;letter-spacing:-.025em}
+.tag{font:600 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+svg{display:block;width:100%;height:auto}
+main *,header *{min-width:0}
+button,input,select{font:inherit;color:inherit;line-height:1.25;border:1px solid;background:var(--bg);padding:.65rem .95rem;min-height:46px;max-width:100%;accent-color:var(--accent)}
+button,select,input[type="range"]{cursor:pointer}
+button{font-weight:600}
+[data-somar],[aria-pressed="false"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.66;cursor:default;border-style:dashed}
+button:not(:disabled):hover,.primary{color:var(--on);background:var(--accent);border-color:var(--accent)}
+[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.primary:hover,[aria-pressed="true"]:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+a{color:inherit}
+.skip{position:absolute;left:4%;top:-8rem;background:var(--bg);padding:.8rem;z-index:5}
+.skip:focus{top:.5rem}
+[hidden],html:not(.js) .ui,.js .fallback{display:none!important}
+.fallback{margin:1rem 0}
+[role="status"]{font-weight:600}
+body{width:min(92%,1200px)}
+[data-marca]{font-weight:800;text-transform:uppercase;letter-spacing:-.07em}
+header{margin-bottom:1.55rem}
+h1{font-size:clamp(2.35rem,5.2vw,5.2rem);font-weight:500;line-height:1.07}
+.titulo{margin-bottom:1.3rem;align-items:end}
+.titulo p{max-width:34ch}
+figure{background:var(--paper);padding:clamp(.65rem,2.1vw,1.5rem)}
+#foto{position:relative;--divisao:50%;isolation:isolate}
+#depois{position:absolute;inset:0;clip-path:inset(0 0 0 var(--divisao))}
+#linha{position:absolute;top:0;bottom:0;left:var(--divisao);width:2px;transform:translateX(-1px);background:#fff;box-shadow:0 0 0 1px #25211f}
+#linha::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#161616;padding:.25rem .4rem;border-radius:.2rem;font-weight:bold}
+figcaption{margin-bottom:.8rem}
+input[type="range"]{display:block;width:100%;padding:0;margin:.4rem 0 0;border:none;background:transparent}
+.controles{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center;margin-top:1rem}
+#estado{margin-right:auto;font-size:.95rem;font-variant-numeric:tabular-nums}
+button{border-radius:4px}
+.dica{font-size:.92rem;margin-top:.85rem}
+@media(max-width:720px){#estado{flex-basis:100%}.controles{gap:.55rem}.controles button{flex:1;padding:.55rem .35rem}}
+</style>
+</head>
+<body data-demo>
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>Foco Norte</strong><span class="tag">Estúdio de imagem · 06</span></header>
+<main id="principal" tabindex="-1">
+<div class="row titulo"><h1>Ensaio Limiar</h1><p>Um enquadramento, dois desenhos de luz. Observe a sombra que o vaso projeta na mesa.</p></div>
+<figure>
+<figcaption class="row tag"><span>01 · Luz fria</span><span>02 · Luz quente</span></figcaption>
+<div id="foto" role="img" aria-label="Natureza-morta vetorial com vaso, ramos e duas esferas. À esquerda a luz é azul e difusa. À direita é dourada e recortada.">
+<svg viewBox="0 0 960 470" aria-hidden="true">
+<defs><linearGradient id="paredeFria" x1=".2" y1=".1" x2=".95" y2=".6"><stop stop-color="#96b1ba"/><stop offset="1" stop-color="#25374a"/></linearGradient>
+<linearGradient id="baseFria" x1=".2" y1=".1" x2=".95" y2=".6"><stop stop-color="#ccdee3"/><stop offset="1" stop-color="#526168"/></linearGradient>
+<linearGradient id="vidroFria" x1=".2" y1=".1" x2=".95" y2=".6"><stop stop-color="#ccdee3"/><stop offset="1" stop-color="#25393b"/></linearGradient>
+<radialGradient id="bolaFria" cx=".34" cy=".29" r=".72"><stop stop-color="#ccdee3"/><stop offset="1" stop-color="#7e3925"/></radialGradient>
+</defs>
+<path d="M0 0H960V470H0Z" fill="url(#paredeFria)"/>
+<path d="M350 0H710L300 383H0V331ZM815 0H960V134L699 365H422Z" fill="#ccdee3" opacity=".08"/>
+<path d="M0 355H960V470H0Z" fill="url(#baseFria)"/>
+<path d="M236 391L440 358H955V395L449 420Z" fill="#121216" opacity=".27"/>
+<path d="M223 317L314 293H576L475 317Z" fill="#ccdee3"/>
+<path d="M223 317H475V395H223Z" fill="url(#baseFria)"/>
+<path d="M475 317L576 293V376L475 395Z" fill="#25393b"/>
+<ellipse cx="371" cy="311" rx="100" ry="7" fill="#211915" opacity=".4"/>
+<circle cx="340" cy="233" r="79" fill="url(#bolaFria)"/>
+<path d="M558 210Q579 134 649 45M559 204Q536 121 454 53" stroke="#25393b" stroke-width="4" fill="none"/>
+<path d="M580 144Q537 87 494 102Q532.7 152 580 144Z" fill="#25393b"/><path d="M600 117Q643 60 686 75Q647.3 125 600 117Z" fill="#25393b"/><path d="M609 100Q591 43 573 58Q589.2 108 609 100Z" fill="#25393b"/><path d="M620 80Q651 23 682 38Q654.1 88 620 80Z" fill="#25393b"/><path d="M528 117Q494 60 460 75Q490.6 125 528 117Z" fill="#25393b"/><path d="M503 96Q513 39 523 54Q514.0 104 503 96Z" fill="#25393b"/><path d="M478 78Q456 21 434 36Q453.8 86 478 78Z" fill="#25393b"/>
+<ellipse cx="615" cy="402" rx="141" ry="12" fill="#211915" opacity=".42"/>
+<path d="M519 171H602V221Q677 250 677 330Q675 384 629 404Q555 414 492 404Q443 380 444 328Q444 253 519 221Z" fill="url(#vidroFria)"/>
+<ellipse cx="560" cy="171" rx="42" ry="6" fill="#25393b" stroke="#ccdee3" stroke-width="2"/>
+<path d="M534 189V232Q466 270 469 328" stroke="#ccdee3" stroke-width="8" opacity=".6" fill="none"/>
+<path d="M612 247Q693 326 622 386" stroke="#25393b" stroke-width="18" opacity=".27" fill="none"/>
+<circle cx="706" cy="384" r="40" fill="url(#bolaFria)"/>
+</svg>
+<div id="depois"><svg viewBox="0 0 960 470" aria-hidden="true">
+<defs><linearGradient id="paredeQuente" x1=".2" y1=".1" x2=".95" y2=".6"><stop stop-color="#edbc88"/><stop offset="1" stop-color="#8b4637"/></linearGradient>
+<linearGradient id="baseQuente" x1=".2" y1=".1" x2=".95" y2=".6"><stop stop-color="#ffe8b5"/><stop offset="1" stop-color="#9e6652"/></linearGradient>
+<linearGradient id="vidroQuente" x1=".2" y1=".1" x2=".95" y2=".6"><stop stop-color="#ffe8b5"/><stop offset="1" stop-color="#50281c"/></linearGradient>
+<radialGradient id="bolaQuente" cx=".34" cy=".29" r=".72"><stop stop-color="#ffe8b5"/><stop offset="1" stop-color="#ce420b"/></radialGradient>
+</defs>
+<path d="M0 0H960V470H0Z" fill="url(#paredeQuente)"/>
+<path d="M350 0H710L300 383H0V331ZM815 0H960V134L699 365H422Z" fill="#ffe8b5" opacity=".48"/>
+<path d="M0 355H960V470H0Z" fill="url(#baseQuente)"/>
+<path d="M236 391L650 358H955V395L449 420Z" fill="#121216" opacity=".27"/>
+<path d="M223 317L314 293H576L475 317Z" fill="#ffe8b5"/>
+<path d="M223 317H475V395H223Z" fill="url(#baseQuente)"/>
+<path d="M475 317L576 293V376L475 395Z" fill="#50281c"/>
+<ellipse cx="371" cy="311" rx="100" ry="7" fill="#211915" opacity=".4"/>
+<circle cx="340" cy="233" r="79" fill="url(#bolaQuente)"/>
+<path d="M558 210Q579 134 649 45M559 204Q536 121 454 53" stroke="#50281c" stroke-width="4" fill="none"/>
+<path d="M580 144Q537 87 494 102Q532.7 152 580 144Z" fill="#50281c"/><path d="M600 117Q643 60 686 75Q647.3 125 600 117Z" fill="#50281c"/><path d="M609 100Q591 43 573 58Q589.2 108 609 100Z" fill="#50281c"/><path d="M620 80Q651 23 682 38Q654.1 88 620 80Z" fill="#50281c"/><path d="M528 117Q494 60 460 75Q490.6 125 528 117Z" fill="#50281c"/><path d="M503 96Q513 39 523 54Q514.0 104 503 96Z" fill="#50281c"/><path d="M478 78Q456 21 434 36Q453.8 86 478 78Z" fill="#50281c"/>
+<ellipse cx="615" cy="402" rx="141" ry="12" fill="#211915" opacity=".42"/>
+<path d="M519 171H602V221Q677 250 677 330Q675 384 629 404Q555 414 492 404Q443 380 444 328Q444 253 519 221Z" fill="url(#vidroQuente)"/>
+<ellipse cx="560" cy="171" rx="42" ry="6" fill="#50281c" stroke="#ffe8b5" stroke-width="2"/>
+<path d="M534 189V232Q466 270 469 328" stroke="#ffe8b5" stroke-width="8" opacity=".6" fill="none"/>
+<path d="M612 247Q693 326 622 386" stroke="#50281c" stroke-width="18" opacity=".27" fill="none"/>
+<circle cx="706" cy="384" r="40" fill="url(#bolaQuente)"/>
+</svg></div>
+<div id="linha" aria-hidden="true"></div>
+</div>
+<label class="ui"><input id="divisao" aria-label="Porção da imagem com luz fria" type="range" min="0" max="100" value="50" step="1"></label>
+</figure>
+<div class="ui controles">
+<p role="status" id="estado" aria-atomic="true">50% fria · 50% quente</p>
+<button id="fria" data-divisao="100">Só fria</button>
+<button id="centro" data-divisao="50" class="primary" disabled>Centralizar</button>
+<button id="quente" data-divisao="0">Só quente</button>
+</div>
+<p class="ui dica">Mova o controle sob a ilustração ou use as setas do teclado.</p>
+<p class="fallback">A ilustração mostra as duas luzes lado a lado. Ative o JavaScript para mover a divisão.</p>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const controle = $('#divisao');
+function atualizar() {
+  const x = controle.valueAsNumber;
+  const texto = x + '% fria · ' + (100-x) + '% quente';
+  $('#foto').style.setProperty('--divisao',x+'%');
+  $('#linha').hidden = x === 0 || x === 100;
+  $('#estado').textContent = texto;
+  controle.setAttribute('aria-valuetext',texto);
+  all('[data-divisao]').forEach(botao => { botao.disabled = Number(botao.dataset.divisao) === x; });
+}
+controle.oninput = atualizar;
+all('[data-divisao]').forEach(botao => {
+  botao.onclick = () => {
+    controle.value = botao.dataset.divisao;
+    atualizar();
+    controle.focus({preventScroll:true});
+  };
+});
+atualizar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

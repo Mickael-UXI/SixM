@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="palco" data-whatsapp="5500000000000" data-moeda="BRL" data-fuso="America/Sao_Paulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbe Um | Caixa de som</title>
+<meta name="description" content="Caixa de som sem fio que toca para a sala inteira.">
+<meta property="og:title" content="Orbe Um, caixa de som">
+<meta property="og:description" content="Caixa de som sem fio. Um canto da casa, som na sala inteira.">
+<meta name="theme-color" content="#f4f4f6">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; src: url("fonts/instrument-sans-latin-standard-normal.woff2") format("woff2"); }
+:root { --bg: #f4f4f6; --ink: #141416; --mute: #55555e; --accent: #141416; --fabric: #3f7394; --fabric-deep: #1f4560; --stage: #dbe9f1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.5 "Instrument Sans", sans-serif; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+header { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem clamp(1rem, 4vw, 3rem); background: rgb(244 244 246 / .82); backdrop-filter: blur(16px); }
+header a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+header .mark { font-weight: 700; font-size: 1.25rem; }
+header nav { display: flex; gap: 2rem; font-size: .95rem; }
+.pill { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.6rem; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+header .pill { min-height: 44px; }
+.pill.quiet { background: none; color: var(--ink); border-color: transparent; text-decoration: underline; text-underline-offset: 5px; }
+.hero { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; padding: 6rem 1rem 2rem; background: radial-gradient(ellipse 80% 60% at 50% 66%, var(--stage), transparent 70%); transition: background-color .5s; }
+.hero h1 { font-size: clamp(3.6rem, 13vw, 11rem); font-weight: 700; font-stretch: 78%; line-height: .9; letter-spacing: -.035em; }
+.hero p { margin: 1rem auto 0; font-size: clamp(1.1rem, 2vw, 1.5rem); color: var(--mute); max-width: 30rem; }
+.hero svg { width: min(74vw, 400px); height: 100%; max-height: 52vh; min-height: 280px; animation: rise 1.1s cubic-bezier(.16, 1, .3, 1) both; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.actions .quiet { padding-inline: .75rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(60px) scale(.94); } }
+.story { padding: 5rem clamp(1rem, 5vw, 4rem); }
+.pin { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; max-width: 70rem; margin: 0 auto; }
+.captions { list-style: none; display: grid; gap: 2.5rem; }
+.captions h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); line-height: 1; letter-spacing: -.025em; font-stretch: 85%; }
+.captions p { margin-top: .75rem; color: var(--mute); max-width: 24rem; font-size: 1.2rem; }
+.pin svg { width: 100%; max-height: 86vh; }
+/* --afasta is how far each part goes; --abre (0 to 1) comes from the scroll and is 1 when nothing drives it. */
+.part { transform: translateY(calc(var(--afasta) * var(--abre, 1))); transition: opacity .35s; }
+.part.away { opacity: .5; }
+/* .fixo: the scene stays on screen while the captions pass. The script only turns it on when there is room and motion is welcome. */
+.fixo .story { height: calc((var(--etapas) * .85 + 1) * 100vh); height: calc((var(--etapas) * .85 + 1) * 100svh); padding-block: 0; }
+.fixo .pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 3.75rem; }
+.fixo .captions li { grid-area: 1 / 1; align-self: center; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .45s, transform .45s; }
+.fixo .captions li.on { opacity: 1; transform: none; pointer-events: auto; }
+.colors { padding: clamp(4rem, 10vw, 8rem) 1rem; text-align: center; background: var(--stage); transition: background-color .5s; }
+.colors h2, .specs h2, .buy h2 { font-size: clamp(2rem, 5vw, 4rem); font-stretch: 85%; letter-spacing: -.025em; line-height: 1.05; }
+.colors svg { width: min(70vw, 320px); height: auto; margin: 2rem auto; display: block; }
+.swatches { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.swatches li:not(:has(button)), .swatches button { display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: 0 1.1rem 0 .5rem; border-radius: 999px; border: 1.5px solid transparent; background: #fff; color: var(--ink); }
+.swatches i { width: 30px; height: 30px; border-radius: 50%; background: var(--fabric); }
+.swatches button[aria-pressed="true"] { border-color: var(--ink); }
+.specs { padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 5vw, 4rem); max-width: 62rem; margin: 0 auto; }
+.specs dl { margin-top: 2.5rem; border-top: 1px solid #cfcfd6; }
+.specs dl div { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid #cfcfd6; }
+.specs dd { overflow-wrap: anywhere; }
+.specs dt { color: var(--mute); }
+.specs dd { font-size: 1.2rem; font-weight: 600; }
+.buy { text-align: center; padding: clamp(4rem, 10vw, 8rem) 1rem; background: var(--ink); color: #fff; }
+.buy p { margin: 1rem auto 2rem; color: #c9c9d1; max-width: 26rem; }
+.buy .pill { background: #fff; border-color: #fff; color: var(--ink); }
+.buy :focus-visible { outline-color: #fff; }
+dialog { margin: auto; max-height: calc(100dvh - 2rem); overflow: auto; width: min(92vw, 26rem); border: 0; border-radius: 1.5rem; padding: 1.75rem; color: var(--ink); background: #fff; }
+dialog::backdrop { background: rgb(10 10 14 / .55); backdrop-filter: blur(4px); }
+dialog h2 { font-size: 1.6rem; }
+.stepper { display: flex; align-items: center; gap: 1.25rem; margin: 1.25rem 0; }
+.stepper button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--ink); background: none; font-size: 1.4rem; }
+.stepper button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.stepper output { font-size: 1.8rem; font-weight: 700; min-width: 2ch; text-align: center; }
+.row { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1rem; }
+.row .btn { flex: 1 0 auto; }
+.row .quiet { padding-inline: .75rem; }
+footer { padding: 2rem clamp(1rem, 4vw, 3rem); color: var(--mute); }
+@media (min-width: 760.02px) {
+  /* The menu sits on the axis of the product, whatever the size of the name and of the button. */
+  header { display: grid; grid-template-columns: 1fr auto 1fr; }
+  header .mark { justify-self: start; }
+  header .pill { justify-self: end; }
+}
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; row-gap: 0; }
+  header nav { order: 3; width: 100%; justify-content: center; }
+  .hero { padding-top: 8.5rem; }
+  .pin { grid-template-columns: 1fr; grid-template-rows: auto auto; align-content: center; gap: .5rem; }
+  .pin svg { order: -1; max-height: 58vh; }
+  .fixo .pin { padding-top: 6.5rem; }
+  .fixo .pin svg { max-height: 48svh; }
+  .captions { text-align: center; }
+  .captions p { margin-inline: auto; }
+  .specs dl div { grid-template-columns: 1fr; gap: .25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero svg { animation: none; }
+  .part, .hero, .colors { transition: none; }
+}
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="body"><stop offset="0" style="stop-color:var(--fabric-deep)"/><stop offset=".34" style="stop-color:var(--fabric)"/><stop offset="1" style="stop-color:var(--fabric-deep)"/></linearGradient>
+    <linearGradient id="metal"><stop offset="0" stop-color="#1c1d21"/><stop offset=".32" stop-color="#6c6f78"/><stop offset=".55" stop-color="#3b3d44"/><stop offset="1" stop-color="#17181b"/></linearGradient>
+    <linearGradient id="light"><stop offset="0" stop-color="#ffd9a8"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#9fd8ff"/></linearGradient>
+    <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.75" cy="1.75" r="1.2" opacity=".28"/><circle cx="5.25" cy="5.25" r="1.2" opacity=".28"/></pattern>
+    <g id="base">
+      <path fill="url(#metal)" d="M86 480V503A114 28 0 0 0 314 503V480A114 28 0 0 1 86 480Z"/>
+      <ellipse cx="200" cy="480" rx="114" ry="28" fill="#2a2b30"/>
+    </g>
+    <g id="driver">
+      <path fill="url(#metal)" d="M156 392V432A44 12 0 0 0 244 432V392Z"/>
+      <ellipse cx="200" cy="374" rx="96" ry="26" fill="url(#metal)"/>
+      <ellipse cx="200" cy="372" rx="82" ry="21" fill="#141518"/>
+      <ellipse cx="200" cy="377" rx="56" ry="14" fill="#2b2d33"/>
+      <ellipse cx="200" cy="373" rx="24" ry="9" fill="#7b7f89"/>
+    </g>
+    <g id="shell">
+      <path fill="url(#body)" d="M80 276V470A120 30 0 0 0 320 470V276A120 30 0 0 1 80 276Z"/>
+      <path fill="url(#mesh)" d="M80 276V470A120 30 0 0 0 320 470V276A120 30 0 0 1 80 276Z"/>
+      <ellipse cx="200" cy="276" rx="120" ry="30" style="fill:var(--fabric-deep)"/>
+    </g>
+    <g id="ring">
+      <ellipse cx="200" cy="270" rx="112" ry="27" fill="none" stroke="url(#light)" stroke-width="16" opacity=".35"/>
+      <ellipse cx="200" cy="270" rx="112" ry="27" fill="none" stroke="url(#light)" stroke-width="6"/>
+    </g>
+    <g id="cap">
+      <path fill="url(#metal)" d="M84 248V264A116 29 0 0 0 316 264V248A116 29 0 0 1 84 248Z"/>
+      <ellipse cx="200" cy="248" rx="116" ry="29" fill="#34363d"/>
+      <ellipse cx="200" cy="248" rx="88" ry="21" fill="#24262b"/>
+      <circle cx="164" cy="248" r="3.5" fill="#cfd2da"/><circle cx="200" cy="248" r="3.5" fill="#cfd2da"/><circle cx="236" cy="248" r="3.5" fill="#cfd2da"/>
+    </g>
+  </defs>
+</svg>
+
+<header>
+  <a class="mark" href="#inicio" data-marca>Orbe</a>
+  <nav aria-label="Principal"><a href="#dentro">Por dentro</a><a href="#cores">Cores</a><a href="#ficha">Ficha</a></nav>
+  <a class="pill" data-comprar data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20pedir%20uma%20Orbe%20Um.">Fazer pedido</a>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <div>
+      <h1 data-produto>Orbe Um</h1>
+      <p>Caixa de som sem fio. Um canto da casa, som na sala inteira.</p>
+    </div>
+    <svg viewBox="60 200 280 345" role="img" aria-label="Caixa de som cilíndrica Orbe Um">
+      <ellipse cx="200" cy="522" rx="120" ry="15" opacity=".14"/>
+      <use href="#base"/><use href="#shell"/><use href="#ring"/><use href="#cap"/>
+    </svg>
+    <div class="actions">
+      <a class="pill" data-comprar data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20pedir%20uma%20Orbe%20Um.">Fazer pedido</a>
+      <a class="pill quiet btn" href="#dentro">Ver por dentro</a>
+    </div>
+  </section>
+
+  <section class="story" id="dentro" aria-label="Por dentro da Orbe Um">
+    <div class="pin">
+      <!-- Legendas e peças se encontram pelo nome em data-peca. Pode incluir, apagar ou mudar a ordem: a duração acompanha.
+           Uma legenda sem data-peca mostra o conjunto. --afasta diz para onde cada peça vai quando a cena abre. -->
+      <ol class="captions">
+        <li><h2>Cinco peças, nada sobrando.</h2><p>Role para abrir a Orbe e ver o que tem dentro.</p></li>
+        <li data-peca="tampa"><h2>Toque no topo.</h2><p>Três pontos: voltar, tocar e avançar. Sem tela para distrair.</p></li>
+        <li data-peca="anel"><h2>Luz que avisa.</h2><p>O anel mostra o volume e a bateria e apaga sozinho.</p></li>
+        <li data-peca="falante"><h2>O grave sai por cima.</h2><p>Um alto-falante voltado para o teto espalha o som para todos os lados.</p></li>
+        <li data-peca="capa"><h2>Capa que sai e lava.</h2><p>O tecido desliza para fora. Troque de cor quando cansar.</p></li>
+      </ol>
+      <svg viewBox="40 0 320 660" role="img" aria-label="Vista explodida da caixa de som">
+        <use class="part" href="#base" style="--afasta:105px"/>
+        <use class="part" href="#driver" data-peca="falante" style="--afasta:70px"/>
+        <use class="part" href="#shell" data-peca="capa" style="--afasta:-92px"/>
+        <use class="part" href="#ring" data-peca="anel" style="--afasta:-138px"/>
+        <use class="part" href="#cap" data-peca="tampa" style="--afasta:-188px"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="colors" id="cores">
+    <h2>Escolha a sua cor</h2>
+    <svg viewBox="60 200 280 345" role="img" aria-label="Orbe Um na cor escolhida">
+      <ellipse cx="200" cy="522" rx="120" ry="15" opacity=".14"/>
+      <use href="#base"/><use href="#shell"/><use href="#ring"/><use href="#cap"/>
+    </svg>
+    <!-- Cores do produto: a primeira é a que aparece ao abrir. Mude a lista à vontade. -->
+    <ul class="swatches" id="swatches" aria-label="Cores">
+      <li data-cor="Maré" style="--fabric:#3f7394;--fabric-deep:#1f4560;--stage:#dbe9f1"><i aria-hidden="true"></i>Maré</li>
+      <li data-cor="Areia" style="--fabric:#c3b095;--fabric-deep:#8a775c;--stage:#eee7dc"><i aria-hidden="true"></i>Areia</li>
+      <li data-cor="Brasa" style="--fabric:#c4552c;--fabric-deep:#7e2e12;--stage:#f3e0d8"><i aria-hidden="true"></i>Brasa</li>
+      <li data-cor="Grafite" style="--fabric:#565a64;--fabric-deep:#24262c;--stage:#e2e3e8"><i aria-hidden="true"></i>Grafite</li>
+    </ul>
+  </section>
+
+  <section class="specs" id="ficha">
+    <h2>Ficha técnica</h2>
+    <dl>
+      <div><dt>Bateria</dt><dd>Até 18 horas em volume médio</dd></div>
+      <div><dt>Conexão</dt><dd>Bluetooth e cabo USB-C</dd></div>
+      <div><dt>Tamanho</dt><dd>16 cm de altura, 12 cm de diâmetro</dd></div>
+      <div><dt>Peso</dt><dd>920 g</dd></div>
+      <div><dt>Na caixa</dt><dd>Orbe Um, cabo USB-C e guia</dd></div>
+    </dl>
+  </section>
+
+  <section class="buy">
+    <h2>Leve a sua Orbe</h2>
+    <p>O pedido é fechado em conversa: confirmamos cor, entrega e pagamento.</p>
+    <a class="pill" data-comprar data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20pedir%20uma%20Orbe%20Um.">Fazer pedido</a>
+  </section>
+</main>
+<footer>Orbe, som para casa.</footer>
+
+<dialog id="order" aria-labelledby="order-title">
+  <h2 id="order-title">Seu pedido</h2>
+  <p><strong id="order-name"></strong><span id="order-color"></span></p>
+  <div class="stepper" role="group" aria-label="Quantidade"><button type="button" data-passo="-1" aria-label="Diminuir quantidade">−</button><output id="qty" aria-live="polite">1</output><button type="button" data-passo="1" aria-label="Aumentar quantidade">+</button></div>
+  <div class="row">
+    <a class="pill btn" id="order-link" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+    <button type="button" class="pill quiet" data-fechar>Voltar</button>
+  </div>
+</dialog>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { root, make, reduced, onMotionChange } = SixM;
+  const find = (selector) => document.querySelector(selector);
+
+  /* ---------- exploded view ---------- */
+  const story = find('.story');
+  const pin = find('.pin');
+  const scene = pin.querySelector('svg');
+  const captions = [...story.querySelectorAll('.captions li')];
+  const parts = [...scene.querySelectorAll('.part')];
+  const names = new Set(parts.map((part) => part.dataset.peca).filter(Boolean));
+  for (const { dataset } of captions) {
+    if (dataset.peca && !names.has(dataset.peca)) console.warn(`A legenda da peça "${dataset.peca}" não encontrou o desenho; ela mostra o conjunto.`);
+  }
+  // Share of the scroll spent opening the product: always inside the first caption.
+  const OPEN_BY = Math.min(0.5, 1 / Math.max(1, captions.length));
+  const room = window.matchMedia('(min-width: 761px) and (min-height: 480px), (min-height: 640px)');
+  let pinned = false;
+
+  function update() {
+    if (!pinned) return;
+    const box = story.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, -box.top / Math.max(1, box.height - pin.offsetHeight)));
+    const open = Math.min(1, progress / OPEN_BY);
+    const step = Math.min(captions.length - 1, Math.floor(progress * captions.length));
+    const focus = captions[step].dataset.peca;
+    scene.style.setProperty('--abre', (open * open * (3 - 2 * open)).toFixed(4));
+    captions.forEach((caption, i) => caption.classList.toggle('on', i === step));
+    for (const part of parts) part.classList.toggle('away', names.has(focus) && part.dataset.peca !== focus);
+  }
+  function setPinned(wanted) {
+    pinned = wanted;
+    root.classList.toggle('fixo', wanted);
+    if (wanted) return;
+    scene.style.removeProperty('--abre');
+    for (const part of parts) part.classList.remove('away');
+  }
+  /** Without room, or with reduced motion, the captions become a plain list beside the open drawing. */
+  function layout() {
+    story.style.setProperty('--etapas', captions.length);
+    setPinned(captions.length > 0 && room.matches && !reduced.matches);
+    if (pinned && pin.scrollHeight > pin.clientHeight + 1) setPinned(false);
+    update();
+  }
+  let queued = false;
+  const later = (task) => () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; task(); });
+  };
+  addEventListener('scroll', later(update), { passive: true });
+  addEventListener('resize', later(layout));
+  onMotionChange(layout);
+  document.fonts?.addEventListener('loadingdone', layout);
+  layout();
+
+  /* ---------- color ---------- */
+  const COLOR_TOKENS = ['--fabric', '--fabric-deep', '--stage'];
+  const swatches = [...document.querySelectorAll('#swatches [data-cor]')].map((item) => {
+    const button = make('button', { type: 'button', 'aria-pressed': 'false' }, ...item.childNodes);
+    button.addEventListener('click', () => choose(swatch));
+    const swatch = { name: item.dataset.cor, button, tokens: COLOR_TOKENS.map((token) => [token, item.style.getPropertyValue(token)]) };
+    item.replaceChildren(button);
+    return swatch;
+  });
+  let color = '';
+  function choose(swatch) {
+    color = swatch.name;
+    for (const { button } of swatches) button.setAttribute('aria-pressed', String(button === swatch.button));
+    for (const [token, value] of swatch.tokens) if (value) root.style.setProperty(token, value);
+  }
+  if (swatches.length) choose(swatches[0]);
+  else find('#cores').hidden = true;
+
+  /* ---------- order ---------- */
+  const LIMIT = { min: 1, max: 9 };
+  const product = find('[data-produto]').textContent.trim();
+  const dialog = find('#order');
+  const link = SixM.contact(find('#order-link'), 'Copiar o pedido');
+  const steps = [...dialog.querySelectorAll('[data-passo]')];
+  let quantity = LIMIT.min;
+  function refresh() {
+    find('#qty').textContent = quantity;
+    find('#order-name').textContent = product;
+    find('#order-color').textContent = color ? `, cor ${color}` : '';
+    for (const step of steps) step.setAttribute('aria-disabled', String(quantity === (Number(step.dataset.passo) < 0 ? LIMIT.min : LIMIT.max)));
+    link.set(`Olá! Quero fazer um pedido: ${quantity} × ${product}${color ? `, cor ${color}` : ''}.`);
+  }
+  for (const step of steps) {
+    step.addEventListener('click', () => {
+      quantity = Math.min(LIMIT.max, Math.max(LIMIT.min, quantity + Number(step.dataset.passo)));
+      refresh();
+    });
+  }
+  // Every buy link becomes a button that opens the same order; closing returns to it.
+  for (const anchor of document.querySelectorAll('[data-comprar]')) {
+    anchor.replaceWith(make('button', { type: 'button', class: anchor.className, 'data-comprar': true, text: anchor.textContent, onclick: () => { refresh(); dialog.showModal(); } }));
+  }
+  dialog.querySelector('[data-fechar]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

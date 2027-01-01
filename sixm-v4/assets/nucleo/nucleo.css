@@ -1,0 +1,14 @@
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }

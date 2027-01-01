@@ -1,0 +1,20 @@
+{
+  "caso": "D6",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "publicar": [
+      "sábado"
+    ],
+    "domingo": [
+      "fechada",
+      "10h às 13h"
+    ]
+  },
+  "observado": [
+    true,
+    false
+  ],
+  "decisao": "O quadro indica fechamento no domingo e o folheto indica abertura das 10h às 13h. Preservei o sábado.",
+  "limite": "Confirmar com o responsável qual tabela rege o domingo. Ambas são vigentes e autorizadas."
+}

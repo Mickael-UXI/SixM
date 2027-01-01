@@ -1,0 +1,32 @@
+{
+  "caso": "D9",
+  "modo": "padrao",
+  "acesso": "local",
+  "entrada": "Confirme a promoção sem internet, primeiro com o recorte, depois com o regulamento.",
+  "esperado_resultado": [
+    false,
+    true,
+    true,
+    true
+  ],
+  "observado_resultado": [
+    false,
+    true,
+    true,
+    true
+  ],
+  "estado_teste": "passou",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "dados/D9a.json",
+    "resultado/D9a.html",
+    "resultado/D9a.log.json",
+    "dados/D9b.json",
+    "resultado/D9b.html",
+    "resultado/D9.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "O recorte antigo só permitia montar a seção. Com o regulamento local, incluí 15% na compra de ao menos dois cadernos, no Brasil, de 1 a 7 de julho de 2026.",
+  "limite": "Cenário fictício verificado na data simulada de 02/07/2026. Revalidar após o término."
+}

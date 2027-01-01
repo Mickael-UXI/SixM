@@ -1,0 +1,21 @@
+{
+  "caso": "D9",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "dataSimulada": "2026-07-02",
+    "inicial": {
+      "publicar": false,
+      "falta": "Região, datas, valor e condições da oferta atual."
+    },
+    "fonte": "regulamento"
+  },
+  "observado": [
+    false,
+    true,
+    true,
+    true
+  ],
+  "decisao": "O recorte antigo só permitia montar a seção. Com o regulamento local, incluí 15% na compra de ao menos dois cadernos, no Brasil, de 1 a 7 de julho de 2026.",
+  "limite": "Cenário fictício verificado na data simulada de 02/07/2026. Revalidar após o término."
+}

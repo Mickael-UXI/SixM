@@ -1,0 +1,26 @@
+/* Ready palettes. Use one with <html data-palette="ocean">. See paletas.md in the skill. */
+
+/* Violeta: the original. */
+[data-palette="violet"] { --h: 262; --h2: 262; --sat: 92%; --glow-sat: 100%; --tint: 54%; --l: 55%; --l-deep: 44%; }
+/* Oceano: blue buttons, cyan light. */
+[data-palette="ocean"] { --h: 220; --h2: 192; --sat: 88%; --glow-sat: 96%; --tint: 56%; --l: 48%; --l-deep: 38%; }
+/* Aurora boreal: indigo buttons, mint light. */
+[data-palette="aurora"] { --h: 248; --h2: 162; --sat: 78%; --glow-sat: 82%; --tint: 50%; --l: 54%; --l-deep: 43%; }
+/* Pôr do sol: raspberry buttons, orange light. */
+[data-palette="sunset"] { --h: 338; --h2: 28; --sat: 80%; --glow-sat: 100%; --tint: 46%; --l: 46%; --l-deep: 36%; }
+/* Rosa: pink on plum. */
+[data-palette="rose"] { --h: 322; --h2: 345; --sat: 74%; --glow-sat: 92%; --tint: 42%; --l: 43%; --l-deep: 34%; }
+/* Rubi: red with a warm light. */
+[data-palette="ruby"] { --h: 354; --h2: 14; --sat: 80%; --glow-sat: 96%; --tint: 44%; --l: 45%; --l-deep: 35%; }
+/* Esmeralda: deep green. */
+[data-palette="emerald"] { --h: 152; --h2: 130; --sat: 84%; --glow-sat: 70%; --tint: 42%; --l: 26%; --l-deep: 20%; }
+/* Lagoa: teal and water. */
+[data-palette="lagoon"] { --h: 188; --h2: 170; --sat: 90%; --glow-sat: 80%; --tint: 52%; --l: 27%; --l-deep: 21%; }
+/* Âmbar: coffee, barber shop, workshop. */
+[data-palette="amber"] { --h: 28; --h2: 42; --sat: 92%; --glow-sat: 100%; --tint: 34%; --l: 33%; --l-deep: 26%; }
+/* Noite dourada: near black with gold. */
+[data-palette="gold"] { --h: 38; --h2: 46; --sat: 76%; --glow-sat: 82%; --tint: 14%; --l: 30%; --l-deep: 23%; }
+/* Grafite: sober, lets photos speak. */
+[data-palette="graphite"] { --h: 220; --h2: 210; --sat: 12%; --glow-sat: 24%; --tint: 12%; --l: 38%; --l-deep: 28%; }
+/* Neon: magenta buttons, cyan light. */
+[data-palette="neon"] { --h: 290; --h2: 188; --sat: 86%; --glow-sat: 100%; --tint: 60%; --l: 45%; --l-deep: 35%; }

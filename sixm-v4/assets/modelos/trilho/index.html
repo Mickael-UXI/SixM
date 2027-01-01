@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="trilho" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da serra ao mar · Via Serra</title>
+<meta name="description" content="Comparar viagens por horário, duração ou tarifa e inverter o trajeto. Via Serra em demonstração local.">
+<meta property="og:title" content="Da serra ao mar · Via Serra">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%20-4%2040%2040%22%3E%3Crect%20x=%22-4%22%20y=%22-4%22%20width=%2240%22%20height=%2240%22%20rx=%228%22%20fill=%22%23a33312%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%23ffffff%22%20d=%22M4%203H28V23H23L29%2031H24L19%2024H13L8%2031H3L9%2023H4ZM8%207V14H24V7ZM9%2017V20H12V17ZM20%2017V20H23V17Z%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff3da;--ink:#23253d;--paper:#fffdf7;--accent:#a33312;--on:#ffffff;}
+[data-cores="bosque"]{--bg:#e6efde;--ink:#222f21;--paper:#fffff1;--accent:#215839;--on:#ffffff;}
+[data-cores="uva"]{--bg:#f8ecf1;--ink:#33223c;--paper:#fffbfc;--accent:#763065;--on:#ffffff;}
+*{box-sizing:border-box;min-width:0}
+html{--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--hint:color-mix(in srgb,var(--ink) 79%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--pad:clamp(1rem,3vw,2.1rem);scroll-padding:1rem}
+body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden],html:not(.js) [data-ui],html.js [data-static]{display:none!important}
+main{width:min(92%,72rem);margin:auto;padding:clamp(1rem,3vw,2.75rem) 0 3rem}
+header,.row,.spread,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+.brand{font-size:1.23rem;letter-spacing:-.04em;flex-wrap:nowrap}
+.mark{width:2.1rem;flex:none;color:var(--accent)}
+.art{display:block;width:100%;height:auto;color:var(--accent)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.8rem)}
+h2{font-size:1.35rem}
+small,.note,[data-static]{font-size:.92rem;color:var(--hint)}
+.tag{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+button,input,select,summary,textarea{font:inherit;color:inherit;max-width:100%;min-height:46px;touch-action:manipulation;scroll-margin:1rem;accent-color:var(--accent)}
+button,input,select,textarea{padding:.62rem .85rem;border-radius:.5rem;border:1px solid var(--hint);background:var(--paper);min-width:min(46px,100%)}
+input,select,textarea{width:100%;color:var(--ink)}
+button{cursor:pointer;font-weight:650;border-color:var(--line)}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.18em}
+button:disabled{cursor:default;border-style:dashed;color:var(--hint)}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+summary{cursor:pointer;padding:.7rem 0}
+label{display:block;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+[data-static]{padding:1rem 0}
+main{max-width:65rem}
+.brand{font-family:var(--serif);font-size:1.55rem;font-style:italic}
+header{margin-bottom:1.5rem}
+.poster{display:grid;grid-template-columns:1fr 1.25fr;align-items:end;border-bottom:5px solid var(--ink)}
+h1{font:italic 600 clamp(2.7rem,6.6vw,5.3rem)/.97 var(--serif);padding-bottom:1.3rem;letter-spacing:-.06em}
+.busca{padding:1.2rem 0;border-bottom:2px solid;display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:end;gap:1rem}
+#sentido{font-size:1.25rem;font-weight:720}
+label select,label input{margin-top:.3rem;font-weight:450}
+.viagem{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:1.25rem;border-radius:.9rem;background:var(--paper);border:1px solid var(--line);margin-bottom:1rem;padding:1.35rem}
+.viagem strong{font:700 clamp(1.3rem,3vw,1.8rem) var(--mono);letter-spacing:-.045em}
+.viagem b{color:var(--accent);font-size:1.45rem;border-left:2px dashed var(--line);padding-left:1.2rem}
+#aviso{margin:1.2rem 0}
+#inverter{margin-top:.45rem}
+footer{padding-top:.6rem}
+@media(max-width:48rem){.poster,.busca{grid-template-columns:1fr}.art{max-width:29rem;justify-self:end}.viagem{grid-template-columns:1fr;gap:.45rem}.viagem b{border:0;padding:0}.busca>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}}
+.consulta{padding:var(--pad);margin-top:1.6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);font-size:1rem}
+.consulta h2{margin-bottom:1rem}
+.consulta ul{padding-left:1.3rem}
+.consulta li{margin:.45rem 0}
+</style>
+</head>
+<body data-demo>
+<main>
+<header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M4 3H28V23H23L29 31H24L19 24H13L8 31H3L9 23H4ZM8 7V14H24V7ZM9 17V20H12V17ZM20 17V20H23V17Z"/></svg><strong data-marca>Via Serra</strong></div><span class="tag">Linha panorâmica · Dias úteis</span></header>
+<div class="poster">
+  <h1>Da serra ao mar</h1>
+  <svg class="art" viewBox="0 0 540 192" aria-hidden="true">
+    <circle cx="395" cy="83" r="77" fill="#ecac43"/>
+    <path d="M0 173 116 38 181 99 241 55 398 192H0Z" fill="currentColor" opacity=".22"/>
+    <path d="M111 192 329 79 424 147 540 103V192Z" fill="currentColor" opacity=".62"/>
+    <path d="M0 180Q86 96 205 136T408 154L540 131V192H0Z" fill="currentColor"/>
+    <g fill="var(--ink)">
+      <path d="M20 157 45 93 70 157ZM66 138 88 69 110 138ZM449 165 471 87 497 165ZM492 155 510 104 532 155Z"/>
+      <path d="M69 163H458V172H69ZM114 165H124V192H114ZM233 165H243V192H233ZM350 165H360V192H350Z"/>
+    </g>
+    <path d="M135 111H358Q376 111 389 124L415 145Q423 157 406 157H135Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+    <path d="M136 145H409" stroke="currentColor" stroke-width="7"/>
+    <path d="M147 127H355" stroke="var(--ink)" stroke-width="14" stroke-dasharray="27 9"/>
+    <path d="M359 119H379L395 134H359ZM224 110H231V158H224ZM331 110H338V158H331Z" fill="var(--ink)"/>
+    <path d="M261 110 243 92 267 77M0 77H310" fill="none" stroke="var(--ink)" stroke-width="2"/>
+  </svg>
+</div>
+<div data-static class="consulta">
+  <h2>Horários de exemplo em dias úteis</h2>
+  <details open><summary>Serra Azul → Porto do Sol</summary>
+    <ul>
+      <li>06h30 às 08h30 · Regional · R$ 59,00</li>
+      <li>09h25 às 10h50 · Expresso · R$ 89,00</li>
+      <li>13h30 às 15h45 · Regional · R$ 42,00</li>
+      <li>18h10 às 19h45 · Expresso · R$ 76,00</li>
+    </ul>
+  </details>
+  <details><summary>Porto do Sol → Serra Azul</summary>
+    <ul>
+      <li>07h10 às 08h50 · Expresso · R$ 72,00</li>
+      <li>11h50 às 14h05 · Regional · R$ 45,00</li>
+      <li>16h00 às 17h50 · Regional · R$ 59,00</li>
+      <li>20h00 às 21h30 · Expresso · R$ 79,00</li>
+    </ul>
+  </details>
+  <p>Ative o JavaScript para ordenar por tarifa ou duração e filtrar os horários.</p>
+</div>
+<div data-ui>
+  <div class="busca">
+    <div><p id="sentido"></p><button class="primary" id="inverter">Inverter trajeto</button></div>
+    <label for="hora">Saída a partir de<input type="time" value="06:00" id="hora"></label>
+    <label for="ordem">Ordenar por<select id="ordem"><option value="0">Primeira saída</option><option value="1">Menor duração</option><option value="2">Menor tarifa</option></select></label>
+  </div>
+  <p role="status" id="aviso"></p>
+  <section id="bilhetes" aria-label="Viagens disponíveis"></section>
+</div>
+<footer class="spread"><p class="note">Horários e tarifas fictícios por pessoa. Consulta sem reserva.</p><button id="reset" data-ui>Restaurar pesquisa</button></footer>
+</main>
+<script>
+'use strict';
+const tema = new URLSearchParams(location.search).get('cores');
+if (["bosque", "uva"].includes(tema)) document.documentElement.dataset.cores = tema;
+const el = id => document.getElementById(id);
+const dinheiro = valor => (valor / 100).toLocaleString(document.documentElement.lang, {
+  style: 'currency', currency: document.documentElement.dataset.moeda
+});
+const estacoes = ['Serra Azul', 'Porto do Sol'];
+// Em cada linha, minutos desde 00h, duração em minutos, tarifa em centavos e categoria.
+const viagens = [
+  [[390,120,5900,'Regional'],[565,85,8900,'Expresso'],[810,135,4200,'Regional'],[1090,95,7600,'Expresso']],
+  [[430,100,7200,'Expresso'],[710,135,4500,'Regional'],[960,110,5900,'Regional'],[1200,90,7900,'Expresso']]
+];
+let sentido = 0;
+const dois = valor => String(valor).padStart(2, '0');
+const hora = min => dois(Math.floor(min / 60) % 24) + ':' + dois(min % 60);
+function pesquisar() {
+  const [h,m] = el('hora').value.split(':').map(Number);
+  const aPartir = el('hora').value ? h * 60 + m : 0;
+  const chave = Number(el('ordem').value);
+  const linhas = viagens[sentido].filter(v => v[0] >= aPartir).sort((a,b) => a[chave] - b[chave] || a[0] - b[0]);
+  const trajeto = estacoes[sentido] + ' → ' + estacoes[1 - sentido];
+  el('sentido').textContent = trajeto;
+  el('aviso').textContent = linhas.length ?
+    trajeto + ' · ' + linhas.length + (linhas.length === 1 ? ' viagem' : ' viagens') + ' · ' + el('ordem').selectedOptions[0].textContent :
+    'Sem saídas neste horário. Escolha um horário anterior ou inverta o trajeto.';
+  el('bilhetes').replaceChildren();
+  for (const [saida,duracao,preco,tipo] of linhas) {
+    const linha = document.createElement('article');
+    linha.className = 'viagem';
+    const intervalo = document.createElement('strong');
+    intervalo.textContent = hora(saida) + ' → ' + hora(saida + duracao) + (saida + duracao >= 1440 ? ' (+1 dia)' : '');
+    const info = document.createElement('span');
+    info.textContent = tipo + ' · ' + Math.floor(duracao / 60) + 'h' + dois(duracao % 60);
+    const valor = document.createElement('b');
+    valor.textContent = dinheiro(preco);
+    linha.append(intervalo, info, valor);
+    el('bilhetes').append(linha);
+  }
+}
+el('inverter').onclick = () => { sentido = 1 - sentido; pesquisar(); };
+el('ordem').onchange = pesquisar;
+el('hora').oninput = pesquisar;
+el('reset').onclick = () => {
+  sentido = 0;
+  el('hora').value = el('hora').defaultValue;
+  el('ordem').selectedIndex = 0;
+  pesquisar();
+};
+pesquisar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

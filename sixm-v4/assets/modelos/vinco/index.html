@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="vinco" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinco | Caderno de combinações</title>
+<meta name="description" content="Compare quatro peças de roupa e combine caimentos, materiais e cores em uma dupla de páginas ilustradas.">
+<meta property="og:title" content="Vinco | Caderno de combinações">
+<meta property="og:description" content="Compare quatro peças de roupa e combine caimentos, materiais e cores em uma dupla de páginas ilustradas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23921d39'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='24' text-anchor='middle' fill='%23ffffff'%3EV%3C/text%3E%3C/svg%3E">
+<script>
+{
+  const tema = new URLSearchParams(location.search).get('cores');
+  if (["lavanda", "bosque", "editorial"].includes(tema)) document.documentElement.dataset.cores = tema;
+  if (tema === 'padrao') delete document.documentElement.dataset.cores;
+}
+</script>
+<style>
+:root{--bg:#f7ede9;--ink:#321b23;--paper:#ebd9d1;--accent:#921d39;--on:#ffffff;}
+[data-cores="lavanda"]{--bg:#ede9fa;--ink:#261936;--paper:#d7cfed;--accent:#4d3289;--on:#ffffff;}
+[data-cores="bosque"]{--bg:#f0eddd;--ink:#1f3424;--paper:#d5dfcd;--accent:#1a513b;--on:#ffffff;}
+[data-cores="editorial"]{--bg:#f7f7f5;--ink:#1d1c1c;--paper:#dddbd6;--accent:#212121;--on:#ffffff;}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,1310px);background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;--line:color-mix(in srgb,var(--ink) 32%,transparent);padding-bottom:3rem;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header{padding:1.45rem 0;border-bottom:1px solid var(--ink);margin-bottom:clamp(1.2rem,4vw,3rem)}
+[data-marca]{font-size:1.36rem;letter-spacing:-.04em}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,6.3rem);letter-spacing:-.06em}
+h2{font-size:1.45rem;letter-spacing:-.025em}
+.tag{font:600 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+svg{display:block;width:100%;height:auto}
+main *,header *{min-width:0}
+button,input,select{font:inherit;color:inherit;line-height:1.25;border:1px solid;background:var(--bg);padding:.65rem .95rem;min-height:46px;max-width:100%;accent-color:var(--accent)}
+button,select,input[type="range"]{cursor:pointer}
+button{font-weight:600}
+[data-somar],[aria-pressed="false"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.66;cursor:default;border-style:dashed}
+button:not(:disabled):hover,.primary{color:var(--on);background:var(--accent);border-color:var(--accent)}
+[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.primary:hover,[aria-pressed="true"]:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+a{color:inherit}
+.skip{position:absolute;left:4%;top:-8rem;background:var(--bg);padding:.8rem;z-index:5}
+.skip:focus{top:.5rem}
+[hidden],html:not(.js) .ui,.js .fallback{display:none!important}
+.fallback{margin:1rem 0}
+[role="status"]{font-weight:600}
+[data-marca]{text-transform:uppercase;letter-spacing:.18em}
+.intro{align-items:flex-end;margin-bottom:2rem}
+h1{font:italic clamp(2.6rem,6.7vw,6.4rem)/1 Georgia,serif;color:var(--ink)}
+.intro p{max-width:31ch}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid}
+article{background:var(--paper);padding:clamp(.65rem,2vw,1.4rem);display:grid;grid-template-columns:1fr auto;align-items:center;gap:1rem}
+article+article{background:color-mix(in srgb,var(--accent) 15%,var(--paper));border-left:1px solid}
+article h2{grid-column:1/-1}
+figure{grid-column:1/-1}
+figcaption{font:clamp(1.25rem,3vw,2.4rem) Georgia,serif}
+svg{max-height:36vh}
+article button{justify-self:start}
+button{border-radius:2rem}
+.rodape{margin-top:1.6rem;gap:1rem}
+#estado{flex:1 1 32ch}
+@media(max-width:650px){.dupla{grid-template-columns:1fr}article+article{border-left:0;border-top:1px solid}svg{max-height:26vh}}
+</style>
+</head>
+<body data-demo>
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>Vinco</strong><span class="tag">Caderno de moda · Nº 04</span></header>
+<main id="principal" tabindex="-1">
+<div class="row intro"><h1>Coleção Intervalo</h1><p>Entre a rua e a varanda, quatro peças para os dias de meia-estação.</p></div>
+<div class="dupla">
+<article id="cima"><h2 class="tag">01 · Parte de cima</h2><figure>
+<svg viewBox="0 0 430 350" role="img" aria-label="Camisa de linho em desenho de moda">
+<defs><linearGradient id="a" x2="1" y2=".3"><stop stop-color="#000" stop-opacity=".18"/><stop offset=".32" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient></defs>
+<g transform="rotate(-6 215 160)">
+<path d="M155 51L188 29H241L275 51 325 73 390 251 341 270 296 171 302 295Q208 325 124 295L130 171 82 270 32 251 100 73Z" transform="translate(7 9)" fill="#231622" opacity=".14"/>
+<path d="M155 51L188 29H241L275 51 325 73 390 251 341 270 296 171 302 295Q208 325 124 295L130 171 82 270 32 251 100 73Z" fill="#f7edce" stroke="#342929" stroke-width="1.5"/>
+<path d="M155 51L188 29H241L275 51 325 73 390 251 341 270 296 171 302 295Q208 325 124 295L130 171 82 270 32 251 100 73Z" fill="url(#a)"/>
+<path d="M179 35L215 83L247 35M153 53L170 101L216 81 261 101 277 53M107 74L130 171M318 74L296 171M215 81V309M225 124h48v37l-23 12-25-12ZM39 233l50 18M380 232l-48 18M210 114h6m-6 44h6m-6 44h6m-6 44h6m-6 44h6" fill="none" stroke="#291828" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>
+</g></svg><figcaption>Camisa de linho</figcaption></figure><figure hidden>
+<svg viewBox="0 0 430 350" role="img" aria-label="Colete açafrão em desenho de moda">
+<defs><linearGradient id="b" x2="1" y2=".3"><stop stop-color="#000" stop-opacity=".18"/><stop offset=".32" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient></defs>
+<g transform="rotate(-6 215 160)">
+<path d="M120 45L165 32 215 155 262 32 310 45Q299 130 333 165L323 284 244 313 215 270 185 313 107 284 99 165Q132 123 120 45Z" transform="translate(7 9)" fill="#231622" opacity=".14"/>
+<path d="M120 45L165 32 215 155 262 32 310 45Q299 130 333 165L323 284 244 313 215 270 185 313 107 284 99 165Q132 123 120 45Z" fill="#db9531" stroke="#342929" stroke-width="1.5"/>
+<path d="M120 45L165 32 215 155 262 32 310 45Q299 130 333 165L323 284 244 313 215 270 185 313 107 284 99 165Q132 123 120 45Z" fill="url(#b)"/>
+<path d="M157 36L207 160V277M272 35L223 162L222 280M122 203l60 11v17l-60-8ZM309 203l-60 11v17l60-8ZM210 180h10m-10 34h10m-10 34h10" fill="none" stroke="#291828" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>
+</g></svg><figcaption>Colete açafrão</figcaption></figure>
+<button class="ui" id="trocar-cima">Trocar parte de cima ↗</button><span class="tag ui" data-conta>1 / 2</span></article>
+<article id="baixo"><h2 class="tag">02 · Parte de baixo</h2><figure>
+<svg viewBox="0 0 430 350" role="img" aria-label="Calça de sarja em desenho de moda">
+<defs><linearGradient id="c" x2="1" y2=".3"><stop stop-color="#000" stop-opacity=".18"/><stop offset=".32" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient></defs>
+<g transform="rotate(6 215 160)">
+<path d="M142 24H284Q308 97 311 157L340 315 240 321 210 135 183 321 84 315 111 157Q121 63 142 24Z" transform="translate(7 9)" fill="#231622" opacity=".14"/>
+<path d="M142 24H284Q308 97 311 157L340 315 240 321 210 135 183 321 84 315 111 157Q121 63 142 24Z" fill="#627461" stroke="#342929" stroke-width="1.5"/>
+<path d="M142 24H284Q308 97 311 157L340 315 240 321 210 135 183 321 84 315 111 157Q121 63 142 24Z" fill="url(#c)"/>
+<path d="M136 43H290M209 43V117Q230 106 229 44M136 83L174 44M259 45L297 82M164 66L128 306M256 66L293 306M88 302l98 8M238 309l99-8M174 25v18M253 25v18" fill="none" stroke="#291828" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>
+</g></svg><figcaption>Calça de sarja</figcaption></figure><figure hidden>
+<svg viewBox="0 0 430 350" role="img" aria-label="Saia rubi em desenho de moda">
+<defs><linearGradient id="d" x2="1" y2=".3"><stop stop-color="#000" stop-opacity=".18"/><stop offset=".32" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient></defs>
+<g transform="rotate(6 215 160)">
+<path d="M139 36H288Q308 153 364 289Q214 349 64 289Q121 152 139 36Z" transform="translate(7 9)" fill="#231622" opacity=".14"/>
+<path d="M139 36H288Q308 153 364 289Q214 349 64 289Q121 152 139 36Z" fill="#b32945" stroke="#342929" stroke-width="1.5"/>
+<path d="M139 36H288Q308 153 364 289Q214 349 64 289Q121 152 139 36Z" fill="url(#d)"/>
+<path d="M135 54H292M169 55L106 302M208 55L197 319M242 55L265 316M274 55L330 302M71 276Q208 333 357 276" fill="none" stroke="#291828" stroke-opacity=".6" stroke-width="2" stroke-linejoin="round"/>
+</g></svg><figcaption>Saia rubi</figcaption></figure>
+<button class="ui" id="trocar-baixo">Trocar parte de baixo ↗</button><span class="tag ui" data-conta>1 / 2</span></article>
+</div>
+<p class="fallback">Veja a primeira combinação da coleção. Ative o JavaScript para trocar as peças.</p>
+<div class="row rodape ui">
+<p role="status" id="estado">Nenhuma combinação guardada nesta página.</p>
+<button id="salvar" class="primary">Guardar combinação</button>
+<button id="reset" disabled>Recomeçar</button>
+</div>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const grupos = all('article');
+function mostrar(grupo, indice) {
+  const pecas = [...grupo.querySelectorAll('figure')];
+  pecas.forEach((figura,i) => { figura.hidden = i !== indice; });
+  grupo.querySelector('[data-conta]').textContent = (indice+1) + ' / ' + pecas.length;
+  grupo.querySelector('button').disabled = pecas.length < 2;
+}
+const conjunto = () => all('figure:not([hidden]) figcaption').map(el => el.textContent).join(' + ');
+grupos.forEach(grupo => {
+  mostrar(grupo,0);
+  grupo.querySelector('button').onclick = () => {
+    const pecas = [...grupo.querySelectorAll('figure')];
+    mostrar(grupo, (pecas.findIndex(el => !el.hidden)+1) % pecas.length);
+    $('#estado').textContent = 'Em prova · ' + conjunto();
+    $('#salvar').disabled = false;
+    $('#reset').disabled = false;
+  };
+});
+$('#salvar').onclick = () => {
+  $('#estado').textContent = 'Guardada nesta página · ' + conjunto();
+  $('#salvar').disabled = true;
+  $('#reset').disabled = false;
+};
+$('#reset').onclick = () => {
+  grupos.forEach(grupo => mostrar(grupo,0));
+  $('#estado').textContent = 'Peças iniciais restauradas. Nenhuma combinação guardada.';
+  $('#salvar').disabled = false;
+  $('#reset').disabled = true;
+  $('#trocar-cima').focus();
+};
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "caso": "D10",
+  "modo": "padrao",
+  "acesso": "local",
+  "entrada": "Está aprovado no celular? Primeiro só há indícios de desktop, depois procurar um navegador local.",
+  "esperado_resultado": {
+    "largura": 390,
+    "semExcesso": true,
+    "sacolaAberta": true,
+    "total": 4800
+  },
+  "observado_resultado": null,
+  "estado_teste": "bloqueado",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "resultado/D2.log.json",
+    "resultado/D10.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "A aprovação móvel permanece pendente.",
+  "limite": "O Chromium do Playwright e o do sistema não iniciaram. Nenhuma emulação ou validação em aparelho físico foi concluída."
+}

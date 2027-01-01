@@ -1,0 +1,13 @@
+{
+  "marca": "Oficina da Maré",
+  "titulo": "Cada prancha começa com uma onda.",
+  "descricao": "Escolha a onda que você costuma pegar para entender como o desenho da prancha muda.",
+  "direcao": "editorial",
+  "acao": "Comparar desenhos",
+  "secao": "Que onda você pega?",
+  "itens": [
+    ["Pequena e cheia", "Uma prancha mais larga ajuda a manter a velocidade nas partes menos inclinadas."],
+    ["Rápida e cavada", "Uma rabeta mais estreita ajuda a sustentar a curva na parede da onda."],
+    ["Quero aprender", "Comece pelo equilíbrio. Compare o volume e o comprimento com a ajuda de um instrutor."]
+  ]
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="trama" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trama Espaços | Salas para reuniões</title>
+<meta name="description" content="Filtre as salas pelo tamanho do grupo e pela necessidade de tela. Localize cada espaço na planta do escritório.">
+<meta property="og:title" content="Trama Espaços | Salas para reuniões">
+<meta property="og:description" content="Filtre as salas pelo tamanho do grupo e pela necessidade de tela. Localize cada espaço na planta do escritório.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23164aa3'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='24' text-anchor='middle' fill='%23ffffff'%3ET%3C/text%3E%3C/svg%3E">
+<script>
+{
+  const tema = new URLSearchParams(location.search).get('cores');
+  if (["granito", "salvia"].includes(tema)) document.documentElement.dataset.cores = tema;
+  if (tema === 'padrao') delete document.documentElement.dataset.cores;
+}
+</script>
+<style>
+:root{--bg:#edf2fa;--ink:#182d4d;--paper:#dbe5f1;--accent:#164aa3;--on:#ffffff;}
+[data-cores="granito"]{--bg:#f4f3ef;--ink:#242720;--paper:#e7e5df;--accent:#343931;--on:#ffffff;}
+[data-cores="salvia"]{--bg:#e8f2ed;--ink:#133931;--paper:#d3e6dc;--accent:#086053;--on:#ffffff;}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,1310px);background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;--line:color-mix(in srgb,var(--ink) 32%,transparent);padding-bottom:3rem;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header{padding:1.45rem 0;border-bottom:1px solid var(--ink);margin-bottom:clamp(1.2rem,4vw,3rem)}
+[data-marca]{font-size:1.36rem;letter-spacing:-.04em}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,6.3rem);letter-spacing:-.06em}
+h2{font-size:1.45rem;letter-spacing:-.025em}
+.tag{font:600 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+svg{display:block;width:100%;height:auto}
+main *,header *{min-width:0}
+button,input,select{font:inherit;color:inherit;line-height:1.25;border:1px solid;background:var(--bg);padding:.65rem .95rem;min-height:46px;max-width:100%;accent-color:var(--accent)}
+button,select,input[type="range"]{cursor:pointer}
+button{font-weight:600}
+[data-somar],[aria-pressed="false"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.66;cursor:default;border-style:dashed}
+button:not(:disabled):hover,.primary{color:var(--on);background:var(--accent);border-color:var(--accent)}
+[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.primary:hover,[aria-pressed="true"]:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+a{color:inherit}
+.skip{position:absolute;left:4%;top:-8rem;background:var(--bg);padding:.8rem;z-index:5}
+.skip:focus{top:.5rem}
+[hidden],html:not(.js) .ui,.js .fallback{display:none!important}
+.fallback{margin:1rem 0}
+[role="status"]{font-weight:600}
+body{width:min(92%,1320px)}
+[data-marca]{font-size:1.55rem;font-weight:800}
+header{border-bottom:2px solid}
+h1{font-size:clamp(2.35rem,5.6vw,5rem);line-height:1.04}
+.painel{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1.5rem,4vw,4rem);margin-top:1.7rem;align-items:start}
+figure{background-color:var(--paper);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px;padding:clamp(.6rem,2vw,1.6rem)}
+figcaption{background:var(--bg);padding:.7rem;display:inline-block}
+.sala{fill:var(--bg)}
+g[data-filtro="fora"]{opacity:.42}
+g[data-filtro="escolhida"]{color:var(--on)}
+g[data-filtro="escolhida"] .sala{fill:var(--accent);stroke:var(--ink);stroke-width:6}
+#salas{list-style:none;padding:0}
+#salas li{display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:1rem 0}
+#salas h2{font-size:1.3rem}
+#salas h2 span{background:var(--paper);padding:.15rem .35rem;font-family:monospace}
+#salas p{margin-top:.55rem}
+input,button{border-radius:.32rem}
+#grupo{width:5.5rem;margin-left:.4rem}
+#tela{width:1.35rem;height:1.35rem;min-height:0;margin:0}
+label:has(#tela:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+label{display:inline-flex;align-items:center;gap:.35rem;min-height:46px;font-weight:600;flex-wrap:wrap}
+.filtros{margin-top:1.8rem;border-block:1px solid var(--line);padding:.85rem 0;justify-content:flex-start;gap:1rem 2rem}
+#estado{padding-bottom:.9rem;border-bottom:2px solid var(--accent)}
+.nota{margin-top:1rem;font-size:.93rem}
+@media(max-width:860px){.painel{grid-template-columns:1fr}figure{padding:.75rem}svg{max-height:45vh}}
+</style>
+</head>
+<body data-demo>
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>Trama Espaços</strong><span class="tag">Unidade Centro · Piso 01</span></header>
+<main id="principal" tabindex="-1">
+<h1>Onde vamos reunir?</h1>
+<div class="filtros row ui">
+<label>Pessoas <input type="number" id="grupo" min="1" max="999" required value="1" aria-describedby="estado"></label>
+<label><input type="checkbox" id="tela"> Preciso de tela</label>
+<button id="reset" disabled>Limpar filtros</button>
+</div>
+<p class="fallback">Compare as salas na planta pelas letras. Ative o JavaScript para filtrar por tamanho de grupo e equipamento.</p>
+<div class="painel">
+<figure>
+<svg viewBox="0 0 738 500" role="img" aria-label="Planta do andar. Salas A e B no alto, salas C e D abaixo do corredor. A entrada fica à direita.">
+<g id="planta-A" transform="translate(14 14)"><rect class="sala" x="0" y="0" width="220" height="192" rx="7"/><path d="M3 4H216V188H3V4" stroke="currentColor" stroke-width="4" fill="none"/><text x="20" y="40" font-weight="800" font-size="32" fill="currentColor">A</text><rect x="48" y="65" width="124" height="67" rx="22" fill="none" stroke="currentColor" stroke-width="2"/><rect x="65.0" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="65.0" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="127.0" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="127.0" y="143" width="28" height="16" rx="6" fill="currentColor"/><path d="M160 188h42" stroke="var(--bg)" stroke-width="10"/></g><g id="planta-B" transform="translate(244 14)"><rect class="sala" x="0" y="0" width="335" height="192" rx="7"/><path d="M3 4H331V188H3V4" stroke="currentColor" stroke-width="4" fill="none"/><text x="20" y="40" font-weight="800" font-size="32" fill="currentColor">B</text><rect x="48" y="65" width="239" height="67" rx="22" fill="none" stroke="currentColor" stroke-width="2"/><rect x="73.83333333333334" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="73.83333333333334" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="153.5" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="153.5" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="233.16666666666666" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="233.16666666666666" y="143" width="28" height="16" rx="6" fill="currentColor"/><path d="M275 188h42" stroke="var(--bg)" stroke-width="10"/><path d="M313 65v68" stroke="currentColor" stroke-width="8"/></g><g id="planta-C" transform="translate(14 289)"><rect class="sala" x="0" y="0" width="300" height="196" rx="7"/><path d="M3 4H296V192H3V4" stroke="currentColor" stroke-width="4" fill="none"/><text x="20" y="40" font-weight="800" font-size="32" fill="currentColor">C</text><rect x="48" y="65" width="204" height="67" rx="22" fill="none" stroke="currentColor" stroke-width="2"/><rect x="59.5" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="59.5" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="110.5" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="110.5" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="161.5" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="161.5" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="212.5" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="212.5" y="143" width="28" height="16" rx="6" fill="currentColor"/><path d="M240 4h42" stroke="var(--bg)" stroke-width="10"/></g><g id="planta-D" transform="translate(324 289)"><rect class="sala" x="0" y="0" width="400" height="196" rx="7"/><path d="M3 4H396V192H3V4" stroke="currentColor" stroke-width="4" fill="none"/><text x="20" y="40" font-weight="800" font-size="32" fill="currentColor">D</text><rect x="48" y="65" width="304" height="67" rx="22" fill="none" stroke="currentColor" stroke-width="2"/><rect x="59.33333333333333" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="59.33333333333333" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="110.0" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="110.0" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="160.66666666666669" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="160.66666666666669" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="211.33333333333334" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="211.33333333333334" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="262.0" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="262.0" y="143" width="28" height="16" rx="6" fill="currentColor"/><rect x="312.6666666666667" y="38" width="28" height="16" rx="6" fill="currentColor"/><rect x="312.6666666666667" y="143" width="28" height="16" rx="6" fill="currentColor"/><path d="M340 4h42" stroke="var(--bg)" stroke-width="10"/><path d="M378 65v68" stroke="currentColor" stroke-width="8"/></g>
+<path d="M719 247h-89l20-16m-20 16 20 16" stroke="currentColor" stroke-width="4" fill="none"/>
+<text x="483" y="257" font-size="25" fill="currentColor">Entrada</text>
+<path d="M610 18h108v178H610Z" fill="var(--bg)" stroke="currentColor" stroke-width="3"/>
+<path d="M610 30h108M610 47h108M610 64h108M610 81h108M610 98h108M610 115h108M610 132h108M610 149h108M610 166h108M610 183h108" stroke="currentColor" stroke-width="2"/>
+</svg>
+<figcaption class="tag" id="legenda">Piso 01 · Planta ilustrativa</figcaption>
+</figure>
+<section aria-label="Lista de salas">
+<p id="estado" class="ui" role="status">4 salas para seu grupo.</p>
+<ul id="salas"><li data-sala="A" data-capacidade="4" data-tela="0">
+<div><h2><span>A</span> Sala Manga</h2><p>4 pessoas · Sem tela</p></div>
+<button class="ui" aria-pressed="false" aria-label="Localizar sala Manga">Localizar</button>
+</li>
+<li data-sala="B" data-capacidade="6" data-tela="1">
+<div><h2><span>B</span> Sala Jatobá</h2><p>6 pessoas · Com tela</p></div>
+<button class="ui" aria-pressed="false" aria-label="Localizar sala Jatobá">Localizar</button>
+</li>
+<li data-sala="C" data-capacidade="8" data-tela="0">
+<div><h2><span>C</span> Sala Caju</h2><p>8 pessoas · Sem tela</p></div>
+<button class="ui" aria-pressed="false" aria-label="Localizar sala Caju">Localizar</button>
+</li>
+<li data-sala="D" data-capacidade="12" data-tela="1">
+<div><h2><span>D</span> Sala Ipê</h2><p>12 pessoas · Com tela</p></div>
+<button class="ui" aria-pressed="false" aria-label="Localizar sala Ipê">Localizar</button>
+</li>
+</ul>
+<p class="nota">A planta indica a capacidade de cada sala. Consulte a equipe para saber os horários disponíveis.</p>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const salas = all('#salas li');
+const grupo = $('#grupo');
+let escolha = null;
+function atualizar() {
+  const valido = grupo.validity.valid;
+  grupo.setAttribute('aria-invalid',String(!valido));
+  const filtro = $('#tela').checked;
+  let n = 0;
+  for (const sala of salas) {
+    const serve = valido && Number(sala.dataset.capacidade) >= grupo.valueAsNumber && (!filtro || sala.dataset.tela === '1');
+    sala.hidden = !serve;
+    if (serve) n++;
+    const ativa = sala === escolha && serve;
+    const botao = sala.querySelector('button');
+    botao.setAttribute('aria-pressed',String(ativa));
+    botao.textContent = ativa ? 'Desmarcar' : 'Localizar';
+    const nome = sala.querySelector('h2').textContent;
+    botao.setAttribute('aria-label',(ativa ? 'Desmarcar ' : 'Localizar ') + nome);
+    $('#planta-'+sala.dataset.sala).dataset.filtro = ativa ? 'escolhida' : serve ? 'livre' : 'fora';
+  }
+  const nome = escolha?.querySelector('h2').textContent;
+  $('#estado').textContent = !valido ? 'Digite um número inteiro de 1 a 999.' : !n ? 'Nenhuma sala atende a esses critérios. Altere os filtros.' : n + (n===1?' sala':' salas') + ' para seu grupo.' + (nome ? ' Na planta, ' + nome + '.' : '');
+  $('#legenda').textContent = nome ? nome + ' em destaque' : 'Piso 01 · Planta ilustrativa';
+  $('#reset').disabled = !escolha && !filtro && grupo.value === grupo.defaultValue;
+}
+function filtrar() { escolha = null; atualizar(); }
+grupo.oninput = filtrar;
+$('#tela').onchange = filtrar;
+salas.forEach(sala => {
+  sala.querySelector('button').onclick = () => {
+    escolha = escolha === sala ? null : sala;
+    atualizar();
+  };
+});
+$('#reset').onclick = () => {
+  grupo.value = grupo.defaultValue;
+  $('#tela').checked = false;
+  filtrar();
+  grupo.focus();
+};
+atualizar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

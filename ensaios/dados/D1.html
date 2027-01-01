@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="UTF-8">
+<title>Amostras de cor</title>
+<style>
+button { background-color: #1b4c91; color: #ffffff; padding: 1rem; border: 0; font: 16px system-ui; }
+</style>
+<body data-demo>
+<button type="button" id="amostras">Ver amostras</button>
+<p id="selecao" hidden>Algodão e linho</p>
+<script>
+document.getElementById('amostras').addEventListener('click', () => {
+  document.getElementById('selecao').hidden = false;
+});
+</script>
+</body></html>

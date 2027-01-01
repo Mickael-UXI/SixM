@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria dos modelos</title>
+<meta name="description" content="SixM V4 · 30 modelos de site e as paletas de cada um, em prévia pequena e larga.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h5v8H0z' fill='%23232527'/%3E%3Cpath d='M5.5 3H8v5H5.5z' fill='%23767b7e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}
+body{max-width:1700px;margin:auto;padding:1.5rem clamp(1rem,3vw,2.5rem) 3rem;background:#f4f5f2;color:#1b1d1e;font:400 1rem/1.5 system-ui,sans-serif}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:1.25rem;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid #1b1d1e;outline-offset:3px}
+code{font:.875rem ui-monospace,Menlo,monospace}
+.top{padding-bottom:1rem;border-bottom:1px solid #b1b8b2;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;margin-bottom:1.5rem}
+.top nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.top nav a{min-height:44px;display:inline-flex;align-items:center}
+.pick{display:flex;flex-wrap:wrap;gap:.25rem;margin-bottom:1.5rem;padding:0;border:0}
+.ajuste{padding:1rem;margin:0 0 1.4rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:end;background:#ecf0eb;border:0;border-radius:.75rem;min-width:0}
+.ajuste label{display:grid;gap:.3rem;min-width:0}
+.ajuste :is(select,button){padding:.55rem;border:1px solid #687867;color:#162117;background:white;font:inherit;border-radius:6px;max-width:100%;min-height:44px}
+.ajuste code{flex-basis:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+.pick legend,.colors legend{padding:0;font-weight:600;margin-bottom:.5rem}
+button{min-height:44px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.pick button{background:#e5e9e3;padding:0 1rem;border-radius:6px;font-size:1.0625rem}
+.pick button[aria-pressed=true]{background:#202724;color:#d5f786}
+.facts{display:grid;gap:.25rem 2rem;margin-bottom:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));align-items:end}
+.colors{border:0;padding:0;margin-bottom:1rem}
+.colors div{display:flex;flex-wrap:wrap;gap:.5rem}
+.colors button{display:inline-flex;align-items:center;gap:.6rem;padding:0 .9rem 0 .5rem;border-radius:6px;background:#f1f2f1}
+.colors button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #1b1d1e}
+.colors i{display:flex;width:2.4rem;height:1.6rem;border-radius:3px;overflow:clip;border:1px solid #767b7e}
+.colors i b{flex:1}
+.views{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr);margin-bottom:1rem}
+.view{margin:0;min-width:0}
+.frame{position:relative;overflow:clip;border-radius:8px;background:#c9cbca}
+.large{aspect-ratio:1440/900}
+.small{aspect-ratio:390/844;width:min(100%,20rem)}
+.frame iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;transform:scale(var(--scale,.2))}
+.large iframe{width:1440px;height:900px}
+.small iframe{width:390px;height:844px}
+figcaption{margin-top:.5rem}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;margin-bottom:2.5rem}
+.go a{min-height:48px;display:inline-flex;align-items:center;padding:0 1.25rem;border-radius:6px;background:#1b1d1e;color:#fff;text-decoration:none;font-weight:600}
+.all{list-style:none;padding:0;display:grid;gap:1.5rem 2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))}
+.all h2 a,.links a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;margin-right:.9rem}
+.lead{max-width:44rem;margin-bottom:1rem}
+html:not(.js):not(.montando) .tool{display:none}
+.montando:not(.js) main{visibility:hidden}
+@media (min-width:900px){.views{grid-template-columns:minmax(0,1fr) minmax(0,15.8rem);align-items:start}}
+</style>
+</head>
+<body>
+<script>
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+</script>
+<header class="top"><h1>SixM V4 · 30 modelos</h1><nav aria-label="Páginas"><a href="paletas.html">Todas as cores</a><a href="estilos.html">Lado a lado</a><a href="exemplos.html">Animações e 3D</a></nav></header>
+<main>
+<section class="tool" aria-label="Prévia">
+<fieldset class="pick"><legend>Modelo</legend><button type="button" data-modelo="noite" aria-pressed="true">noite</button><button type="button" data-modelo="prancheta" aria-pressed="false">prancheta</button><button type="button" data-modelo="palco" aria-pressed="false">palco</button><button type="button" data-modelo="botica" aria-pressed="false">botica</button><button type="button" data-modelo="grito" aria-pressed="false">grito</button><button type="button" data-modelo="painel" aria-pressed="false">painel</button><button type="button" data-modelo="cadeira" aria-pressed="false">cadeira</button><button type="button" data-modelo="fluxo" aria-pressed="false">fluxo</button><button type="button" data-modelo="ensaio" aria-pressed="false">ensaio</button><button type="button" data-modelo="programa" aria-pressed="false">programa</button><button type="button" data-modelo="morada" aria-pressed="false">morada</button><button type="button" data-modelo="rota" aria-pressed="false">rota</button><button type="button" data-modelo="aula" aria-pressed="false">aula</button><button type="button" data-modelo="caderno" aria-pressed="false">caderno</button><button type="button" data-modelo="oficio" aria-pressed="false">oficio</button><button type="button" data-modelo="sessao" aria-pressed="false">sessao</button><button type="button" data-modelo="atelier" aria-pressed="false">atelier</button><button type="button" data-modelo="vinco" aria-pressed="false">vinco</button><button type="button" data-modelo="radio" aria-pressed="false">radio</button><button type="button" data-modelo="horta" aria-pressed="false">horta</button><button type="button" data-modelo="peca" aria-pressed="false">peca</button><button type="button" data-modelo="foco" aria-pressed="false">foco</button><button type="button" data-modelo="trama" aria-pressed="false">trama</button><button type="button" data-modelo="nuvem" aria-pressed="false">nuvem</button><button type="button" data-modelo="farol" aria-pressed="false">farol</button><button type="button" data-modelo="cofre" aria-pressed="false">cofre</button><button type="button" data-modelo="trilho" aria-pressed="false">trilho</button><button type="button" data-modelo="turno" aria-pressed="false">turno</button><button type="button" data-modelo="prisma" aria-pressed="false">prisma</button><button type="button" data-modelo="circuito" aria-pressed="false">circuito</button></fieldset>
+<div class="facts"><p id="about"></p><p>Ação principal: <strong id="action"></strong></p><p id="how"></p></div>
+<fieldset class="colors" id="colors"><legend>Cores</legend><div></div></fieldset>
+<p id="product" class="lead"></p>
+<fieldset class="ajuste"><legend>Ajustar as duas prévias</legend>
+<label>Letra dos títulos<select id="fonte"><option value="">Original</option><option value="editorial">Editorial</option><option value="simples">Sem serifa</option><option value="tecnica">Técnica</option></select></label>
+<label>Cantos dos controles<select id="raio"><option value="-1">Originais</option><option value="0">Retos</option><option value="8">8 px</option><option value="18">18 px</option><option value="40">40 px</option></select></label>
+<label>Escala de base<select id="tamanho"><option>100</option><option>90</option><option>110</option><option>120</option></select></label>
+<button type="button" id="reset">Restaurar ajustes</button>
+<code id="comando"></code>
+<code id="css"></code></fieldset>
+<div class="views">
+<figure class="view"><div class="frame large"></div><figcaption>Computador, 1440 × 900</figcaption></figure>
+<figure class="view"><div class="frame small"></div><figcaption>Celular, 390 × 844</figcaption></figure>
+</div>
+<p class="go"><a id="open" href="modelos/noite/index.html" target="_blank" rel="noopener">Abrir em tamanho natural</a><span id="now" role="status"></span></p>
+</section>
+<p class="lead">Todos os links, também para quem está sem JavaScript. Cada um abre o site de exemplo inteiro.</p>
+<ul class="all">
+<li><h2><a href="modelos/noite/index.html">noite</a></h2><p>Céu noturno, palavra em destaque e camadas em 3D. Para serviço digital, agência, algo que precisa impressionar.</p>
+<p class="links"><a href="modelos/noite/index.html?cores=ocean">Oceano</a> <a href="modelos/noite/index.html?cores=aurora">Aurora boreal</a> <a href="modelos/noite/index.html?cores=sunset">Pôr do sol</a> <a href="modelos/noite/index.html?cores=rose">Rosa</a> <a href="modelos/noite/index.html?cores=ruby">Rubi</a> <a href="modelos/noite/index.html?cores=emerald">Esmeralda</a> <a href="modelos/noite/index.html?cores=lagoon">Lagoa</a> <a href="modelos/noite/index.html?cores=amber">Âmbar</a> <a href="modelos/noite/index.html?cores=gold">Noite dourada</a> <a href="modelos/noite/index.html?cores=graphite">Grafite</a> <a href="modelos/noite/index.html?cores=neon">Neon</a></p></li>
+<li><h2><a href="modelos/prancheta/index.html">prancheta</a></h2><p>Papel, traço azul e volumes desenhados em isometria. Para arquitetura, obra, escritório com projetos.</p>
+<p class="links"><a href="modelos/prancheta/index.html?cores=terra">Terra</a> <a href="modelos/prancheta/index.html?cores=mata">Mata</a></p></li>
+<li><h2><a href="modelos/palco/index.html">palco</a></h2><p>Produto que se abre em peças durante a rolagem. Para um produto em destaque, lançamento.</p>
+<p class="links">Cores do produto, trocadas dentro do site: Maré, Areia, Brasa, Grafite.</p></li>
+<li><h2><a href="modelos/botica/index.html">botica</a></h2><p>Bancada de pedra, frascos desenhados e letra serifada. Para loja de poucos produtos, com sacola.</p>
+<p class="links"><a href="modelos/botica/index.html?cores=argila">Argila</a> <a href="modelos/botica/index.html?cores=azul">Azul de louça</a></p></li>
+<li><h2><a href="modelos/grito/index.html">grito</a></h2><p>Amarelo, roxo e letras enormes, com o copo que enche. Para lanchonete, açaí, pizzaria, comida de rua.</p>
+<p class="links"><a href="modelos/grito/index.html?cores=morango">Morango</a> <a href="modelos/grito/index.html?cores=limao">Limão</a></p></li>
+<li><h2><a href="modelos/painel/index.html">painel</a></h2><p>Quadro de pedidos funcionando na própria página. Para sistema, aplicativo, assinatura.</p>
+<p class="links"><a href="modelos/painel/index.html?cores=indigo">Índigo</a> <a href="modelos/painel/index.html?cores=grafite">Grafite escuro</a></p></li>
+<li><h2><a href="modelos/cadeira/index.html">cadeira</a></h2><p>Letreiro de rua, poste de barbeiro e agenda aberta. Para barbearia, salão, clínica, hora marcada.</p>
+<p class="links"><a href="modelos/cadeira/index.html?cores=couro">Couro</a> <a href="modelos/cadeira/index.html?cores=mata">Mata</a></p></li>
+<li><h2><a href="modelos/fluxo/index.html">fluxo</a></h2><p>Bancada escura com diagrama, ramos e histórico. Para automação, integração, ferramenta técnica.</p>
+<p class="links"><a href="modelos/fluxo/index.html?cores=papel">Papel</a> <a href="modelos/fluxo/index.html?cores=ardosia">Ardósia</a></p></li>
+<li><h2><a href="modelos/ensaio/index.html">ensaio</a></h2><p>Cinza de estúdio, capa assimétrica e obras grandes. Para fotografia, design, ateliê, artista.</p>
+<p class="links"><a href="modelos/ensaio/index.html?cores=camara">Câmara escura</a> <a href="modelos/ensaio/index.html?cores=neblina">Neblina</a></p></li>
+<li><h2><a href="modelos/programa/index.html">programa</a></h2><p>Cartaz com as datas gigantes e grade por local. Para festival, congresso, agenda cultural.</p>
+<p class="links"><a href="modelos/programa/index.html?cores=mangue">Mangue</a> <a href="modelos/programa/index.html?cores=nevoa">Névoa</a></p></li>
+<li><h2><a href="modelos/morada/index.html">morada</a></h2><p>Fachadas ilustradas e comparação lado a lado. Para imobiliárias e lançamentos.</p>
+<p class="links"><a href="modelos/morada/index.html?cores=barro">Barro</a> <a href="modelos/morada/index.html?cores=ardosia">Ardósia</a></p></li>
+<li><h2><a href="modelos/rota/index.html">rota</a></h2><p>Mapa com pontos ligados à lista de trechos. Para turismo e trilhas.</p>
+<p class="links"><a href="modelos/rota/index.html?cores=neblina">Neblina</a> <a href="modelos/rota/index.html?cores=cobre">Cobre</a></p></li>
+<li><h2><a href="modelos/aula/index.html">aula</a></h2><p>Formas geométricas e caderno de exercícios. Para educação e treinamento.</p>
+<p class="links"><a href="modelos/aula/index.html?cores=menta">Menta</a> <a href="modelos/aula/index.html?cores=ameixa">Ameixa</a></p></li>
+<li><h2><a href="modelos/caderno/index.html">caderno</a></h2><p>Manchete editorial com gravuras. Para revistas e publicações.</p>
+<p class="links"><a href="modelos/caderno/index.html?cores=tinta">Tinta</a> <a href="modelos/caderno/index.html?cores=folha">Folha</a></p></li>
+<li><h2><a href="modelos/oficio/index.html">oficio</a></h2><p>Cartazes sobrepostos e ficha de orçamento. Para gráficas e serviços por unidade.</p>
+<p class="links"><a href="modelos/oficio/index.html?cores=gelo">Gelo</a> <a href="modelos/oficio/index.html?cores=lima">Lima</a></p></li>
+<li><h2><a href="modelos/sessao/index.html">sessao</a></h2><p>Pôster e mapa de assentos. Para cinemas e teatros.</p>
+<p class="links"><a href="modelos/sessao/index.html?cores=azul">Azul</a> <a href="modelos/sessao/index.html?cores=veludo">Veludo</a></p></li>
+<li><h2><a href="modelos/atelier/index.html">atelier</a></h2><p>Vista em perspectiva com veios de madeira e régua de largura. Para marcenaria e móveis sob medida.</p>
+<p class="links"><a href="modelos/atelier/index.html?cores=oliva">Oliva</a> <a href="modelos/atelier/index.html?cores=lapis">Lápis</a> <a href="modelos/atelier/index.html?cores=noite">Noite</a></p></li>
+<li><h2><a href="modelos/vinco/index.html">vinco</a></h2><p>Dupla de páginas com gravuras de roupas sobre fundos de cor. Para coleções de moda e catálogos de roupas.</p>
+<p class="links"><a href="modelos/vinco/index.html?cores=lavanda">Lavanda</a> <a href="modelos/vinco/index.html?cores=bosque">Bosque</a> <a href="modelos/vinco/index.html?cores=editorial">Editorial</a></p></li>
+<li><h2><a href="modelos/radio/index.html">radio</a></h2><p>Mostrador analógico, ondas e faixas com marcações de horário. Para rádios comunitárias, podcasts e grades culturais.</p>
+<p class="links"><a href="modelos/radio/index.html?cores=cobalto">Cobalto</a> <a href="modelos/radio/index.html?cores=amora">Amora</a></p></li>
+<li><h2><a href="modelos/horta/index.html">horta</a></h2><p>Ilustrações botânicas, etiquetas por unidade e lista de compras. Para cestas de produtores, feiras e cooperativas.</p>
+<p class="links"><a href="modelos/horta/index.html?cores=figo">Figo</a> <a href="modelos/horta/index.html?cores=caju">Caju</a></p></li>
+<li><h2><a href="modelos/peca/index.html">peca</a></h2><p>Esculturas de cerâmica, legendas de acervo e percurso numerado. Para exposições, galerias de arte e museus.</p>
+<p class="links"><a href="modelos/peca/index.html?cores=basalto">Basalto</a> <a href="modelos/peca/index.html?cores=oceano">Oceano</a></p></li>
+<li><h2><a href="modelos/foco/index.html">foco</a></h2><p>Mesa de luz com duas iluminações da mesma natureza-morta. Para estúdios de fotografia e direção de arte.</p>
+<p class="links"><a href="modelos/foco/index.html?cores=safira">Safira</a> <a href="modelos/foco/index.html?cores=bronze">Bronze</a></p></li>
+<li><h2><a href="modelos/trama/index.html">trama</a></h2><p>Planta de escritório com mobiliário desenhado e seletor por capacidade. Para coworkings, salas de reunião e espaços compartilhados.</p>
+<p class="links"><a href="modelos/trama/index.html?cores=granito">Granito</a> <a href="modelos/trama/index.html?cores=salvia">Sálvia</a></p></li>
+<li><h2><a href="modelos/nuvem/index.html">nuvem</a></h2><p>Console escuro com servidores em perspectiva e recibo de custos. Para Times de infraestrutura e produtos em nuvem.</p>
+<p class="links"><a href="modelos/nuvem/index.html?cores=bruma">Bruma</a> <a href="modelos/nuvem/index.html?cores=brasa">Brasa</a> <a href="modelos/nuvem/index.html?cores=lago">Lago</a></p></li>
+<li><h2><a href="modelos/farol/index.html">farol</a></h2><p>Boletim com farol vetorial, indicadores de serviço e histórico expansível. Para Suporte e operações de serviços digitais.</p>
+<p class="links"><a href="modelos/farol/index.html?cores=luar">Luar</a> <a href="modelos/farol/index.html?cores=cobalto">Cobalto</a></p></li>
+<li><h2><a href="modelos/cofre/index.html">cofre</a></h2><p>Ficha de almoxarifado com etiquetas técnicas e extrato de movimentações. Para Estúdios e equipes de empréstimo de equipamentos.</p>
+<p class="links"><a href="modelos/cofre/index.html?cores=forja">Forja</a> <a href="modelos/cofre/index.html?cores=frio">Frio</a></p></li>
+<li><h2><a href="modelos/trilho/index.html">trilho</a></h2><p>Cartaz ferroviário com paisagem vetorial e bilhetes de horários. Para Viagens regionais e consulta de transporte ferroviário.</p>
+<p class="links"><a href="modelos/trilho/index.html?cores=bosque">Bosque</a> <a href="modelos/trilho/index.html?cores=uva">Uva</a></p></li>
+<li><h2><a href="modelos/turno/index.html">turno</a></h2><p>Agenda semanal em papel com grade de turnos, carimbo e contagem de horas. Para Coordenação de pequenas equipes e escalas de atendimento.</p>
+<p class="links"><a href="modelos/turno/index.html?cores=oceano">Oceano</a> <a href="modelos/turno/index.html?cores=terra">Terra</a></p></li>
+<li><h2><a href="modelos/prisma/index.html">prisma</a></h2><p>Bancada de cores com amostras tipográficas e razão de contraste. Para Designers e pessoas que criam interfaces.</p>
+<p class="links"><a href="modelos/prisma/index.html?cores=musgo">Musgo</a> <a href="modelos/prisma/index.html?cores=ameixa">Ameixa</a></p></li>
+<li><h2><a href="modelos/circuito/index.html">circuito</a></h2><p>Estação de montagem com gabinete vetorial e resumo de peças. Para Lojas de informática e oficinas de montagem.</p>
+<p class="links"><a href="modelos/circuito/index.html?cores=neve">Neve</a> <a href="modelos/circuito/index.html?cores=eclipse">Eclipse</a></p></li>
+</ul>
+</main>
+<script type="application/json" id="data">{"noite":{"publico":"serviço digital, agência, algo que precisa impressionar","visual":"Céu noturno, palavra em destaque e camadas em 3D","acao":"Pedir orçamento","atributo":"data-palette","padrao":"violet","produto":null,"cores":[{"id":"violet","nome":"Violeta","topo":"#0a0512","botao":"#7023f6","destaque":"#ab7aff"},{"id":"ocean","nome":"Oceano","topo":"#050912","botao":"#0f56e6","destaque":"#7de3fc"},{"id":"aurora","nome":"Aurora boreal","topo":"#070512","botao":"#472ee5","destaque":"#86f3d2"},{"id":"sunset","nome":"Pôr do sol","topo":"#11060a","botao":"#d3175c","destaque":"#ffb87a"},{"id":"rose","nome":"Rosa","topo":"#11060d","botao":"#bf1d83","destaque":"#fa809e"},{"id":"ruby","nome":"Rubi","topo":"#110607","botao":"#cf1729","destaque":"#fc9b7d"},{"id":"emerald","nome":"Esmeralda","topo":"#06110c","botao":"#0b7a46","destaque":"#8eeb9e"},{"id":"lagoon","nome":"Lagoa","topo":"#051012","botao":"#077283","destaque":"#88f2e0"},{"id":"amber","nome":"Âmbar","topo":"#100b07","botao":"#a24f07","destaque":"#ffd77a"},{"id":"gold","nome":"Noite dourada","topo":"#0e0c0a","botao":"#875c12","destaque":"#f3da86"},{"id":"graphite","nome":"Grafite","topo":"#0a0b0d","botao":"#555d6d","destaque":"#adbdcd"},{"id":"neon","nome":"Neon","topo":"#100413","botao":"#b510d5","destaque":"#7aedff"}]},"prancheta":{"publico":"arquitetura, obra, escritório com projetos","visual":"Papel, traço azul e volumes desenhados em isometria","acao":"Falar do projeto","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Azul de projeto","topo":"#f1f1ee","botao":"#1b36c4","destaque":"#1b36c4"},{"id":"terra","nome":"Terra","topo":"#f1efea","botao":"#8a3b12","destaque":"#8a3b12"},{"id":"mata","nome":"Mata","topo":"#eef1ec","botao":"#14603a","destaque":"#14603a"}]},"palco":{"publico":"um produto em destaque, lançamento","visual":"Produto que se abre em peças durante a rolagem","acao":"Fazer pedido","atributo":null,"padrao":"","produto":["Maré","Areia","Brasa","Grafite"],"cores":[]},"botica":{"publico":"loja de poucos produtos, com sacola","visual":"Bancada de pedra, frascos desenhados e letra serifada","acao":"Colocar na sacola","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Sálvia","topo":"#e6e8e0","botao":"#2c4a35","destaque":"#2c4a35"},{"id":"argila","nome":"Argila","topo":"#ede5dd","botao":"#6b3326","destaque":"#6b3326"},{"id":"azul","nome":"Azul de louça","topo":"#e3e8ec","botao":"#22405c","destaque":"#22405c"}]},"grito":{"publico":"lanchonete, açaí, pizzaria, comida de rua","visual":"Amarelo, roxo e letras enormes, com o copo que enche","acao":"Montar o meu","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Açaí","topo":"#ffd60a","botao":"#3b0a66","destaque":"#3b0a66"},{"id":"morango","nome":"Morango","topo":"#ffc9d6","botao":"#9d0f3b","destaque":"#9d0f3b"},{"id":"limao","nome":"Limão","topo":"#c8f169","botao":"#0d4d2f","destaque":"#0d4d2f"}]},"painel":{"publico":"sistema, aplicativo, assinatura","visual":"Quadro de pedidos funcionando na própria página","acao":"Pedir acesso","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Verde","topo":"#fbfcfc","botao":"#0b6b57","destaque":"#0b6b57"},{"id":"indigo","nome":"Índigo","topo":"#fbfbfe","botao":"#3a3fbf","destaque":"#3a3fbf"},{"id":"grafite","nome":"Grafite escuro","topo":"#fbfbfb","botao":"#23262d","destaque":"#23262d"}]},"cadeira":{"publico":"barbearia, salão, clínica, hora marcada","visual":"Letreiro de rua, poste de barbeiro e agenda aberta","acao":"Solicitar horário","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Letreiro","topo":"#0f2340","botao":"#b92a1e","destaque":"#b92a1e"},{"id":"couro","nome":"Couro","topo":"#17130f","botao":"#83520a","destaque":"#83520a"},{"id":"mata","nome":"Mata","topo":"#11332a","botao":"#a03a10","destaque":"#a03a10"}]},"fluxo":{"publico":"automação, integração, ferramenta técnica","visual":"Bancada escura com diagrama, ramos e histórico","acao":"Executar","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Grafite e lima","topo":"#1b1f23","botao":"#c4f042","destaque":"#c4f042"},{"id":"papel","nome":"Papel","topo":"#eef1f2","botao":"#0b5e58","destaque":"#0b5e58"},{"id":"ardosia","nome":"Ardósia","topo":"#2a2d38","botao":"#f0c987","destaque":"#f0c987"}]},"ensaio":{"publico":"fotografia, design, ateliê, artista","visual":"Cinza de estúdio, capa assimétrica e obras grandes","acao":"Ver as obras","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Cinza médio","topo":"#d4d6d3","botao":"#16181a","destaque":"#16181a"},{"id":"camara","nome":"Câmara escura","topo":"#200e0d","botao":"#ff7a5f","destaque":"#ff7a5f"},{"id":"neblina","nome":"Neblina","topo":"#eceff4","botao":"#2f4b6b","destaque":"#2f4b6b"}]},"programa":{"publico":"festival, congresso, agenda cultural","visual":"Cartaz com as datas gigantes e grade por local","acao":"Ver a programação","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Cartaz","topo":"#ff5a36","botao":"#16123a","destaque":"#ff5a36"},{"id":"mangue","nome":"Mangue","topo":"#0e5343","botao":"#e4f5d0","destaque":"#0e5343"},{"id":"nevoa","nome":"Névoa","topo":"#c8ccd6","botao":"#1b1f2b","destaque":"#dfe3ee"}]},"morada":{"publico":"imobiliárias e lançamentos","visual":"Fachadas ilustradas e comparação lado a lado","acao":"Compara dois imóveis","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Linho","topo":"#f6f4ec","botao":"#2c503b","destaque":"#2c503b"},{"id":"barro","nome":"Barro","topo":"#f7ebdc","botao":"#85351f","destaque":"#85351f"},{"id":"ardosia","nome":"Ardósia","topo":"#eef1f4","botao":"#254e72","destaque":"#254e72"}]},"rota":{"publico":"turismo e trilhas","visual":"Mapa com pontos ligados à lista de trechos","acao":"Monta um percurso","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Floresta","topo":"#102f2d","botao":"#e5f76c","destaque":"#e5f76c"},{"id":"neblina","nome":"Neblina","topo":"#e5f1ee","botao":"#185954","destaque":"#185954"},{"id":"cobre","nome":"Cobre","topo":"#391f1a","botao":"#ffbc7d","destaque":"#ffbc7d"}]},"aula":{"publico":"educação e treinamento","visual":"Formas geométricas e caderno de exercícios","acao":"Resolve exercícios e revê respostas","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Caderno","topo":"#f6efdb","botao":"#243d9d","destaque":"#243d9d"},{"id":"menta","nome":"Menta","topo":"#e1f3ea","botao":"#075b47","destaque":"#075b47"},{"id":"ameixa","nome":"Ameixa","topo":"#292038","botao":"#f3baef","destaque":"#f3baef"}]},"caderno":{"publico":"revistas e publicações","visual":"Manchete editorial com gravuras","acao":"Pesquisa e lê artigos","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Marfim","topo":"#fcf7e9","botao":"#a02f19","destaque":"#a02f19"},{"id":"tinta","nome":"Tinta","topo":"#151e2f","botao":"#ffa27d","destaque":"#ffa27d"},{"id":"folha","nome":"Folha","topo":"#eff3e8","botao":"#25694b","destaque":"#25694b"}]},"oficio":{"publico":"gráficas e serviços por unidade","visual":"Cartazes sobrepostos e ficha de orçamento","acao":"Calcula e revisa um orçamento","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Laranja","topo":"#f36d39","botao":"#26206b","destaque":"#26206b"},{"id":"gelo","nome":"Gelo","topo":"#c2e0fa","botao":"#173a64","destaque":"#173a64"},{"id":"lima","nome":"Lima","topo":"#d0e968","botao":"#203e26","destaque":"#203e26"}]},"sessao":{"publico":"cinemas e teatros","visual":"Pôster e mapa de assentos","acao":"Escolhe sessão e lugares","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Órbita","topo":"#100f19","botao":"#ffaf90","destaque":"#ffaf90"},{"id":"azul","nome":"Azul","topo":"#0a1e2d","botao":"#76e2fa","destaque":"#76e2fa"},{"id":"veludo","nome":"Veludo","topo":"#301520","botao":"#ffd15f","destaque":"#ffd15f"}]},"atelier":{"publico":"marcenaria e móveis sob medida","visual":"Vista em perspectiva com veios de madeira e régua de largura","acao":"Calcular a estante","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Freijó","topo":"#f4efe5","botao":"#844022","destaque":"#844022"},{"id":"oliva","nome":"Oliva","topo":"#eeeeee","botao":"#304f39","destaque":"#304f39"},{"id":"lapis","nome":"Lápis","topo":"#f0f3f5","botao":"#284a87","destaque":"#284a87"},{"id":"noite","nome":"Noite","topo":"#1e2529","botao":"#e7b489","destaque":"#e7b489"}]},"vinco":{"publico":"coleções de moda e catálogos de roupas","visual":"Dupla de páginas com gravuras de roupas sobre fundos de cor","acao":"Montar uma combinação","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Carmim","topo":"#f7ede9","botao":"#921d39","destaque":"#921d39"},{"id":"lavanda","nome":"Lavanda","topo":"#ede9fa","botao":"#4d3289","destaque":"#4d3289"},{"id":"bosque","nome":"Bosque","topo":"#f0eddd","botao":"#1a513b","destaque":"#1a513b"},{"id":"editorial","nome":"Editorial","topo":"#f7f7f5","botao":"#212121","destaque":"#212121"}]},"radio":{"publico":"rádios comunitárias, podcasts e grades culturais","visual":"Mostrador analógico, ondas e faixas com marcações de horário","acao":"Montar uma grade pessoal","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Fósforo","topo":"#161b16","botao":"#c3f168","destaque":"#c3f168"},{"id":"cobalto","nome":"Cobalto","topo":"#11172b","botao":"#8abfff","destaque":"#8abfff"},{"id":"amora","nome":"Amora","topo":"#241525","botao":"#f6aadd","destaque":"#f6aadd"}]},"horta":{"publico":"cestas de produtores, feiras e cooperativas","visual":"Ilustrações botânicas, etiquetas por unidade e lista de compras","acao":"Somar a cesta","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Folha","topo":"#f6f3dd","botao":"#254f2e","destaque":"#254f2e"},{"id":"figo","nome":"Figo","topo":"#fbf0e9","botao":"#753453","destaque":"#753453"},{"id":"caju","nome":"Caju","topo":"#fff4d9","botao":"#92360c","destaque":"#92360c"}]},"peca":{"publico":"exposições, galerias de arte e museus","visual":"Esculturas de cerâmica, legendas de acervo e percurso numerado","acao":"Planejar uma visita","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Terracota","topo":"#f1e8db","botao":"#843717","destaque":"#843717"},{"id":"basalto","nome":"Basalto","topo":"#22201f","botao":"#eac6a0","destaque":"#eac6a0"},{"id":"oceano","nome":"Oceano","topo":"#e6eee9","botao":"#125761","destaque":"#125761"}]},"foco":{"publico":"estúdios de fotografia e direção de arte","visual":"Mesa de luz com duas iluminações da mesma natureza-morta","acao":"Comparar a iluminação","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Prata","topo":"#181919","botao":"#f5edca","destaque":"#f5edca"},{"id":"safira","nome":"Safira","topo":"#151932","botao":"#aab7ff","destaque":"#aab7ff"},{"id":"bronze","nome":"Bronze","topo":"#231b19","botao":"#f3b996","destaque":"#f3b996"}]},"trama":{"publico":"coworkings, salas de reunião e espaços compartilhados","visual":"Planta de escritório com mobiliário desenhado e seletor por capacidade","acao":"Encontrar uma sala","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Planta","topo":"#edf2fa","botao":"#164aa3","destaque":"#164aa3"},{"id":"granito","nome":"Granito","topo":"#f4f3ef","botao":"#343931","destaque":"#343931"},{"id":"salvia","nome":"Sálvia","topo":"#e8f2ed","botao":"#086053","destaque":"#086053"}]},"nuvem":{"publico":"Times de infraestrutura e produtos em nuvem","visual":"Console escuro com servidores em perspectiva e recibo de custos","acao":"Estimar o gasto mensal por servidor, armazenamento e tráfego","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Aurora","topo":"#0d1323","botao":"#72ead2","destaque":"#72ead2"},{"id":"bruma","nome":"Bruma","topo":"#f2f5fc","botao":"#384fa4","destaque":"#384fa4"},{"id":"brasa","nome":"Brasa","topo":"#211419","botao":"#ff9e78","destaque":"#ff9e78"},{"id":"lago","nome":"Lago","topo":"#062732","botao":"#92dcff","destaque":"#92dcff"}]},"farol":{"publico":"Suporte e operações de serviços digitais","visual":"Boletim com farol vetorial, indicadores de serviço e histórico expansível","acao":"Pesquisar e filtrar ocorrências por situação e ler atualizações","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Maré","topo":"#f1f7f3","botao":"#006854","destaque":"#006854"},{"id":"luar","nome":"Luar","topo":"#10182b","botao":"#bbbcff","destaque":"#bbbcff"},{"id":"cobalto","nome":"Cobalto","topo":"#f4f6ff","botao":"#144bb6","destaque":"#144bb6"}]},"cofre":{"publico":"Estúdios e equipes de empréstimo de equipamentos","visual":"Ficha de almoxarifado com etiquetas técnicas e extrato de movimentações","acao":"Registrar saídas e devoluções com limites e desfazer a última operação","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Oficina","topo":"#ece9df","botao":"#8f340f","destaque":"#8f340f"},{"id":"forja","nome":"Forja","topo":"#271e18","botao":"#ffa765","destaque":"#ffa765"},{"id":"frio","nome":"Frio","topo":"#edf0f5","botao":"#264c87","destaque":"#264c87"}]},"trilho":{"publico":"Viagens regionais e consulta de transporte ferroviário","visual":"Cartaz ferroviário com paisagem vetorial e bilhetes de horários","acao":"Comparar viagens por horário, duração ou tarifa e inverter o trajeto","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Veraneio","topo":"#fff3da","botao":"#a33312","destaque":"#a33312"},{"id":"bosque","nome":"Bosque","topo":"#e6efde","botao":"#215839","destaque":"#215839"},{"id":"uva","nome":"Uva","topo":"#f8ecf1","botao":"#763065","destaque":"#763065"}]},"turno":{"publico":"Coordenação de pequenas equipes e escalas de atendimento","visual":"Agenda semanal em papel com grade de turnos, carimbo e contagem de horas","acao":"Distribuir pessoas por turno, evitar conflitos e identificar vagas","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Goiaba","topo":"#faf0e9","botao":"#962e46","destaque":"#962e46"},{"id":"oceano","nome":"Oceano","topo":"#e8f3f6","botao":"#145771","destaque":"#145771"},{"id":"terra","nome":"Terra","topo":"#f0ecdc","botao":"#695123","destaque":"#695123"}]},"prisma":{"publico":"Designers e pessoas que criam interfaces","visual":"Bancada de cores com amostras tipográficas e razão de contraste","acao":"Construir uma paleta, medir contraste entre fundo e texto e obter variáveis CSS","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Giz","topo":"#f6f5f2","botao":"#4436ab","destaque":"#4436ab"},{"id":"musgo","nome":"Musgo","topo":"#eaf0e6","botao":"#265532","destaque":"#265532"},{"id":"ameixa","nome":"Ameixa","topo":"#2d1830","botao":"#ffbaed","destaque":"#ffbaed"}]},"circuito":{"publico":"Lojas de informática e oficinas de montagem","visual":"Estação de montagem com gabinete vetorial e resumo de peças","acao":"Combinar peças, calcular o custo e conferir soquete e potência","atributo":"data-cores","padrao":"","produto":null,"cores":[{"id":"","nome":"Pulso","topo":"#131615","botao":"#b8f655","destaque":"#b8f655"},{"id":"neve","nome":"Neve","topo":"#edf1f8","botao":"#3342ac","destaque":"#3342ac"},{"id":"eclipse","nome":"Eclipse","topo":"#171326","botao":"#e6a0ff","destaque":"#e6a0ff"}]}}</script>
+<script>
+(() => {
+  'use strict';
+  const models = JSON.parse(document.getElementById('data').textContent);
+  const find = (selector) => document.querySelector(selector);
+  const frames = [...document.querySelectorAll('.frame')];
+  const picks = [...document.querySelectorAll('[data-modelo]')];
+  const colors = find('#colors');
+  const addressOf = (name, palette) => `modelos/${name}/index.html${palette ? `?cores=${palette}` : ''}`;
+  const fit = () => { for (const frame of frames) frame.style.setProperty('--scale', String(frame.clientWidth / (frame.classList.contains('large') ? 1440 : 390))); };
+
+  const settings = ['fonte','raio','tamanho'].map(id=>find('#'+id));
+  function adjust(){
+    const [f,r,t]=settings;
+    const data={tipo:'sixm:previa',fonte:f.value,raio:Number(r.value),tamanho:Number(t.value)};
+    for(const frame of frames) frame.querySelector('iframe')?.contentWindow?.postMessage(data,location.protocol==='file:'?'*':location.origin);
+    const rules=[];
+    const fonts={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    if(fonts[f.value]) rules.push('h1,h2{font-family:'+fonts[f.value]+'!important}');
+    if(data.raio>=0) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+data.raio+'px!important}');
+    if(data.tamanho!==100) rules.push('html{font-size:'+data.tamanho+'%!important}');
+    find('#css').textContent=rules.length?'CSS para acrescentar à cópia local\n'+rules.join('\n'):'Os ajustes são temporários. O link em tamanho natural conserva o modelo e a paleta.';
+  }
+  settings.forEach(field=>field.addEventListener('change',adjust));
+  find('#reset').addEventListener('click',()=>{settings.forEach(field=>field.selectedIndex=0);adjust();});
+  function show(name, palette) {
+    const model = models[name];
+    const chosen = model.cores.find(({ id }) => id === palette) ?? model.cores.find(({ id }) => id === model.padrao);
+    for (const button of picks) button.setAttribute('aria-pressed', String(button.dataset.modelo === name));
+    find('#about').textContent = `${model.visual}. Para ${model.publico}.`;
+    find('#action').textContent = model.acao;
+    find('#how').textContent = !chosen ? '' : chosen.id ? `No <html>: ${model.atributo}="${chosen.id}"` : 'É a cor padrão: não precisa de atributo.';
+    colors.hidden = !model.cores.length;
+    colors.querySelector('div').replaceChildren(...model.cores.map((color) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(color === chosen));
+      const sample = document.createElement('i');
+      sample.setAttribute('aria-hidden', 'true');
+      for (const tone of [color.topo, color.botao, color.destaque]) { const strip = document.createElement('b'); strip.style.background = tone; sample.append(strip); }
+      button.append(sample, color.nome);
+      button.addEventListener('click', () => { show(name, color.id); colors.querySelector('[aria-pressed="true"]').focus(); });
+      return button;
+    }));
+    find('#product').textContent = model.produto ? `Este modelo não tem paletas de interface. As cores do produto (${model.produto.join(', ')}) são trocadas dentro do site.` : '';
+    const address = addressOf(name, chosen && chosen.id !== model.padrao ? chosen.id : '');
+    // New frames instead of new addresses, so the back button leaves the gallery in one step.
+    for (const frame of frames) {
+      const view = document.createElement('iframe');
+      view.title = `${name}, ${frame.classList.contains('large') ? 'no computador' : 'no celular'}`;
+      // At this size a preview is for looking; the keyboard goes straight to the link that opens the real page.
+      view.tabIndex = -1;
+      view.addEventListener('load',adjust,{once:true});
+      view.src = address;
+      frame.replaceChildren(view);
+    }
+    find('#comando').textContent='node scripts/criar.mjs '+name+' ../meu-site'+(chosen?.id?' '+chosen.id:'');
+    adjust();
+    find('#open').href = address;
+    find('#now').textContent = chosen ? `${name}, ${chosen.nome}` : name;
+    try { history.replaceState(null, '', `#${name}${chosen?.id ? `/${chosen.id}` : ''}`); } catch { /* Histórico restrito em arquivo local. */ }
+  }
+  for (const button of picks) button.addEventListener('click', () => show(button.dataset.modelo));
+  document.documentElement.classList.add('js');
+  new ResizeObserver(fit).observe(find('.views'));
+  fit();
+  const [name, palette] = location.hash.slice(1).split('/');
+  show(Object.hasOwn(models, name) ? name : picks[0].dataset.modelo, palette);
+})();
+</script>
+</body>
+</html>

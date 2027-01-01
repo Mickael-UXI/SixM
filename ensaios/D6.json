@@ -1,0 +1,25 @@
+{
+  "caso": "D6",
+  "modo": "profundo",
+  "acesso": "local",
+  "entrada": "A loja abre domingo?",
+  "esperado_resultado": [
+    true,
+    false
+  ],
+  "observado_resultado": [
+    true,
+    false
+  ],
+  "estado_teste": "passou",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "dados/D6.json",
+    "resultado/D6.html",
+    "resultado/D6.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "O quadro indica fechamento no domingo e o folheto indica abertura das 10h às 13h. Preservei o sábado.",
+  "limite": "Confirmar com o responsável qual tabela rege o domingo. Ambas são vigentes e autorizadas."
+}

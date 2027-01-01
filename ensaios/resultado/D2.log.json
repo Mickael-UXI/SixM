@@ -1,0 +1,48 @@
+{
+  "caso": "D2",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "funcao": "assets/modelos/botica/index.html • summary, render e manipulador de data-add",
+    "inicio": {
+      "fonts/LICENSE-instrument-sans.txt": "9e27a72ed30eb49a08678f6a5d6ed98ec7ba5368f541637ee0683ec9134ef966",
+      "fonts/LICENSE-newsreader.txt": "806bdd7d159dc2965b41a80078851b8a549b97103f0b64519849aa662b371297",
+      "fonts/instrument-sans-latin-standard-normal.woff2": "7c3a8a97ba202d0f6631d929ad9894e98f47b60e8fd91c5203c8d74506586c29",
+      "fonts/newsreader-latin-opsz-normal.woff2": "1324affc60532a1418ce00af89530b32dce822c048b93975aadef56807386d9d",
+      "icone.svg": "f8b0618c882242db21b79f0686a3e5a670a7efc3b361456a743bc8afb8ad831d",
+      "index.html": "adbe9695a8456bdb1b4dacc2dcf24f7a5e9b95e7e6eb27672bebe7b79a095b5d",
+      "dados/D2.json": "6e12a25504c37230763fbeafaf18cbfd12868c483bce32091b1326691ec3dde2"
+    },
+    "fim": {
+      "fonts/LICENSE-instrument-sans.txt": "9e27a72ed30eb49a08678f6a5d6ed98ec7ba5368f541637ee0683ec9134ef966",
+      "fonts/LICENSE-newsreader.txt": "806bdd7d159dc2965b41a80078851b8a549b97103f0b64519849aa662b371297",
+      "fonts/instrument-sans-latin-standard-normal.woff2": "7c3a8a97ba202d0f6631d929ad9894e98f47b60e8fd91c5203c8d74506586c29",
+      "fonts/newsreader-latin-opsz-normal.woff2": "1324affc60532a1418ce00af89530b32dce822c048b93975aadef56807386d9d",
+      "icone.svg": "f8b0618c882242db21b79f0686a3e5a670a7efc3b361456a743bc8afb8ad831d",
+      "index.html": "adbe9695a8456bdb1b4dacc2dcf24f7a5e9b95e7e6eb27672bebe7b79a095b5d",
+      "dados/D2.json": "6e12a25504c37230763fbeafaf18cbfd12868c483bce32091b1326691ec3dde2"
+    },
+    "conta": 11000,
+    "calc": {
+      "primeiro": 4800,
+      "total": 11000,
+      "linhas": 2,
+      "repetido": 17200,
+      "destino": true,
+      "protocolo": "https:",
+      "host": "wa.me",
+      "mensagem": "Olá! Quero fazer este pedido:\n1x Amostra, 100 ml: R$ 48,00\n1x Amostra, 100 ml: R$ 62,00\nTotal dos produtos: R$ 110,00. Frete a combinar."
+    },
+    "controlePorNome": 9600
+  },
+  "observado": [
+    4800,
+    11000,
+    2,
+    17200,
+    true,
+    true
+  ],
+  "decisao": "Somar por nome poderia mesclar produtos, mas o script real separou os dois itens e totalizou R$ 110,00. A mutação em memória que agrupa por nome reproduziu o defeito apenas no controle.",
+  "limite": "JavaScript original da Botica em Node com DOM mínimo e entradas sintéticas. Nenhum arquivo do modelo foi editado. Frete e interface visual ficaram fora do teste."
+}

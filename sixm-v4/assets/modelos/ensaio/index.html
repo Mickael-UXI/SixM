@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="ensaio" data-whatsapp="5500000000000" data-moeda="BRL" data-fuso="America/Sao_Paulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contraluz | Estúdio de imagem</title>
+<meta name="description" content="Composições de luz, sombra e cor para livros, marcas e espaços.">
+<meta property="og:title" content="Contraluz, estúdio de imagem">
+<meta property="og:description" content="Composições de luz, sombra e cor para livros, marcas e espaços.">
+<meta name="theme-color" content="#d4d6d3">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url("fonts/archivo-latin-standard-normal.woff2") format("woff2"); }
+/* Neutral gray, like the card photographers measure light with: the images bring the color. */
+/* Letra do aparelho na largura da letra do título: o texto não muda de lugar quando a fonte chega. */
+@font-face { font-family: "Reserva"; font-weight: 100 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 66%; }
+:root { --bg: #d4d6d3; --ink: #16181a; --mute: #45494b; --line: #9da19e; --surface: #c6c9c5; --accent: #16181a; --on-accent: #f4f5f3; --mark: #8f2400; --room: #232628; --room-ink: #f1f2f0; --room-mute: #b9bdba; --focus: #16181a; }
+/* Color sets: pick one with <html data-cores="name">. */
+[data-cores="camara"] { --bg: #200e0d; --ink: #f8dfd8; --mute: #d2a79d; --line: #6d3a34; --surface: #351917; --accent: #ff7a5f; --on-accent: #200e0d; --mark: #ff8f77; --room: #120707; --room-ink: #f8dfd8; --room-mute: #d2a79d; --focus: #ffffff; }
+[data-cores="neblina"] { --bg: #eceff4; --ink: #1f2630; --mute: #4d5866; --line: #b3bcc8; --surface: #dde2ea; --accent: #2f4b6b; --on-accent: #ffffff; --mark: #2f4b6b; --room: #1f2630; --room-ink: #eceff4; --room-mute: #b3bcc8; --focus: #1f2630; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 "Archivo", sans-serif; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.edge { padding-inline: clamp(1.25rem, 6vw, 6rem); }
+.tall { font-family: "Archivo", "Reserva", sans-serif; font-stretch: 62%; font-weight: 600; line-height: .95; letter-spacing: -.01em; }
+.link { min-height: 48px; display: inline-flex; align-items: center; padding: 0 1.5rem; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
+
+/* ---------- cover: the image leaves the page by the top right corner ---------- */
+.cover { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 1.5rem; min-height: min(100svh, 60rem); }
+.cover header { grid-column: 1 / 8; grid-row: 1; display: flex; flex-wrap: wrap; gap: 0 2rem; align-items: center; min-height: 72px; padding-left: clamp(1.25rem, 6vw, 6rem); }
+.cover header a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+.cover header .mark { margin-right: auto; font-weight: 700; font-size: 1.2rem; }
+.cover header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.cover .text { grid-column: 1 / 8; grid-row: 3; padding: 4rem 0 clamp(2rem, 6vw, 5rem) clamp(1.25rem, 6vw, 6rem); }
+.cover h1 { font-size: clamp(3.4rem, 9.2vw, 9rem); text-wrap: balance; }
+.cover .text p { max-width: 26rem; margin-block: 1.5rem; font-size: 1.15rem; }
+.cover figure { grid-column: 8 / -1; grid-row: 1 / -1; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.cover figure img { width: 100%; height: 100%; min-height: 0; object-fit: cover; position: absolute; inset: 0; }
+.cover figure div { position: relative; min-height: 24rem; }
+.cover figcaption { padding: .75rem 0; color: var(--mute); }
+
+/* ---------- index and works ---------- */
+.works { padding-block: clamp(4rem, 10vw, 9rem); }
+.index { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 clamp(1rem, 3vw, 2.5rem); margin-bottom: clamp(2rem, 5vw, 4rem); }
+.index button { min-height: 56px; display: inline-flex; align-items: baseline; gap: .4rem; border: 0; background: none; color: var(--mute); font-size: clamp(1.9rem, 4.4vw, 3.6rem); }
+.index button small { font: 400 1rem/1 "Archivo", sans-serif; letter-spacing: 0; }
+.index button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .14em; }
+.index button[aria-pressed="true"] small { text-decoration: none; }
+.none { font-size: 1.2rem; }
+/* Each work takes a share of the row equal to its own proportion, so nothing is cropped and any filter closes the row. */
+.wall { list-style: none; display: flex; flex-wrap: wrap; gap: clamp(2.5rem, 5vw, 4.5rem) clamp(1.25rem, 3vw, 3rem); align-items: flex-start; }
+.wall::after { content: ""; flex: 20 1 0; }
+.wall li { flex: calc(var(--r)) 1 calc(var(--r) * 21rem); min-width: min(100%, 15rem); max-width: 100%; }
+.wall li:not(:has(img)) { max-width: 20rem; }
+.wall h3 { margin-top: .9rem; font-size: 1.125rem; font-weight: 700; }
+.wall p { color: var(--mute); max-width: 34rem; }
+.wall a, .wall li > button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; }
+.wall li > button { cursor: zoom-in; }
+.wall img { width: 100%; height: auto; aspect-ratio: var(--r); background: var(--surface); transition: opacity .25s; }
+.wall button:hover img { opacity: .88; }
+.blank { display: grid; align-content: end; padding: 1.25rem; aspect-ratio: var(--r, 4 / 5); background: var(--surface); border: 1px solid var(--line); }
+.blank b { font-size: clamp(2.4rem, 4vw, 3.6rem); overflow-wrap: anywhere; }
+
+/* ---------- studio ---------- */
+.studio { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2.5rem 1.5rem; padding-block: clamp(4rem, 9vw, 8rem); border-top: 1px solid var(--line); }
+.studio h2 { grid-column: 1 / 9; font-size: clamp(2.4rem, 6vw, 5.5rem); }
+.studio dl { grid-column: 5 / -1; }
+.studio dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .25rem 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.studio dt { font-weight: 700; font-size: 1.25rem; }
+.studio dd { color: var(--mute); }
+.talk { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; padding-block: clamp(3rem, 7vw, 6rem); background: var(--surface); }
+.talk h2 { max-width: 12ch; font-size: clamp(2.8rem, 7vw, 6.5rem); }
+footer { padding-block: 2rem; color: var(--mute); }
+
+/* ---------- viewing room ---------- */
+.room { width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--room); color: var(--room-ink); }
+.room[open] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem); grid-template-rows: minmax(0, 1fr); }
+.room::backdrop { background: var(--room); }
+.room :focus-visible { outline-color: var(--room-ink); }
+.room .view { min-width: 0; min-height: 0; padding: clamp(1rem, 4vw, 3.5rem); display: grid; place-items: center; touch-action: pan-y pinch-zoom; }
+.room .view img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.room .view .blank { width: min(100%, 22rem); max-height: 100%; background: none; border-color: var(--room-mute); }
+.room .side { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1rem; padding: clamp(1rem, 2.5vw, 2rem); }
+.room .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--room-mute); }
+.room .words { overflow: auto; overscroll-behavior: contain; }
+.room h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); overflow-wrap: anywhere; }
+.room .words p { margin-top: .75rem; }
+.room .words .data { color: var(--room-mute); }
+.room .words .link { margin-top: 1.25rem; padding-inline: 0; background: none; color: var(--room-ink); text-decoration: underline; text-underline-offset: 5px; }
+.room .bar { display: flex; flex-wrap: wrap; gap: .5rem; }
+.room .bar button, .room .top button { min-height: 48px; min-width: 48px; flex: 1 1 auto; padding: 0 1rem; border: 1px solid var(--room-mute); background: none; }
+.room .top button { flex: none; color: var(--room-ink); }
+
+@media (max-width: 800px) {
+  .cover { grid-template-rows: auto auto auto; }
+  .cover header, .cover .text { grid-column: 1 / -1; padding-inline: 1.25rem; }
+  .cover figure { grid-column: 3 / -1; grid-row: 2; }
+  .cover figure div { min-height: 0; aspect-ratio: 4 / 5; max-height: 62svh; width: 100%; }
+  .cover .text { padding-top: 1.5rem; }
+  .cover h1 { font-size: clamp(3.2rem, 17vw, 6rem); }
+  .studio h2, .studio dl { grid-column: 1 / -1; }
+}
+@media (max-width: 800px) and (orientation: portrait), (max-width: 560px) {
+  .room[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1.2fr) minmax(9rem, 1fr) auto; row-gap: 1rem; padding: .5rem 1rem 1rem; }
+  /* Closing stays at the top, where people look for it. */
+  .room .side { display: contents; }
+  .room .top { grid-row: 1; }
+  .room .view { padding: 0; }
+}
+@media (max-height: 480px) {
+  .room h2 { font-size: 1.6rem; }
+  .room .side { gap: .5rem; padding-block: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wall img { transition: none; }
+}
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#obras">Ir para as obras</a>
+<main>
+  <section class="cover" id="inicio">
+    <header>
+      <a class="mark" href="#inicio" data-marca>Contraluz</a>
+      <nav aria-label="Principal"><a href="#obras">Obras</a><a href="#estudio">Estúdio</a><a href="#contato">Contato</a></nav>
+    </header>
+    <figure>
+      <div><img src="obras/escada.svg" width="1000" height="1500" alt="Degraus claros subindo contra um céu escuro, com um sol laranja no alto." fetchpriority="high"></div>
+      <figcaption>Escada, 2026</figcaption>
+    </figure>
+    <div class="text">
+      <h1 class="tall">A sombra também posa.</h1>
+      <p>Composições de luz, sombra e cor para livros, marcas e espaços.</p>
+      <a class="link" href="#obras">Ver as obras</a>
+    </div>
+  </section>
+
+  <section class="works edge" id="obras" data-monta aria-labelledby="works-title">
+    <h2 class="sr-only" id="works-title">Obras</h2>
+    <!-- Uma coleção por botão: data-filtro é o código usado em data-colecao. "todas" mostra tudo. O número é contado sozinho. -->
+    <ul class="index com-js" id="index" aria-label="Coleções">
+      <li><button type="button" class="tall" data-filtro="todas" aria-pressed="true">Todas</button></li>
+      <li><button type="button" class="tall" data-filtro="janelas" aria-pressed="false">Janelas</button></li>
+      <li><button type="button" class="tall" data-filtro="horizontes" aria-pressed="false">Horizontes</button></li>
+      <li><button type="button" class="tall" data-filtro="sobreposicoes" aria-pressed="false">Sobreposições</button></li>
+    </ul>
+    <p class="none com-js" id="none" role="status"></p>
+    <!-- Cada obra é um li. --r é a proporção da imagem (largura/altura). Sem o link com a imagem, aparece um lugar com o nome.
+         data-legenda pode ser longa: na tela cheia ela rola. -->
+    <ul class="wall" id="wall">
+      <li data-obra data-colecao="janelas" style="--r:1000/1250">
+        <a href="obras/persiana.svg"><img src="obras/persiana.svg" width="1000" height="1250" loading="lazy" alt="Faixas de luz laranja na parede com a sombra de uma garrafa e um ramo."></a>
+        <h3 data-nome>Persiana</h3>
+        <p data-dados>2025, luz natural</p>
+        <p data-legenda>Uma garrafa, um ramo e a janela da cozinha. Nada foi iluminado além do que já estava ali.</p>
+      </li>
+      <li data-obra data-colecao="horizontes" style="--r:2100/900">
+        <a href="obras/sal.svg"><img src="obras/sal.svg" width="2100" height="900" loading="lazy" alt="Pessoa pequena diante de uma planície alagada com o sol tocando o horizonte."></a>
+        <h3 data-nome>Sal</h3>
+        <p data-dados>2026, panorâmica</p>
+        <p data-legenda>Planície alagada no fim da estação. A pessoa ficou parada para dar a medida do lugar: sem ela, a imagem poderia ter um metro ou dez quilômetros. Voltamos três vezes, porque nas duas primeiras o vento desmanchou o reflexo. Esta foi feita no terceiro dia, quando a água estava com dois dedos de altura e o céu limpou por poucos minutos antes do sol encostar na linha.</p>
+      </li>
+      <li data-obra data-colecao="janelas" style="--r:1500/1000">
+        <a href="obras/cortina.svg"><img src="obras/cortina.svg" width="1500" height="1000" loading="lazy" alt="Dobras de uma cortina azul acinzentada com um clarão atrás."></a>
+        <h3 data-nome>Cortina</h3>
+        <p data-dados>2024, luz e tecido</p>
+        <p data-legenda>Listras de pano contra a rua à noite. O clarão é um carro que passa.</p>
+      </li>
+      <li data-obra data-colecao="sobreposicoes" style="--r:1000/1250">
+        <a href="obras/folha.svg"><img src="obras/folha.svg" width="1000" height="1250" loading="lazy" alt="Duas folhas sobrepostas, uma verde e uma laranja, sobre um retângulo amarelo."></a>
+        <h3 data-nome>Duas folhas</h3>
+        <p data-dados>2025, impressão em duas tintas</p>
+        <p data-legenda>A mesma folha impressa duas vezes, fora de registro de propósito.</p>
+      </li>
+      <li data-obra data-colecao="horizontes" style="--r:1200/1200">
+        <a href="obras/mare.svg"><img src="obras/mare.svg" width="1200" height="1200" loading="lazy" alt="Reflexo da lua cheia em faixas brancas sobre o mar escuro."></a>
+        <h3 data-nome>Maré</h3>
+        <p data-dados>2024, luz da lua</p>
+        <p data-legenda>Lua cheia, mar baixo e nenhuma outra luz por perto.</p>
+      </li>
+      <li data-obra data-colecao="horizontes" style="--r:1500/1000">
+        <a href="obras/serra.svg"><img src="obras/serra.svg" width="1500" height="1000" loading="lazy" alt="Seis camadas de montanhas azuladas com um sol laranja atrás."></a>
+        <h3 data-nome>Serra</h3>
+        <p data-dados>2025, teleobjetiva</p>
+        <p data-legenda>Seis serras achatadas pela distância. A neblina separa cada uma.</p>
+      </li>
+      <li data-obra data-colecao="janelas" style="--r:1000/1500">
+        <a href="obras/escada.svg"><img src="obras/escada.svg" width="1000" height="1500" loading="lazy" alt="Degraus claros subindo contra um céu escuro, com um sol laranja no alto."></a>
+        <h3 data-nome>Escada</h3>
+        <p data-dados>2026, série de doze imagens</p>
+        <p data-legenda>A sombra do prédio vizinho atravessa a escada às quatro da tarde. Durou onze minutos.</p>
+      </li>
+      <li data-obra data-colecao="sobreposicoes" style="--r:1200/1200">
+        <a href="obras/frutas.svg"><img src="obras/frutas.svg" width="1200" height="1200" loading="lazy" alt="Cinco frutas redondas com sombras longas na diagonal."></a>
+        <h3 data-nome>Meio-dia</h3>
+        <p data-dados>2026, luz dura</p>
+        <p data-legenda>Natureza-morta com uma lâmpada só, a dois metros de altura.</p>
+      </li>
+      <li data-obra data-colecao="sobreposicoes" style="--r:4/5">
+        <h3 data-nome>Contato 14</h3>
+        <p data-dados>2023, folha de contato</p>
+        <p data-legenda>O negativo está em restauro. A imagem volta para cá quando a cópia ficar pronta.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="studio edge" id="estudio">
+    <h2 class="tall">Pouca luz, bem escolhida</h2>
+    <dl>
+      <div><dt>Retrato</dt><dd>Meia diária, no estúdio ou onde a pessoa trabalha.</dd></div>
+      <div><dt>Objeto</dt><dd>Peças, comida e produto, com a composição desenhada antes.</dd></div>
+      <div><dt>Lugar</dt><dd>Casas, lojas e paisagens, em mais de um horário do dia.</dd></div>
+      <div><dt>Impressão</dt><dd>Séries numeradas em papel de algodão, sob encomenda.</dd></div>
+    </dl>
+  </section>
+
+  <section class="talk edge" id="contato">
+    <h2 class="tall">O que você quer mostrar?</h2>
+    <a class="link" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20um%20ensaio.">Conversar pelo WhatsApp</a>
+  </section>
+</main>
+<footer class="edge">Contraluz, estúdio de imagem. As obras desta página são composições originais do modelo.</footer>
+
+<dialog class="room" id="room" aria-labelledby="room-title">
+  <div class="view" id="view"></div>
+  <div class="side">
+    <div class="top"><span id="count" role="status"></span><button type="button" id="close">Fechar</button></div>
+    <div class="words" id="words" tabindex="0" role="region" aria-label="Sobre a obra">
+      <h2 class="tall" id="room-title"></h2>
+      <p class="data" id="room-data"></p>
+      <p id="room-text"></p>
+      <a class="link" id="ask" target="_blank" rel="noopener">Quero algo nessa linha</a>
+    </div>
+    <div class="bar" id="bar"><button type="button" id="previous">Anterior</button><button type="button" id="next">Próxima</button></div>
+  </div>
+</dialog>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { make } = SixM;
+  const find = (selector) => document.querySelector(selector);
+  const SWIPE_PX = 48;
+
+  const NO_IMAGE = 'Imagem em preparação';
+  const blank = (name) => make('span', { class: 'blank' }, make('b', { class: 'tall', text: name }), ' ', make('span', { text: NO_IMAGE }));
+
+  /* ---------- works: read from the wall ---------- */
+  const works = [...document.querySelectorAll('#wall [data-obra]')].map((item) => {
+    const text = (field) => item.querySelector(`[data-${field}]`)?.textContent.trim() ?? '';
+    const image = item.querySelector('img');
+    const work = { item, name: text('nome'), data: text('dados'), text: text('legenda'), collection: item.dataset.colecao, src: item.querySelector('a')?.getAttribute('href') ?? image?.getAttribute('src'), alt: image?.alt ?? '', broken: !image };
+    const button = make('button', { type: 'button' }, image ?? blank(work.name));
+    // The spoken name carries the words on screen: with no image, there are two of them.
+    const label = () => button.setAttribute('aria-label', ['Ampliar', work.name, ...(work.broken ? [NO_IMAGE] : [])].join(' '));
+    label();
+    button.addEventListener('click', () => open(work));
+    image?.addEventListener('error', () => { work.broken = true; image.replaceWith(blank(work.name)); label(); }, { once: true });
+    item.querySelector('a')?.remove();
+    item.prepend(button);
+    item.querySelector('[data-legenda]')?.classList.add('sem-js');
+    return work;
+  });
+  let visible = works;
+
+  /* ---------- collections ---------- */
+  const filters = [...document.querySelectorAll('[data-filtro]')];
+  const belongs = (work, name) => name === 'todas' || work.collection === name;
+  for (const button of filters) {
+    button.append(' ', make('small', { text: works.filter((work) => belongs(work, button.dataset.filtro)).length }));
+    button.addEventListener('click', () => filter(button.dataset.filtro));
+  }
+  function filter(name) {
+    for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filtro === name));
+    visible = works.filter((work) => belongs(work, name));
+    for (const work of works) work.item.hidden = !visible.includes(work);
+    find('#none').textContent = visible.length ? '' : works.length ? 'Nenhuma obra nesta coleção ainda. Escolha outra acima.' : 'As obras entram aqui em breve.';
+  }
+  find('#index').hidden = works.length < 2;
+  filter('todas');
+
+  /* ---------- viewing room ---------- */
+  const room = find('#room');
+  const view = find('#view');
+  const ask = SixM.contact(find('#ask'), 'Copiar a mensagem');
+  let at = 0;
+  function show(index) {
+    at = (index + visible.length) % visible.length;
+    const work = visible[at];
+    if (work.broken) view.replaceChildren(blank(work.name));
+    else {
+      const image = make('img', { src: work.src, alt: work.alt });
+      image.addEventListener('error', () => { work.broken = true; image.replaceWith(blank(work.name)); }, { once: true });
+      view.replaceChildren(image);
+    }
+    find('#room-title').textContent = work.name;
+    find('#room-data').textContent = work.data;
+    find('#room-text').textContent = work.text;
+    find('#count').textContent = `${at + 1} de ${visible.length}`;
+    find('#words').scrollTop = 0;
+    ask.set(`Olá! Vi a obra “${work.name}” e quero algo nessa linha.`);
+    // The neighbors are fetched ahead, so moving on does not blink.
+    for (const step of [1, -1]) {
+      const neighbor = visible[(at + step + visible.length) % visible.length];
+      if (neighbor !== work && !neighbor.broken) new Image().src = neighbor.src;
+    }
+  }
+  function open(work) {
+    find('#bar').hidden = visible.length < 2;
+    show(visible.indexOf(work));
+    // The browser gives the focus back to the opener on close, also with Escape.
+    room.showModal();
+    find('#close').focus();
+  }
+  const move = (step) => { if (visible.length > 1) show(at + step); };
+  find('#previous').addEventListener('click', () => move(-1));
+  find('#next').addEventListener('click', () => move(1));
+  find('#close').addEventListener('click', () => room.close());
+  room.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight') move(1);
+    else if (event.key === 'ArrowLeft') move(-1);
+    else return;
+    event.preventDefault();
+  });
+  let touch = null;
+  view.addEventListener('pointerdown', (event) => { touch = event.pointerType === 'mouse' ? null : { id: event.pointerId, x: event.clientX, y: event.clientY }; });
+  view.addEventListener('pointerup', (event) => {
+    if (touch?.id !== event.pointerId) return;
+    const [dx, dy] = [event.clientX - touch.x, event.clientY - touch.y];
+    touch = null;
+    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy) * 1.5) move(dx < 0 ? 1 : -1);
+  });
+  view.addEventListener('pointercancel', () => { touch = null; });
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

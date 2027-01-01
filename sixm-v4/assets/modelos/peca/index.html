@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="peca" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala Oito | Forma e silêncio</title>
+<meta name="description" content="Organize uma visita à mostra de cerâmica e confira o tempo estimado de cada parada em ordem de sala.">
+<meta property="og:title" content="Sala Oito | Forma e silêncio">
+<meta property="og:description" content="Organize uma visita à mostra de cerâmica e confira o tempo estimado de cada parada em ordem de sala.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23843717'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='24' text-anchor='middle' fill='%23ffffff'%3ES%3C/text%3E%3C/svg%3E">
+<script>
+{
+  const tema = new URLSearchParams(location.search).get('cores');
+  if (["basalto", "oceano"].includes(tema)) document.documentElement.dataset.cores = tema;
+  if (tema === 'padrao') delete document.documentElement.dataset.cores;
+}
+</script>
+<style>
+:root{--bg:#f1e8db;--ink:#2c211d;--paper:#e1d7c8;--accent:#843717;--on:#ffffff;}
+[data-cores="basalto"]{--bg:#22201f;--ink:#f1ebe3;--paper:#332f2c;--accent:#eac6a0;--on:#191514;}
+[data-cores="oceano"]{--bg:#e6eee9;--ink:#152f35;--paper:#cfdfdc;--accent:#125761;--on:#ffffff;}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,1310px);background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;--line:color-mix(in srgb,var(--ink) 32%,transparent);padding-bottom:3rem;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header{padding:1.45rem 0;border-bottom:1px solid var(--ink);margin-bottom:clamp(1.2rem,4vw,3rem)}
+[data-marca]{font-size:1.36rem;letter-spacing:-.04em}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,6.3rem);letter-spacing:-.06em}
+h2{font-size:1.45rem;letter-spacing:-.025em}
+.tag{font:600 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+svg{display:block;width:100%;height:auto}
+main *,header *{min-width:0}
+button,input,select{font:inherit;color:inherit;line-height:1.25;border:1px solid;background:var(--bg);padding:.65rem .95rem;min-height:46px;max-width:100%;accent-color:var(--accent)}
+button,select,input[type="range"]{cursor:pointer}
+button{font-weight:600}
+[data-somar],[aria-pressed="false"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.66;cursor:default;border-style:dashed}
+button:not(:disabled):hover,.primary{color:var(--on);background:var(--accent);border-color:var(--accent)}
+[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.primary:hover,[aria-pressed="true"]:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+a{color:inherit}
+.skip{position:absolute;left:4%;top:-8rem;background:var(--bg);padding:.8rem;z-index:5}
+.skip:focus{top:.5rem}
+[hidden],html:not(.js) .ui,.js .fallback{display:none!important}
+.fallback{margin:1rem 0}
+[role="status"]{font-weight:600}
+body{font-family:Georgia,serif}
+header{margin-bottom:1.5rem;border-width:3px}
+[data-marca]{font-weight:400;font-size:1.9rem}
+h1{font-weight:400;font-size:clamp(3.3rem,7.8vw,7.4rem);line-height:1}
+h1 em{color:var(--accent);font-weight:400}
+.capa{align-items:flex-end}
+.capa p{max-width:29ch;font-size:1.12rem}
+#acervo{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:start;gap:clamp(1.25rem,3vw,3rem);margin-block:2.25rem}
+article:not(:nth-child(2)){margin-top:3rem}
+article svg{background:var(--paper);margin-bottom:1rem}
+article:nth-child(2) svg{border-radius:50% 50% 0 0}
+h2{font-weight:400;font-size:2rem;margin:.5rem 0}
+button{font-family:system-ui,sans-serif;font-size:.95rem;background:transparent}
+article button{margin-top:1rem;width:100%}
+aside{border-block:1px solid;padding:1.3rem 0}
+aside .row{justify-content:flex-start;gap:1.5rem}
+ol{padding-left:1.3rem;margin:1rem 0}
+#estado{font:600 1rem system-ui,sans-serif}
+#limpar{margin-left:auto}
+@media(max-width:650px){#acervo{grid-template-columns:1fr;gap:2.4rem}article:not(:nth-child(2)){margin-top:0}article svg{height:320px}#limpar{margin-left:0}}
+</style>
+</head>
+<body data-demo>
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>Sala Oito</strong><span class="tag">Cerâmica contemporânea</span></header>
+<main id="principal" tabindex="-1">
+<div class="capa row"><h1>Forma <em>e silêncio</em></h1><p>Das marcas do torno ao brilho do barro polido, três encontros com a matéria.</p></div>
+<p class="fallback">A visita segue a ordem das salas. Ative o JavaScript para selecionar paradas e calcular a duração.</p>
+<section id="acervo" aria-label="Obras da mostra"><article data-duracao="6">
+<svg viewBox="0 0 300 325" role="img" aria-label="Vaso de corpo largo com pé estreito e esmalte cor de cobre">
+<defs>
+<linearGradient id="esmalte0" x2="1" y2=".2"><stop stop-color="#642519"/><stop offset=".2" stop-color="#ffcfa4"/><stop offset=".55" stop-color="#be653c"/><stop offset="1" stop-color="#642519"/></linearGradient>
+<clipPath id="molde0"><path d="M101 43Q111 106 75 119Q4 168 107 271Q150 283 193 271Q296 168 225 119Q189 106 199 43Z"/></clipPath>
+</defs>
+<ellipse cx="159" cy="271" rx="131" ry="15" opacity=".14" fill="#14100b"/>
+<path d="M101 43Q111 106 75 119Q4 168 107 271Q150 283 193 271Q296 168 225 119Q189 106 199 43Z" fill="url(#esmalte0)"/>
+<g clip-path="url(#molde0)"><path d="M30 52Q150 69 270 52" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 59Q150 76 270 59" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 66Q150 83 270 66" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 73Q150 90 270 73" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 80Q150 97 270 80" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 87Q150 104 270 87" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 94Q150 111 270 94" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 101Q150 118 270 101" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 108Q150 125 270 108" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 115Q150 132 270 115" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 122Q150 139 270 122" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 129Q150 146 270 129" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 136Q150 153 270 136" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 143Q150 160 270 143" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 150Q150 167 270 150" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 157Q150 174 270 157" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 164Q150 181 270 164" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 171Q150 188 270 171" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 178Q150 195 270 178" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 185Q150 202 270 185" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 192Q150 209 270 192" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 199Q150 216 270 199" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 206Q150 223 270 206" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 213Q150 230 270 213" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 220Q150 237 270 220" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 227Q150 244 270 227" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 234Q150 251 270 234" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 241Q150 258 270 241" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 248Q150 265 270 248" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 255Q150 272 270 255" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 262Q150 279 270 262" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 269Q150 286 270 269" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 276Q150 293 270 276" fill="none" stroke="#fffefa" stroke-opacity=".16"/></g><ellipse cx="150" cy="43" rx="49" ry="8" fill="#331b11" stroke="#b48560" stroke-width="3"/></svg>
+<div class="tag row"><span data-sala>Sala 01</span><span>6 min</span></div>
+<h2>Vaso Maré</h2><p>Grés e óxido de ferro</p>
+<button class="ui" aria-pressed="false" aria-label="Incluir no percurso · Vaso Maré">Incluir no percurso</button>
+</article>
+<article data-duracao="4">
+<svg viewBox="0 0 300 325" role="img" aria-label="Duas colunas unidas por um arco de porcelana clara">
+<defs>
+<linearGradient id="esmalte1" x2="1" y2=".2"><stop stop-color="#827760"/><stop offset=".2" stop-color="#fff9df"/><stop offset=".55" stop-color="#dfd1ac"/><stop offset="1" stop-color="#827760"/></linearGradient>
+<clipPath id="molde1"><path d="M40 265V141C40 7 260 7 260 141V265L195 276V151C195 79 105 79 105 151V276Z"/></clipPath>
+</defs>
+<ellipse cx="159" cy="271" rx="131" ry="15" opacity=".14" fill="#14100b"/>
+<path d="M40 265V141C40 7 260 7 260 141V265L195 276V151C195 79 105 79 105 151V276Z" fill="url(#esmalte1)"/>
+<g clip-path="url(#molde1)"><path d="M30 52Q150 69 270 52" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 61Q150 78 270 61" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 70Q150 87 270 70" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 79Q150 96 270 79" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 88Q150 105 270 88" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 97Q150 114 270 97" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 106Q150 123 270 106" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 115Q150 132 270 115" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 124Q150 141 270 124" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 133Q150 150 270 133" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 142Q150 159 270 142" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 151Q150 168 270 151" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 160Q150 177 270 160" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 169Q150 186 270 169" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 178Q150 195 270 178" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 187Q150 204 270 187" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 196Q150 213 270 196" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 205Q150 222 270 205" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 214Q150 231 270 214" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 223Q150 240 270 223" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 232Q150 249 270 232" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 241Q150 258 270 241" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 250Q150 267 270 250" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 259Q150 276 270 259" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 268Q150 285 270 268" fill="none" stroke="#fffefa" stroke-opacity=".16"/></g></svg>
+<div class="tag row"><span data-sala>Sala 02</span><span>4 min</span></div>
+<h2>Arco</h2><p>Porcelana fosca</p>
+<button class="ui" aria-pressed="false" aria-label="Incluir no percurso · Arco">Incluir no percurso</button>
+</article>
+<article data-duracao="8">
+<svg viewBox="0 0 300 325" role="img" aria-label="Três volumes escuros sobrepostos em torno de uma abertura estreita">
+<defs>
+<linearGradient id="esmalte2" x2="1" y2=".2"><stop stop-color="#191b19"/><stop offset=".2" stop-color="#75776d"/><stop offset=".55" stop-color="#43443e"/><stop offset="1" stop-color="#191b19"/></linearGradient>
+<clipPath id="molde2"><path d="M114 43Q82 59 82 92T113 126Q45 141 72 187L109 198Q8 235 99 269Q145 281 201 269Q292 235 191 198L228 187Q255 141 187 126Q217 125 218 92T186 43Z"/></clipPath>
+</defs>
+<ellipse cx="159" cy="271" rx="131" ry="15" opacity=".14" fill="#14100b"/>
+<path d="M114 43Q82 59 82 92T113 126Q45 141 72 187L109 198Q8 235 99 269Q145 281 201 269Q292 235 191 198L228 187Q255 141 187 126Q217 125 218 92T186 43Z" fill="url(#esmalte2)"/>
+<g clip-path="url(#molde2)"><path d="M30 52Q150 69 270 52" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 63Q150 80 270 63" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 74Q150 91 270 74" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 85Q150 102 270 85" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 96Q150 113 270 96" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 107Q150 124 270 107" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 118Q150 135 270 118" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 129Q150 146 270 129" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 140Q150 157 270 140" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 151Q150 168 270 151" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 162Q150 179 270 162" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 173Q150 190 270 173" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 184Q150 201 270 184" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 195Q150 212 270 195" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 206Q150 223 270 206" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 217Q150 234 270 217" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 228Q150 245 270 228" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 239Q150 256 270 239" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 250Q150 267 270 250" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 261Q150 278 270 261" fill="none" stroke="#fffefa" stroke-opacity=".16"/><path d="M30 272Q150 289 270 272" fill="none" stroke="#fffefa" stroke-opacity=".16"/></g><ellipse cx="150" cy="43" rx="36" ry="8" fill="#331b11" stroke="#b48560" stroke-width="3"/></svg>
+<div class="tag row"><span data-sala>Sala 03</span><span>8 min</span></div>
+<h2>Colo</h2><p>Barro preto polido</p>
+<button class="ui" aria-pressed="false" aria-label="Incluir no percurso · Colo">Incluir no percurso</button>
+</article>
+</section>
+<aside class="ui">
+<div class="row"><h2>Meu percurso</h2><p role="status" id="estado">Escolha uma obra para começar.</p><button id="limpar" disabled>Limpar percurso</button></div>
+<ol id="lista" hidden></ol>
+<small>A estimativa considera apenas o tempo diante de cada obra e exclui os deslocamentos.</small>
+</aside>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const obras = all('#acervo article');
+function atualizar() {
+  const lista = $('#lista');
+  lista.replaceChildren();
+  let minutos = 0;
+  for (const obra of obras) {
+    const botao = obra.querySelector('button');
+    const incluida = botao.getAttribute('aria-pressed') === 'true';
+    const nome = obra.querySelector('h2').textContent;
+    botao.textContent = incluida ? '✓ Retirar do percurso' : 'Incluir no percurso';
+    botao.setAttribute('aria-label',(incluida ? 'Retirar do percurso · ' : 'Incluir no percurso · ') + nome);
+    if (!incluida) continue;
+    const parada = document.createElement('li');
+    parada.textContent = obra.querySelector('[data-sala]').textContent + ' · ' + nome + ' · ' + obra.dataset.duracao + ' min';
+    lista.append(parada);
+    minutos += Number(obra.dataset.duracao);
+  }
+  const n = lista.children.length;
+  lista.hidden = !n;
+  $('#limpar').disabled = !n;
+  $('#estado').textContent = n ? n + (n===1?' parada · ':' paradas · ') + minutos + ' min' : 'Escolha uma obra para começar.';
+}
+all('#acervo button').forEach(botao => {
+  botao.onclick = () => {
+    botao.setAttribute('aria-pressed',String(botao.getAttribute('aria-pressed') !== 'true'));
+    atualizar();
+  };
+});
+$('#limpar').onclick = () => {
+  all('#acervo button').forEach(botao => botao.setAttribute('aria-pressed','false'));
+  atualizar();
+  $('#acervo button').focus();
+};
+atualizar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

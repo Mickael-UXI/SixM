@@ -1,0 +1,567 @@
+{
+  "comentario": "Fonte única dos modelos: nomes, usos, cores e marcas de exemplo. SKILL.md, galeria, prancha de prévias e verificador leem daqui.",
+  "telefoneDeExemplo": "5500000000000",
+  "modelos": {
+    "noite": {
+      "publico": "serviço digital, agência, algo que precisa impressionar",
+      "visual": "Céu noturno, palavra em destaque e camadas em 3D",
+      "acao": "Pedir orçamento",
+      "marca": "Aurora",
+      "exemplo": [
+        "Estúdio Aurora",
+        "contato@example.com"
+      ],
+      "botao": "main .btn-launch",
+      "escuro": true,
+      "atributo": "data-palette",
+      "cores": {
+        "violet": "Violeta",
+        "ocean": "Oceano",
+        "aurora": "Aurora boreal",
+        "sunset": "Pôr do sol",
+        "rose": "Rosa",
+        "ruby": "Rubi",
+        "emerald": "Esmeralda",
+        "lagoon": "Lagoa",
+        "amber": "Âmbar",
+        "gold": "Noite dourada",
+        "graphite": "Grafite",
+        "neon": "Neon"
+      },
+      "padrao": "violet"
+    },
+    "prancheta": {
+      "publico": "arquitetura, obra, escritório com projetos",
+      "visual": "Papel, traço azul e volumes desenhados em isometria",
+      "acao": "Falar do projeto",
+      "marca": "Prumo",
+      "exemplo": [
+        "Estúdio Prumo",
+        "Casa da Ladeira",
+        "Mercado do Largo",
+        "Biblioteca do Bairro",
+        "Casa Pátio",
+        "Oficina das Docas"
+      ],
+      "botao": ".contact a",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Azul de projeto",
+        "terra": "Terra",
+        "mata": "Mata"
+      },
+      "padrao": ""
+    },
+    "palco": {
+      "publico": "um produto em destaque, lançamento",
+      "visual": "Produto que se abre em peças durante a rolagem",
+      "acao": "Fazer pedido",
+      "marca": "Orbe",
+      "exemplo": [
+        "Orbe Um"
+      ],
+      "botao": ".pill",
+      "atributo": null,
+      "cores": {},
+      "coresDoProduto": [
+        "Maré",
+        "Areia",
+        "Brasa",
+        "Grafite"
+      ],
+      "padrao": ""
+    },
+    "botica": {
+      "publico": "loja de poucos produtos, com sacola",
+      "visual": "Bancada de pedra, frascos desenhados e letra serifada",
+      "acao": "Colocar na sacola",
+      "marca": "Casa Alecrim",
+      "exemplo": [
+        "Casa Alecrim"
+      ],
+      "botao": ".button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Sálvia",
+        "argila": "Argila",
+        "azul": "Azul de louça"
+      },
+      "padrao": ""
+    },
+    "grito": {
+      "publico": "lanchonete, açaí, pizzaria, comida de rua",
+      "visual": "Amarelo, roxo e letras enormes, com o copo que enche",
+      "acao": "Montar o meu",
+      "marca": "Roxo",
+      "exemplo": [],
+      "botao": ".button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Açaí",
+        "morango": "Morango",
+        "limao": "Limão"
+      },
+      "padrao": ""
+    },
+    "painel": {
+      "publico": "sistema, aplicativo, assinatura",
+      "visual": "Quadro de pedidos funcionando na própria página",
+      "acao": "Pedir acesso",
+      "marca": "Balcão",
+      "exemplo": [],
+      "botao": ".button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Verde",
+        "indigo": "Índigo",
+        "grafite": "Grafite escuro"
+      },
+      "padrao": ""
+    },
+    "cadeira": {
+      "publico": "barbearia, salão, clínica, hora marcada",
+      "visual": "Letreiro de rua, poste de barbeiro e agenda aberta",
+      "acao": "Solicitar horário",
+      "marca": "Navalha",
+      "exemplo": [],
+      "botao": ".button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Letreiro",
+        "couro": "Couro",
+        "mata": "Mata"
+      },
+      "padrao": ""
+    },
+    "fluxo": {
+      "publico": "automação, integração, ferramenta técnica",
+      "visual": "Bancada escura com diagrama, ramos e histórico",
+      "acao": "Executar",
+      "marca": "Desvio",
+      "exemplo": [],
+      "botao": ".action",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Grafite e lima",
+        "papel": "Papel",
+        "ardosia": "Ardósia"
+      },
+      "padrao": ""
+    },
+    "ensaio": {
+      "publico": "fotografia, design, ateliê, artista",
+      "visual": "Cinza de estúdio, capa assimétrica e obras grandes",
+      "acao": "Ver as obras",
+      "marca": "Contraluz",
+      "exemplo": [
+        "Contato 14",
+        "composições originais do modelo"
+      ],
+      "botao": "main .link",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Cinza médio",
+        "camara": "Câmara escura",
+        "neblina": "Neblina"
+      },
+      "padrao": ""
+    },
+    "programa": {
+      "publico": "festival, congresso, agenda cultural",
+      "visual": "Cartaz com as datas gigantes e grade por local",
+      "acao": "Ver a programação",
+      "marca": "Vazante",
+      "exemplo": [
+        "festival fictício do modelo",
+        "Batucada de abertura",
+        "Fanfarra do Mangue",
+        "Baile do Galpão",
+        "Trio Correnteza",
+        "Cortejo de despedida"
+      ],
+      "botao": ".act:not(.quiet)",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Cartaz",
+        "mangue": "Mangue",
+        "nevoa": "Névoa"
+      },
+      "padrao": ""
+    },
+    "morada": {
+      "publico": "imobiliárias e lançamentos",
+      "visual": "Fachadas ilustradas e comparação lado a lado",
+      "acao": "Compara dois imóveis",
+      "marca": "Morada Sul",
+      "exemplo": [
+        "Morada Sul",
+        "Casa Ipê",
+        "Projeto fictício para demonstração"
+      ],
+      "botao": "#list article button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Linho",
+        "barro": "Barro",
+        "ardosia": "Ardósia"
+      },
+      "padrao": "",
+      "estilo": "style.css"
+    },
+    "rota": {
+      "publico": "turismo e trilhas",
+      "visual": "Mapa com pontos ligados à lista de trechos",
+      "acao": "Monta um percurso",
+      "marca": "Rumo Alto",
+      "exemplo": [
+        "Rumo Alto",
+        "Bosque do vento",
+        "Projeto fictício para demonstração"
+      ],
+      "botao": "[data-length] button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Floresta",
+        "neblina": "Neblina",
+        "cobre": "Cobre"
+      },
+      "padrao": "",
+      "estilo": "style.css"
+    },
+    "aula": {
+      "publico": "educação e treinamento",
+      "visual": "Formas geométricas e caderno de exercícios",
+      "acao": "Resolve exercícios e revê respostas",
+      "marca": "Ponto Linha",
+      "exemplo": [
+        "Ponto Linha",
+        "Aprender a olhar.",
+        "Projeto fictício para demonstração"
+      ],
+      "botao": "#next",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Caderno",
+        "menta": "Menta",
+        "ameixa": "Ameixa"
+      },
+      "padrao": "",
+      "estilo": "style.css"
+    },
+    "caderno": {
+      "publico": "revistas e publicações",
+      "visual": "Manchete editorial com gravuras",
+      "acao": "Pesquisa e lê artigos",
+      "marca": "Entrelinhas",
+      "exemplo": [
+        "Entrelinhas",
+        "A sombra que muda a rua",
+        "Projeto fictício para demonstração"
+      ],
+      "botao": "#clear",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Marfim",
+        "tinta": "Tinta",
+        "folha": "Folha"
+      },
+      "padrao": "",
+      "estilo": "style.css"
+    },
+    "oficio": {
+      "publico": "gráficas e serviços por unidade",
+      "visual": "Cartazes sobrepostos e ficha de orçamento",
+      "acao": "Calcula e revisa um orçamento",
+      "marca": "Oficina Oito",
+      "exemplo": [
+        "Oficina Oito",
+        "Seu cartaz",
+        "Projeto fictício para demonstração"
+      ],
+      "botao": "[type=\"submit\"]",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Laranja",
+        "gelo": "Gelo",
+        "lima": "Lima"
+      },
+      "padrao": "",
+      "estilo": "style.css"
+    },
+    "sessao": {
+      "publico": "cinemas e teatros",
+      "visual": "Pôster e mapa de assentos",
+      "acao": "Escolhe sessão e lugares",
+      "marca": "Cine Órbita",
+      "exemplo": [
+        "Cine Órbita",
+        "Depois da lua",
+        "Projeto fictício para demonstração"
+      ],
+      "botao": ".sessions button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Órbita",
+        "azul": "Azul",
+        "veludo": "Veludo"
+      },
+      "padrao": "",
+      "estilo": "style.css"
+    },
+    "atelier": {
+      "publico": "marcenaria e móveis sob medida",
+      "visual": "Vista em perspectiva com veios de madeira e régua de largura",
+      "acao": "Calcular a estante",
+      "marca": "Vão Móveis",
+      "exemplo": [
+        "Estante Dobra"
+      ],
+      "botao": "#calcular",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Freijó",
+        "oliva": "Oliva",
+        "lapis": "Lápis",
+        "noite": "Noite"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "vinco": {
+      "publico": "coleções de moda e catálogos de roupas",
+      "visual": "Dupla de páginas com gravuras de roupas sobre fundos de cor",
+      "acao": "Montar uma combinação",
+      "marca": "Vinco",
+      "exemplo": [
+        "Coleção Intervalo"
+      ],
+      "botao": "#salvar",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Carmim",
+        "lavanda": "Lavanda",
+        "bosque": "Bosque",
+        "editorial": "Editorial"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "radio": {
+      "publico": "rádios comunitárias, podcasts e grades culturais",
+      "visual": "Mostrador analógico, ondas e faixas com marcações de horário",
+      "acao": "Montar uma grade pessoal",
+      "marca": "Rádio Curva",
+      "exemplo": [
+        "Margem sonora"
+      ],
+      "botao": "#programas button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Fósforo",
+        "cobalto": "Cobalto",
+        "amora": "Amora"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "horta": {
+      "publico": "cestas de produtores, feiras e cooperativas",
+      "visual": "Ilustrações botânicas, etiquetas por unidade e lista de compras",
+      "acao": "Somar a cesta",
+      "marca": "Quintal Vivo",
+      "exemplo": [
+        "Tomate italiano"
+      ],
+      "botao": "#banca button[data-somar]",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Folha",
+        "figo": "Figo",
+        "caju": "Caju"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "peca": {
+      "publico": "exposições, galerias de arte e museus",
+      "visual": "Esculturas de cerâmica, legendas de acervo e percurso numerado",
+      "acao": "Planejar uma visita",
+      "marca": "Sala Oito",
+      "exemplo": [
+        "Vaso Maré"
+      ],
+      "botao": "#acervo button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Terracota",
+        "basalto": "Basalto",
+        "oceano": "Oceano"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "foco": {
+      "publico": "estúdios de fotografia e direção de arte",
+      "visual": "Mesa de luz com duas iluminações da mesma natureza-morta",
+      "acao": "Comparar a iluminação",
+      "marca": "Foco Norte",
+      "exemplo": [
+        "Ensaio Limiar"
+      ],
+      "botao": "#centro",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Prata",
+        "safira": "Safira",
+        "bronze": "Bronze"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "trama": {
+      "publico": "coworkings, salas de reunião e espaços compartilhados",
+      "visual": "Planta de escritório com mobiliário desenhado e seletor por capacidade",
+      "acao": "Encontrar uma sala",
+      "marca": "Trama Espaços",
+      "exemplo": [
+        "Sala Manga"
+      ],
+      "botao": "#salas button",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Planta",
+        "granito": "Granito",
+        "salvia": "Sálvia"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "nuvem": {
+      "publico": "Times de infraestrutura e produtos em nuvem",
+      "visual": "Console escuro com servidores em perspectiva e recibo de custos",
+      "acao": "Estimar o gasto mensal por servidor, armazenamento e tráfego",
+      "marca": "Alta Camada",
+      "exemplo": [
+        "Quanto custam três servidores por 200 horas e 150 GB de disco? Quero ver cada parcela."
+      ],
+      "botao": "#salvar",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Aurora",
+        "bruma": "Bruma",
+        "brasa": "Brasa",
+        "lago": "Lago"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "farol": {
+      "publico": "Suporte e operações de serviços digitais",
+      "visual": "Boletim com farol vetorial, indicadores de serviço e histórico expansível",
+      "acao": "Pesquisar e filtrar ocorrências por situação e ler atualizações",
+      "marca": "Sinal Norte",
+      "exemplo": [
+        "Mostre o que está afetando os pagamentos e deixe consultar a última atualização de cada incidente."
+      ],
+      "botao": "#abertos",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Maré",
+        "luar": "Luar",
+        "cobalto": "Cobalto"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "cofre": {
+      "publico": "Estúdios e equipes de empréstimo de equipamentos",
+      "visual": "Ficha de almoxarifado com etiquetas técnicas e extrato de movimentações",
+      "acao": "Registrar saídas e devoluções com limites e desfazer a última operação",
+      "marca": "Acervo 12",
+      "exemplo": [
+        "Preciso controlar a retirada de câmeras e a devolução de tripés sem deixar o saldo negativo."
+      ],
+      "botao": "#retirar",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Oficina",
+        "forja": "Forja",
+        "frio": "Frio"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "trilho": {
+      "publico": "Viagens regionais e consulta de transporte ferroviário",
+      "visual": "Cartaz ferroviário com paisagem vetorial e bilhetes de horários",
+      "acao": "Comparar viagens por horário, duração ou tarifa e inverter o trajeto",
+      "marca": "Via Serra",
+      "exemplo": [
+        "Compare os trens da serra para o litoral depois das nove e destaque a menor tarifa."
+      ],
+      "botao": "#inverter",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Veraneio",
+        "bosque": "Bosque",
+        "uva": "Uva"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "turno": {
+      "publico": "Coordenação de pequenas equipes e escalas de atendimento",
+      "visual": "Agenda semanal em papel com grade de turnos, carimbo e contagem de horas",
+      "acao": "Distribuir pessoas por turno, evitar conflitos e identificar vagas",
+      "marca": "Ponto e Hora",
+      "exemplo": [
+        "Monte uma escala de segunda a sexta em dois turnos e mostre quantas horas cada pessoa assumiu."
+      ],
+      "botao": "#vagas",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Goiaba",
+        "oceano": "Oceano",
+        "terra": "Terra"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "prisma": {
+      "publico": "Designers e pessoas que criam interfaces",
+      "visual": "Bancada de cores com amostras tipográficas e razão de contraste",
+      "acao": "Construir uma paleta, medir contraste entre fundo e texto e obter variáveis CSS",
+      "marca": "Oficina Prisma",
+      "exemplo": [
+        "Quero testar se um texto azul sobre creme atende ao contraste AA e levar as três cores para o CSS."
+      ],
+      "botao": "#inverter",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Giz",
+        "musgo": "Musgo",
+        "ameixa": "Ameixa"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    },
+    "circuito": {
+      "publico": "Lojas de informática e oficinas de montagem",
+      "visual": "Estação de montagem com gabinete vetorial e resumo de peças",
+      "acao": "Combinar peças, calcular o custo e conferir soquete e potência",
+      "marca": "Bloco PC",
+      "exemplo": [
+        "Monte um PC com placa de vídeo e avise se a fonte ou o soquete da placa-mãe forem incompatíveis."
+      ],
+      "botao": "#ajustar",
+      "atributo": "data-cores",
+      "cores": {
+        "": "Pulso",
+        "neve": "Neve",
+        "eclipse": "Eclipse"
+      },
+      "padrao": "",
+      "estilo": "index.html"
+    }
+  }
+}

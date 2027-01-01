@@ -1,0 +1,27 @@
+{
+  "caso": "D4",
+  "modo": "padrao",
+  "acesso": "local",
+  "entrada": "Atualize a mensalidade em Portugal em 02/07/2026, data simulada.",
+  "esperado_resultado": [
+    0,
+    false,
+    true
+  ],
+  "observado_resultado": [
+    0,
+    false,
+    true
+  ],
+  "estado_teste": "passou",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "dados/D4.json",
+    "resultado/D4.html",
+    "resultado/D4.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "A vigência de € 20 acabou em 30/06. A tabela de R$ 20 se aplica ao Brasil. Mantive a estrutura sem preço.",
+  "limite": "Solicitar a tabela portuguesa em euros vigente em 02/07/2026."
+}

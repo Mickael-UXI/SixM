@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="fluxo" data-whatsapp="5500000000000" data-moeda="BRL" data-fuso="America/Sao_Paulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desvio | Automação de decisões do dia a dia</title>
+<meta name="description" content="Desenhe a regra, teste com um pedido de exemplo e veja por qual caminho ele segue.">
+<meta property="og:title" content="Desvio, automação que dá para ver">
+<meta property="og:description" content="Desenhe a regra, teste com um pedido de exemplo e veja por qual caminho ele segue.">
+<meta name="theme-color" content="#1b1f23">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Plex"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+:root { --bg: #1b1f23; --canvas: #15181b; --surface: #262b30; --line: #434b53; --edge: #7f8b95; --ink: #f0f3f4; --mute: #abb5bc; --accent: #c4f042; --on-accent: #161a08; --yes: #c4f042; --no: #3fd0c4; --bad: #ff8b7a; --focus: #ffffff; }
+/* Color sets: pick one with <html data-cores="name">. */
+[data-cores="papel"] { --bg: #eef1f2; --canvas: #ffffff; --surface: #f4f7f7; --line: #c3ccd0; --edge: #6c7980; --ink: #14191c; --mute: #4c585e; --accent: #0b5e58; --on-accent: #ffffff; --yes: #4a6a00; --no: #0b6f68; --bad: #b3261e; --focus: #14191c; }
+[data-cores="ardosia"] { --bg: #2a2d38; --canvas: #22242e; --surface: #363a47; --line: #555b6c; --edge: #9299ab; --ink: #f2f2f6; --mute: #b9bdcb; --accent: #f0c987; --on-accent: #241a08; --yes: #f0c987; --no: #a9c4f5; --bad: #ff9c92; --focus: #ffffff; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.5 "Plex", sans-serif; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.edge { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2rem; min-height: 64px; }
+header a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+header .mark { gap: .6rem; margin-right: auto; font-weight: 600; font-size: 1.2rem; }
+header .mark svg { width: 28px; height: 28px; flex: none; }
+header nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; color: var(--mute); }
+.action { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.4rem; border: 0; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; text-align: center; }
+.action.quiet { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+.action[aria-disabled="true"] { opacity: .6; cursor: default; }
+.lede { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); gap: 1rem 3rem; align-items: end; padding-block: clamp(1.25rem, 3vw, 2.25rem); }
+.lede h1 { max-width: 24ch; font-weight: 600; font-size: clamp(1.9rem, 3.9vw, 3.4rem); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+/* The words that follow the rule on the canvas. */
+.lede h1 [data-regra] { box-shadow: inset 0 -.12em 0 var(--accent); }
+.lede p { color: var(--mute); }
+
+/* ---------- workbench ---------- */
+.bench { border-block: 1px solid var(--line); background: var(--canvas); }
+.test { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1.25rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.field { display: grid; gap: .25rem; }
+.field label { color: var(--mute); }
+.field input, .field select { width: 100%; min-height: 48px; padding: 0 .9rem; border: 1px solid var(--edge); border-radius: 6px; background: var(--surface); }
+.field input[aria-invalid="true"] { border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad); }
+.wrong { flex: 1 0 100%; color: var(--bad); }
+.test .field { width: 11rem; }
+.check { min-height: 48px; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); }
+.test .push { margin-left: auto; display: flex; flex-wrap: wrap; gap: .5rem; }
+.space { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 21rem; }
+.canvas { position: relative; padding-block: clamp(1.5rem, 4vw, 3rem); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 24px 24px; }
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wire { fill: none; stroke: var(--edge); stroke-width: 2; }
+.wire.yes { stroke: var(--yes); }
+.wire.no { stroke: var(--no); }
+.wire.taken { stroke-width: 5; }
+/* Once a run starts, the ways it did not take step back. */
+.wires:has(.taken) .wire:not(.taken) { opacity: .4; }
+.wires .dot { fill: var(--ink); opacity: 0; }
+.steps { position: relative; list-style: none; display: grid; gap: 1.25rem; }
+.step { position: relative; min-width: 0; }
+.step.yes, .step.no { margin-left: clamp(1rem, 6vw, 2.5rem); }
+.tag { display: inline-block; margin-bottom: .35rem; padding: 0 .6rem; border-radius: 4px; font-weight: 600; color: var(--canvas); }
+.yes > .tag { background: var(--yes); }
+.no > .tag { background: var(--no); }
+.node { width: 100%; display: grid; gap: .1rem; padding: .9rem 1rem; border: 1px solid var(--edge); border-radius: 8px; background: var(--surface); text-align: left; transition: border-color .2s, box-shadow .2s; }
+.node strong { font-size: 1.1rem; line-height: 1.25; overflow-wrap: anywhere; }
+.node span { color: var(--mute); overflow-wrap: anywhere; }
+.node .state { color: var(--ink); font-weight: 600; }
+.node .state:empty { display: none; }
+.rule > .node { border-radius: 8px 28px 28px 8px; padding-right: 1.75rem; }
+.step.on > .node { box-shadow: 0 0 0 2px var(--focus); border-color: transparent; }
+.step.running > .node, .step.done > .node { border-color: var(--accent); }
+.step.failed > .node { border-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+.step.failed .state { color: var(--bad); }
+.step.skipped > .node { border-style: dashed; background: none; }
+.step.skipped .state { color: var(--mute); font-weight: 400; }
+.panel { padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 1.75rem) clamp(1.25rem, 2vw, 1.75rem); border-left: 1px solid var(--line); background: var(--bg); }
+.panel h2 { font-size: 1.25rem; line-height: 1.25; }
+.panel p { margin-top: .35rem; color: var(--mute); }
+.panel .settings { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.steps .panel h2 { display: none; }
+.steps .panel { margin-top: .5rem; border: 1px solid var(--line); border-radius: 8px; }
+.outcome { padding-block: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; min-height: 5rem; }
+.outcome p { flex: 1 1 18rem; font-size: 1.1rem; }
+/* A failure is the one message that offers a second try. */
+.outcome:has(#retry:not([hidden])) p { color: var(--bad); font-weight: 600; }
+.past { padding-block: 1rem 1.5rem; border-top: 1px solid var(--line); }
+.past h2 { font-size: 1rem; }
+.past ol { list-style: none; margin-top: .5rem; }
+.past li { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; padding: .5rem 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.past li span { color: var(--mute); }
+.past .none { border: 0; color: var(--mute); }
+
+html:not(.js) .space { grid-template-columns: minmax(0, 44rem); }
+
+/* ---------- below the bench ---------- */
+.rules { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.big { font-weight: 600; font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -.025em; max-width: 22ch; text-wrap: balance; }
+.rules table { width: 100%; margin-top: 2rem; border-collapse: collapse; }
+.rules th, .rules td { padding: 1rem 1.5rem 1rem 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.rules thead th { border: 0; padding-block: 0 .5rem; color: var(--mute); }
+.rules tbody th { font-weight: 600; font-size: 1.15rem; }
+.rules td:nth-child(2) { color: var(--yes); }
+.rules td:nth-child(3) { color: var(--no); }
+.start { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2rem 1.5rem; padding-block: 0 clamp(3.5rem, 8vw, 6.5rem); }
+.start .big { grid-column: 1 / 6; }
+.start ol { grid-column: 7 / -1; list-style: none; counter-reset: step; }
+.start li { counter-increment: step; display: grid; grid-template-columns: 2.5rem 1fr; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.start li::before { content: counter(step); font-weight: 600; color: var(--accent); }
+.talk { padding-block: clamp(3rem, 7vw, 5.5rem); background: var(--accent); color: var(--on-accent); }
+.talk p { margin-block: .75rem 1.75rem; max-width: 34rem; font-size: 1.15rem; }
+.talk .action { background: var(--on-accent); color: var(--accent); }
+.talk :focus-visible { outline-color: var(--on-accent); }
+footer { padding-block: 1.75rem; color: var(--mute); }
+
+/* Wide canvas: the steps leave the list and the wires are drawn between them. */
+@media (min-width: 1000px) {
+  .js .canvas { min-height: 26rem; display: grid; align-items: center; }
+  .js .steps { grid-template-columns: repeat(var(--colunas, 4), minmax(9.5rem, 1fr)); gap: 3.5rem clamp(3rem, 5vw, 6rem); align-items: center; }
+  .js .step { grid-column: var(--coluna); grid-row: var(--linha); }
+  .js .step.yes, .js .step.no { margin-left: 0; }
+  .js .tag { position: absolute; bottom: 100%; left: 0; }
+}
+@media (max-width: 999.98px) {
+  .wires { display: none; }
+  .space { grid-template-columns: minmax(0, 1fr); }
+  .lede { grid-template-columns: minmax(0, 1fr); }
+  /* The path reads from top to bottom. The two answers hang from one line: they are alternatives, not a sequence. */
+  .steps { gap: 0; }
+  .step:not(:last-child) { padding-bottom: 1.5rem; }
+  .step:not(.yes, .no, :last-child)::after { content: ""; position: absolute; left: .75rem; bottom: 0; width: 2px; height: 1.5rem; background: var(--edge); }
+  .step:is(.yes, .no)::before { --side: var(--yes); --indent: calc(clamp(1rem, 6vw, 2.5rem) - .75rem); content: ""; position: absolute; top: 0; bottom: 0; left: calc(-1 * var(--indent)); width: var(--indent); border-left: 2px solid var(--edge); background: linear-gradient(var(--side), var(--side)) 0 3.4rem / 100% 2px no-repeat; }
+  .step.no::before { --side: var(--no); }
+  .start .big, .start ol { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  header { padding-top: .5rem; }
+  header .action { order: 2; }
+  header nav { order: 3; width: 100%; justify-content: space-between; }
+  .test .field { width: 100%; }
+  .test .push { width: 100%; margin: 0; }
+  .test .push .action { flex: 1 1 auto; }
+  .rules table, .rules tbody, .rules tr, .rules th, .rules td { display: block; }
+  .rules thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rules tr { padding-block: 1rem; border-top: 1px solid var(--line); }
+  .rules tbody th, .rules td { border: 0; padding: .15rem 0; }
+  .rules td::before { content: attr(data-rotulo) ": "; font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .node { transition: none; }
+}
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#teste">Ir para o teste da regra</a>
+<header class="edge">
+  <a class="mark" href="#inicio" data-marca><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h8c6 0 5-9 12-9h6" fill="none" stroke="var(--yes)" stroke-width="4" stroke-linecap="round"/><path d="M11 16c6 0 5 9 12 9h6" fill="none" stroke="var(--no)" stroke-width="4" stroke-linecap="round"/></svg>Desvio</a>
+  <nav aria-label="Principal"><a href="#regras">Regras prontas</a><a href="#comeco">Como começa</a></nav>
+  <a class="action" href="#contato">Contato</a>
+</header>
+
+<main id="inicio">
+  <section class="lede edge">
+    <h1>Pedido <span data-regra>a partir de R$ 100</span> vai para a gerência.</h1>
+    <p>O Desvio liga os sistemas da empresa e aplica as regras que a sua equipe de operações escreve. <span class="com-js">Mude o limite, execute um pedido de teste e veja o caminho.</span><span class="sem-js">Este é o caminho que cada pedido faz.</span></p>
+  </section>
+
+  <section class="bench" id="teste" data-monta aria-label="Demonstração do fluxo">
+    <form class="test edge com-js" id="test" novalidate>
+      <div class="field">
+        <label for="value">Valor do pedido de teste</label>
+        <input id="value" inputmode="decimal" autocomplete="off" value="100" aria-describedby="value-error">
+      </div>
+      <label class="check"><input type="checkbox" id="fail">Simular falha no envio</label>
+      <div class="push">
+        <button type="button" class="action quiet" id="restart">Reiniciar</button>
+        <button type="submit" class="action" id="run">Executar</button>
+      </div>
+      <p class="wrong" id="value-error" role="alert" hidden></p>
+    </form>
+
+    <div class="space">
+      <div class="canvas edge" id="canvas">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <!-- O desenho sai desta lista. data-passo é o nome do passo e data-proximo diz para onde ele vai.
+             Na condição: data-operador (maior-igual, maior, menor, menor-igual, igual), data-limite em centavos, data-sim e data-nao.
+             data-coluna e data-linha posicionam o passo na tela larga; no celular vale a ordem da lista.
+             data-falha marca o passo que quebra quando a pessoa pede para simular uma falha. -->
+        <ol class="steps" id="steps">
+          <li class="step" data-passo="entrada" data-proximo="regra" data-coluna="1" data-linha="1 / 3">
+            <div class="node"><strong data-nome>Chega um pedido</strong><span data-resumo>Pelo site ou pelo balcão</span></div>
+            <p class="sem-js" data-explica>O valor do pedido entra aqui e segue para a condição.</p>
+          </li>
+          <li class="step rule" data-passo="regra" data-operador="maior-igual" data-limite="10000" data-sim="gerencia" data-nao="direto" data-coluna="2" data-linha="1 / 3">
+            <div class="node"><strong data-nome>Confere o valor</strong><span data-resumo>Valor ≥ R$ 100</span></div>
+            <p class="sem-js" data-explica>Compara o pedido com o limite e escolhe um dos dois caminhos.</p>
+          </li>
+          <li class="step yes" data-passo="gerencia" data-proximo="registro" data-falha data-coluna="3" data-linha="1">
+            <span class="tag">Sim</span>
+            <div class="node"><strong data-nome>Gerência aprova</strong><span data-resumo>Aviso com o resumo do pedido</span></div>
+            <p class="sem-js" data-explica>Quem gerencia recebe o resumo e responde com um toque.</p>
+          </li>
+          <li class="step no" data-passo="direto" data-proximo="registro" data-falha data-coluna="3" data-linha="2">
+            <span class="tag">Não</span>
+            <div class="node"><strong data-nome>Segue direto</strong><span data-resumo>Confirmação para o cliente</span></div>
+            <p class="sem-js" data-explica>O cliente recebe a confirmação sem esperar ninguém.</p>
+          </li>
+          <li class="step" data-passo="registro" data-coluna="4" data-linha="1 / 3">
+            <div class="node"><strong data-nome>Entra na planilha</strong><span data-resumo>Data, valor e caminho</span></div>
+            <p class="sem-js" data-explica>Todo pedido termina registrado, qualquer que seja o caminho.</p>
+          </li>
+        </ol>
+      </div>
+      <aside class="panel com-js" id="panel" aria-labelledby="panel-title">
+        <h2 id="panel-title"></h2>
+        <p id="panel-text"></p>
+        <div class="settings" id="settings">
+          <div class="field"><label for="operator">Seguir por “Sim” quando o valor for</label>
+            <select id="operator"><option value="maior-igual">maior ou igual a</option><option value="maior">maior que</option><option value="menor-igual">menor ou igual a</option><option value="menor">menor que</option><option value="igual">igual a</option></select></div>
+          <div class="field"><label for="limit">Limite</label><input id="limit" inputmode="decimal" autocomplete="off" aria-describedby="limit-error"><p class="wrong" id="limit-error" role="alert" hidden></p></div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="outcome edge com-js"><p id="outcome" role="status">Demonstração no seu navegador, com dados de exemplo. Nada é enviado.</p><button type="button" class="action" id="retry" hidden>Tentar de novo deste passo</button></div>
+    <div class="past edge com-js">
+      <h2>Execuções</h2>
+      <ol id="past"></ol>
+    </div>
+  </section>
+
+  <section class="rules edge" id="regras">
+    <h2 class="big">Decisões que alguém toma na mão todo dia</h2>
+    <table>
+      <thead><tr><th scope="col">Quando</th><th scope="col">Se sim</th><th scope="col">Se não</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Boleto vencido há 3 dias?</th><td data-rotulo="Se sim">Lembrete com a segunda via</td><td data-rotulo="Se não">Espera até amanhã</td></tr>
+        <tr><th scope="row">Estoque abaixo de 5?</th><td data-rotulo="Se sim">Pedido pronto para o fornecedor</td><td data-rotulo="Se não">Só atualiza a contagem</td></tr>
+        <tr><th scope="row">Mensagem fora do horário?</th><td data-rotulo="Se sim">Resposta com o horário de abertura</td><td data-rotulo="Se não">Vai para quem está atendendo</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="start edge" id="comeco">
+    <h2 class="big">Uma regra no ar antes da segunda</h2>
+    <ol>
+      <li>Você conta uma decisão que se repete e quem cuida dela hoje.</li>
+      <li>Desenhamos o caminho e testamos com pedidos antigos, sem mexer no que já funciona.</li>
+      <li>A regra entra no ar com histórico: dá para ver cada passo e corrigir quando algo falha.</li>
+    </ol>
+  </section>
+
+  <section class="talk edge" id="contato">
+    <h2 class="big">Qual decisão você repete todo dia?</h2>
+    <p>Mande a sua regra em uma frase. A resposta vem com o desenho do caminho.</p>
+    <a class="action" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20automatizar%20uma%20decis%C3%A3o%20do%20meu%20neg%C3%B3cio.">Mandar pelo WhatsApp</a>
+  </section>
+</main>
+<footer class="edge">Desvio, automação de pequenas decisões.</footer>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { make, money, reduced, onMotionChange } = SixM;
+  const find = (selector) => document.querySelector(selector);
+  const short = (cents) => money(cents, { short: true });
+  const STEP_MS = 620;
+  const KEEP_RUNS = 6;
+  const LARGEST = 100_000_000_00;
+
+  const OPERATORS = {
+    'maior-igual': { sign: '≥', words: 'a partir de', test: (value, limit) => value >= limit },
+    maior: { sign: '>', words: 'acima de', test: (value, limit) => value > limit },
+    'menor-igual': { sign: '≤', words: 'de até', test: (value, limit) => value <= limit },
+    menor: { sign: '<', words: 'abaixo de', test: (value, limit) => value < limit },
+    igual: { sign: '=', words: 'de exatamente', test: (value, limit) => value === limit },
+  };
+
+  /** "1.234,50", "1234.5" and "R$ 99" become whole cents; anything else is null. */
+  function parseCents(text) {
+    const clean = text.replace(/[^\d.,-]/g, '');
+    if (!/^\d[\d.,]*$/.test(clean)) return null;
+    const mark = Math.max(clean.lastIndexOf(','), clean.lastIndexOf('.'));
+    const decimals = mark < 0 ? 0 : clean.length - mark - 1;
+    const hasDecimals = mark >= 0 && decimals !== 3;
+    if (decimals > 3 || (hasDecimals && decimals > 2)) return null;
+    const whole = (hasDecimals ? clean.slice(0, mark) : clean).replace(/[.,]/g, '') || '0';
+    const cents = Number(whole) * 100 + (hasDecimals ? Number(clean.slice(mark + 1).padEnd(2, '0')) : 0);
+    return Number.isSafeInteger(cents) && cents <= LARGEST ? cents : null;
+  }
+
+  /* ---------- the flow is read from the list ---------- */
+  const steps = new Map();
+  for (const item of document.querySelectorAll('#steps [data-passo]')) {
+    const { dataset } = item;
+    const plate = item.querySelector('.node');
+    const state = make('span', { class: 'state' });
+    const button = make('button', { type: 'button', class: 'node', 'aria-pressed': 'false' }, ...plate.childNodes, state);
+    plate.replaceWith(button);
+    item.style.setProperty('--coluna', dataset.coluna ?? 'auto');
+    item.style.setProperty('--linha', dataset.linha ?? 'auto');
+    const step = {
+      id: dataset.passo, item, button, state,
+      name: item.querySelector('[data-nome]').textContent.trim(),
+      about: item.querySelector('[data-explica]')?.textContent.trim() ?? '',
+      summary: item.querySelector('[data-resumo]'),
+      next: dataset.proximo ?? null, yes: dataset.sim, no: dataset.nao,
+      fragile: 'falha' in dataset,
+      rule: dataset.operador ? { operator: dataset.operador in OPERATORS ? dataset.operador : 'maior-igual', limit: SixM.cents(item, 'limite') ?? 0 } : null,
+    };
+    button.addEventListener('click', () => select(step));
+    steps.set(step.id, step);
+  }
+  const first = steps.values().next().value;
+  const mainRule = [...steps.values()].find((step) => step.rule);
+  const initialRule = mainRule && { ...mainRule.rule };
+  const columns = Math.max(1, ...[...steps.values()].map(({ item }) => Number.parseInt(item.dataset.coluna, 10) || 1));
+  find('#steps').style.setProperty('--colunas', columns);
+
+  /** Every step an order goes through. A loop or a missing step ends the path with a reason. */
+  function route(cents) {
+    const path = [];
+    const seen = new Set();
+    let step = first;
+    while (step) {
+      if (seen.has(step.id)) return { path, problem: `O caminho volta para “${step.name}” e não termina.` };
+      seen.add(step.id);
+      const branch = step.rule ? OPERATORS[step.rule.operator].test(cents, step.rule.limit) : null;
+      path.push({ step, branch });
+      const target = branch === null ? step.next : branch ? step.yes : step.no;
+      if (!target) break;
+      if (!steps.has(target)) return { path, problem: `“${step.name}” aponta para um passo que não existe.` };
+      step = steps.get(target);
+    }
+    return { path, problem: '' };
+  }
+
+  /* ---------- wires, drawn from where the steps really are ---------- */
+  const wires = find('#wires');
+  const canvas = find('#canvas');
+  const wide = window.matchMedia('(min-width: 1000px)');
+  const links = [...steps.values()].flatMap((step) => (step.rule ? [[step.yes, 'yes'], [step.no, 'no']] : [[step.next, '']])
+    .filter(([target]) => steps.has(target)).map(([target, kind]) => ({ from: step, to: steps.get(target), kind })));
+  for (const link of links) {
+    link.node = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    // After a branch the wire keeps the color of the side it came from.
+    const side = link.kind || ['yes', 'no'].find((name) => link.from.item.classList.contains(name)) || '';
+    link.node.setAttribute('class', `wire ${side}`);
+    wires.append(link.node);
+  }
+  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+  dot.setAttribute('class', 'dot');
+  dot.setAttribute('r', '7');
+  wires.append(dot);
+  function drawWires() {
+    if (!wide.matches) return;
+    const origin = canvas.getBoundingClientRect();
+    for (const { from, to, node } of links) {
+      const a = from.button.getBoundingClientRect();
+      const b = to.button.getBoundingClientRect();
+      const [x1, y1, x2, y2] = [a.right - origin.left, a.top + a.height / 2 - origin.top, b.left - origin.left, b.top + b.height / 2 - origin.top];
+      const bend = Math.max(24, (x2 - x1) / 2);
+      node.setAttribute('d', `M${x1} ${y1}C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`);
+    }
+  }
+
+  /* ---------- inspector ---------- */
+  const panel = find('#panel');
+  const space = panel.parentElement;
+  const settings = find('#settings');
+  const operator = find('#operator');
+  const limit = find('#limit');
+  let selected = null;
+  const invalid = (input, message) => {
+    const error = document.getElementById(input.getAttribute('aria-describedby'));
+    input.toggleAttribute('aria-invalid', Boolean(message));
+    if (message) input.setAttribute('aria-invalid', 'true');
+    error.hidden = !message;
+    error.textContent = message;
+  };
+  function placePanel() {
+    // On narrow screens the settings open inside the chosen step.
+    if (wide.matches || !selected) space.append(panel);
+    else selected.item.append(panel);
+    drawWires();
+  }
+  function select(step) {
+    selected = step;
+    for (const other of steps.values()) {
+      other.item.classList.toggle('on', other === step);
+      other.button.setAttribute('aria-pressed', String(other === step));
+    }
+    find('#panel-title').textContent = step.name;
+    find('#panel-text').textContent = step.about;
+    settings.hidden = !step.rule;
+    if (step.rule) {
+      operator.value = step.rule.operator;
+      limit.value = short(step.rule.limit).replace(/[^\d.,]/g, '');
+      invalid(limit, '');
+    }
+    placePanel();
+  }
+  function showRule() {
+    for (const { rule, summary } of steps.values()) if (rule) summary.textContent = `Valor ${OPERATORS[rule.operator].sign} ${short(rule.limit)}`;
+    const words = find('[data-regra]');
+    if (words && mainRule) words.textContent = `${OPERATORS[mainRule.rule.operator].words} ${short(mainRule.rule.limit)}`;
+  }
+  operator.addEventListener('change', () => {
+    selected.rule.operator = operator.value;
+    ruleChanged();
+  });
+  limit.addEventListener('input', () => {
+    const cents = parseCents(limit.value);
+    invalid(limit, cents === null ? 'Digite um valor, como 100 ou 99,90.' : '');
+    if (cents === null) return;
+    selected.rule.limit = cents;
+    ruleChanged();
+  });
+  function ruleChanged() {
+    showRule();
+    // The drawing never shows an old result next to a new rule.
+    if (current) { clearRun(); say('A regra mudou. Execute de novo para ver o caminho.'); }
+  }
+
+  /* ---------- running ---------- */
+  const outcome = find('#outcome');
+  const retry = find('#retry');
+  const runButton = find('#run');
+  let serial = 0;
+  let current = null;
+  let runs = [];
+  const say = (text) => { outcome.textContent = text; };
+  const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+  const mark = (step, name, text) => {
+    step.item.classList.remove('running', 'done', 'failed', 'skipped');
+    if (name) step.item.classList.add(name);
+    step.state.textContent = text;
+  };
+  function clearMarks() {
+    for (const step of steps.values()) mark(step, '', '');
+    for (const { node } of links) node.classList.remove('taken');
+    dot.getAnimations().forEach((animation) => animation.cancel());
+  }
+  const RUNNING = 'Em andamento';
+  /** Leaves the current run. One that had not ended says so in the list: nothing stays running for ever. */
+  function clearRun() {
+    if (current?.status === RUNNING) { current.status = 'Interrompido: a regra mudou'; showPast(); }
+    current = null;
+    retry.hidden = true;
+    runButton.removeAttribute('aria-disabled');
+    runButton.textContent = 'Executar';
+    clearMarks();
+  }
+  const pathText = (run) => run.path.filter(({ branch }) => branch !== null).map(({ branch }) => (branch ? 'Sim' : 'Não')).join(', ');
+
+  function showPast() {
+    find('#past').replaceChildren(...(runs.length ? runs.map((run) => make('li', {},
+      make('strong', { text: `${run.id}. ${short(run.cents)}` }),
+      make('span', { text: run.rule }),
+      make('span', { text: `Caminho: ${pathText(run)}` }),
+      make('span', { text: run.status + (run.attempts > 1 ? `, ${run.attempts} tentativas` : '') }))) : [make('li', { class: 'none', text: 'Nenhuma ainda. Cada teste aparece aqui uma vez só.' })]));
+  }
+
+  async function travel(from, to) {
+    const link = links.find((candidate) => candidate.from === from && candidate.to === to);
+    if (!link) return;
+    link.node.classList.add('taken');
+    if (reduced.matches) return;
+    if (wide.matches && link.node.getAttribute('d')) {
+      dot.style.offsetPath = `path("${link.node.getAttribute('d')}")`;
+      dot.animate([{ offsetDistance: '0%', opacity: 1 }, { offsetDistance: '100%', opacity: 1 }], { duration: STEP_MS, easing: 'ease-in-out' });
+    }
+    await wait(STEP_MS);
+  }
+
+  /** Goes on from where the run stopped, so a retry never repeats what already worked. */
+  async function advance(run) {
+    current = run;
+    retry.hidden = true;
+    runButton.setAttribute('aria-disabled', 'true');
+    runButton.textContent = 'Executando…';
+    while (run.at < run.path.length) {
+      const { step, branch } = run.path[run.at];
+      mark(step, 'running', RUNNING);
+      if (!reduced.matches) await wait(STEP_MS / 2);
+      if (current !== run) return;
+      if (step.fragile && run.fail) {
+        mark(step, 'failed', 'Falhou');
+        run.status = `Parou em “${step.name}”`;
+        run.fail = false;
+        showPast();
+        say(`Falha simulada em “${step.name}”. O que veio antes está guardado.`);
+        retry.hidden = false;
+        runButton.removeAttribute('aria-disabled');
+        runButton.textContent = 'Executar';
+        return;
+      }
+      mark(step, 'done', branch === null ? 'Feito' : branch ? 'Sim' : 'Não');
+      run.at += 1;
+      if (run.at < run.path.length) await travel(step, run.path[run.at].step);
+      if (current !== run) return;
+    }
+    for (const step of steps.values()) if (!run.path.some((entry) => entry.step === step)) mark(step, 'skipped', 'Não passou aqui');
+    run.status = run.problem ? 'Interrompido' : run.attempts > 1 ? 'Recuperado' : 'Concluído';
+    showPast();
+    runButton.removeAttribute('aria-disabled');
+    runButton.textContent = 'Executar';
+    const branches = run.path.filter(({ branch }) => branch !== null);
+    const chosen = branches.length ? run.path[run.path.indexOf(branches[0]) + 1]?.step.name : '';
+    say(run.problem || `${short(run.cents)} seguiu por “${pathText(run)}”${chosen ? `: ${chosen}` : ''}.${run.attempts > 1 ? ' A segunda tentativa deu certo.' : ''}`);
+  }
+
+  const value = find('#value');
+  find('#test').addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (runButton.getAttribute('aria-disabled') === 'true') return;
+    const cents = parseCents(value.value);
+    invalid(value, cents === null ? 'Digite o valor do pedido, como 100 ou 99,90.' : '');
+    if (cents === null) { value.focus(); return; }
+    clearMarks();
+    serial += 1;
+    const run = { id: serial, cents, ...route(cents), rule: mainRule ? mainRule.summary.textContent : 'Sem condição', at: 0, attempts: 1, fail: find('#fail').checked, status: RUNNING };
+    runs = [run, ...runs].slice(0, KEEP_RUNS);
+    showPast();
+    advance(run);
+  });
+  value.addEventListener('input', () => { if (value.hasAttribute('aria-invalid')) invalid(value, parseCents(value.value) === null ? 'Digite o valor do pedido, como 100 ou 99,90.' : ''); });
+  retry.addEventListener('click', () => {
+    if (!current) return;
+    current.attempts += 1;
+    runButton.focus();
+    advance(current);
+  });
+  find('#restart').addEventListener('click', () => {
+    clearRun();
+    serial = 0;
+    runs = [];
+    if (mainRule) mainRule.rule = { ...initialRule };
+    value.value = value.defaultValue;
+    invalid(value, '');
+    find('#fail').checked = false;
+    showRule();
+    showPast();
+    select(mainRule ?? first);
+    say('Tudo como no começo. Mande um pedido de teste.');
+  });
+
+  wide.addEventListener('change', placePanel);
+  new ResizeObserver(drawWires).observe(canvas);
+  document.fonts?.ready.then(drawWires);
+  onMotionChange(drawWires);
+  showRule();
+  showPast();
+  select(mainRule ?? first);
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

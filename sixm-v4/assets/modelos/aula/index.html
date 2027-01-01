@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="aula" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponto Linha | Curso e exercícios</title>
+<meta name="description" content="Pratique forma, ritmo e simetria em três exercícios ilustrados com explicações.">
+<meta property="og:title" content="Ponto Linha | Curso e exercícios">
+<meta property="og:description" content="Pratique forma, ritmo e simetria em três exercícios ilustrados com explicações.">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+<script>
+{const t=new URLSearchParams(location.search).get("cores") ?? new URLSearchParams(location.search).get("tema");
+if(["padrao", "menta", "ameixa"].includes(t))document.documentElement.dataset.cores=t}
+</script>
+<script defer src="app.js"></script>
+</head>
+<body data-demo id="inicio">
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>ponto<span>●</span>linha</strong><span>Laboratório de desenho</span></header>
+<main id="principal"><aside><p>CURSO　01</p><h1>Aprender<br> a olhar.</h1><p>Uma aula curta sobre a geometria das coisas.</p><div data-interactive><progress max="3" value="0" aria-label="Atividades concluídas"></progress><p id="score" role="status"></p><button id="restart">Recomeçar</button></div></aside><div id="course"><section class="exercise" data-answer="0"><small>EXERCÍCIO 01　 /　 FORMA</small><svg role="img" aria-label="Círculo, triângulo e quadrado" viewBox="0 0 710 280" xmlns="http://www.w3.org/2000/svg"><circle cx="142" cy="142" r="95" fill="#ec5037"/><path d="M288 231 388 52 488 231Z" fill="#3155c8"/><rect x="483" y="49" width="175" height="175" rx="3" fill="#f3bf38" transform="rotate(10 570 134)"/></svg><h2 tabindex="-1">Qual figura não tem vértices?</h2><div class="answers" data-interactive><button aria-pressed="false">Círculo</button><button aria-pressed="false">Quadrado</button><button aria-pressed="false">Triângulo</button></div><p class="feedback" role="status"></p><p class="why">Um vértice é o encontro de duas arestas. O círculo tem contorno contínuo.</p></section>
+<section class="exercise" data-answer="0"><small>EXERCÍCIO 02　 /　 RITMO</small><svg role="img" aria-label="Círculo, quadrado, círculo, espaço vazio e círculo" viewBox="0 0 710 280" xmlns="http://www.w3.org/2000/svg"><circle cx="85" cy="140" r="48" fill="#ec5037"/><rect x="165" y="90" width="100" height="100" fill="#3155c8"/><circle cx="345" cy="140" r="48" fill="#ec5037"/><text x="458" y="195" font-size="154" fill="#272320">?</text><circle cx="605" cy="140" r="48" fill="#ec5037"/></svg><h2 tabindex="-1">Qual forma completa o padrão?</h2><div class="answers" data-interactive><button aria-pressed="false">Quadrado</button><button aria-pressed="false">Círculo</button><button aria-pressed="false">Triângulo</button></div><p class="feedback" role="status"></p><p class="why">O círculo e o quadrado se alternam a cada posição.</p></section>
+<section class="exercise" data-answer="2"><small>EXERCÍCIO 03　 /　 SIMETRIA</small><svg role="img" aria-label="Quadrado com eixos horizontal, vertical e diagonais" viewBox="0 0 710 280" xmlns="http://www.w3.org/2000/svg"><rect width="223" height="223" x="244" y="30" fill="#3155c8"/><path stroke="#f8eaca" stroke-width="4" stroke-dasharray="8 8" d="M244 30 467 253M244 253 467 30M356 30v223M244 141h223"/></svg><h2 tabindex="-1">Quantos eixos de simetria tem o quadrado?</h2><div class="answers" data-interactive><button aria-pressed="false">Dois</button><button aria-pressed="false">Três</button><button aria-pressed="false">Quatro</button></div><p class="feedback" role="status"></p><p class="why">Dois eixos cruzam os pontos médios dos lados. Outros dois ligam os vértices opostos.</p></section>
+<div class="row" data-interactive><button id="prev">← Voltar</button><button class="primary" id="next">Continuar →</button></div><h2 id="done" tabindex="-1" hidden>Aula concluída. Reveja as formas ou recomece.</h2></div></main>
+<footer><strong>Ponto Linha</strong><span>Projeto fictício para demonstração</span><a href="#inicio">Voltar ao início ↑</a></footer>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paletas dos modelos</title>
+<meta name="description" content="99 combinações de cores prontas, dos modelos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath d='M0 0h5v8H0z' fill='%23232527'/%3E%3Cpath d='M5.5 3H8v5H5.5z' fill='%23767b7e'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;margin:0}
+body{max-width:1700px;margin:auto;padding:1.5rem clamp(1rem,3vw,2.5rem) 3rem;background:#f4f5f2;color:#1b1d1e;font:400 1rem/1.5 system-ui,sans-serif}
+h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:1.25rem;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid #1b1d1e;outline-offset:3px}
+code{font:.875rem ui-monospace,Menlo,monospace}
+.top{padding-bottom:1rem;border-bottom:1px solid #b1b8b2;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;margin-bottom:1.5rem}
+.top nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.top nav a{min-height:44px;display:inline-flex;align-items:center}
+.about{max-width:46rem;margin-bottom:.75rem}
+section{margin-top:2.5rem}
+section>p{margin:.25rem 0 1rem}
+.list{list-style:none;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16.5rem),1fr))}
+.card{border-radius:8px;overflow:clip;background:var(--page);color:var(--text);display:flex;flex-direction:column}
+.sky{padding:1.25rem 1.1rem;background:var(--top);color:var(--title);display:grid;gap:1rem;justify-items:start}
+.sky h3{font-size:1.4rem;line-height:1.1}
+.cta{min-height:44px;display:inline-flex;align-items:center;padding:0 1.1rem;border-radius:5px;background:var(--button);color:var(--label);font-weight:600}
+.body{padding:1rem 1.1rem;display:grid;gap:.6rem;flex:1;align-content:start}
+.tones{display:flex;height:1.75rem}
+.tones i{flex:1;box-shadow:inset 0 0 0 1px rgb(128 128 128/.4)}
+.body a{min-height:44px;display:inline-flex;align-items:center}
+.body a:focus-visible{outline-color:currentColor}
+</style>
+</head>
+<body>
+<header class="top"><h1>Paletas</h1><nav aria-label="Páginas"><a href="galeria.html">Ver nos sites</a><a href="estilos.html">Lado a lado</a></nav></header>
+<main>
+<p class="about">São 99 combinações. Para usar uma, escreva o atributo na tag de abertura <code>&lt;html&gt;</code>, sem tirar o <code>&lt;!doctype html&gt;</code> da linha de cima nem o <code>lang</code>: <code>&lt;html lang="pt-BR" data-palette="ocean"&gt;</code>.</p>
+<p class="about">O modelo <code>noite</code> usa <code>data-palette</code>; os outros usam <code>data-cores</code>. O <code>palco</code> não tem paleta de interface: as cores dele são do produto (Maré, Areia, Brasa, Grafite).</p>
+<section aria-labelledby="noite"><h2 id="noite">noite</h2><p>Céu noturno, palavra em destaque e camadas em 3D.</p>
+<ul class="list">
+<li class="card" style="--top:#0a0512;--title:#f3effa;--page:#0b0614;--text:#b4a9c6;--button:#7023f6;--label:#ffffff">
+<div class="sky"><h3>Violeta</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com tecnologia e aplicativos.</p>
+<p class="tones" aria-hidden="true"><i style="background:#0a0512"></i><i style="background:#7023f6"></i><i style="background:#ab7aff"></i><i style="background:#f3effa"></i><i style="background:#b4a9c6"></i></p>
+<p><code>data-palette=&quot;violet&quot;</code></p><p><a href="modelos/noite/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#050912;--title:#eff3fb;--page:#060a14;--text:#a9b3c6;--button:#0f56e6;--label:#ffffff">
+<div class="sky"><h3>Oceano</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com finanças, clínica, empresas.</p>
+<p class="tones" aria-hidden="true"><i style="background:#050912"></i><i style="background:#0f56e6"></i><i style="background:#7de3fc"></i><i style="background:#eff3fb"></i><i style="background:#a9b3c6"></i></p>
+<p><code>data-palette=&quot;ocean&quot;</code></p><p><a href="modelos/noite/index.html?cores=ocean">Ver no site</a></p></div></li>
+<li class="card" style="--top:#070512;--title:#f1f0fa;--page:#080613;--text:#aeaac5;--button:#472ee5;--label:#ffffff">
+<div class="sky"><h3>Aurora boreal</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com estúdio criativo, inovação.</p>
+<p class="tones" aria-hidden="true"><i style="background:#070512"></i><i style="background:#472ee5"></i><i style="background:#86f3d2"></i><i style="background:#f1f0fa"></i><i style="background:#aeaac5"></i></p>
+<p><code>data-palette=&quot;aurora&quot;</code></p><p><a href="modelos/noite/index.html?cores=aurora">Ver no site</a></p></div></li>
+<li class="card" style="--top:#11060a;--title:#f9f0f4;--page:#13070b;--text:#c4abb4;--button:#d3175c;--label:#ffffff">
+<div class="sky"><h3>Pôr do sol</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com eventos, moda, comida.</p>
+<p class="tones" aria-hidden="true"><i style="background:#11060a"></i><i style="background:#d3175c"></i><i style="background:#ffb87a"></i><i style="background:#f9f0f4"></i><i style="background:#c4abb4"></i></p>
+<p><code>data-palette=&quot;sunset&quot;</code></p><p><a href="modelos/noite/index.html?cores=sunset">Ver no site</a></p></div></li>
+<li class="card" style="--top:#11060d;--title:#f9f1f6;--page:#12070e;--text:#c3adbb;--button:#bf1d83;--label:#ffffff">
+<div class="sky"><h3>Rosa</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com beleza, salão, confeitaria.</p>
+<p class="tones" aria-hidden="true"><i style="background:#11060d"></i><i style="background:#bf1d83"></i><i style="background:#fa809e"></i><i style="background:#f9f1f6"></i><i style="background:#c3adbb"></i></p>
+<p><code>data-palette=&quot;rose&quot;</code></p><p><a href="modelos/noite/index.html?cores=rose">Ver no site</a></p></div></li>
+<li class="card" style="--top:#110607;--title:#f9f0f1;--page:#120708;--text:#c3acae;--button:#cf1729;--label:#ffffff">
+<div class="sky"><h3>Rubi</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com restaurante, esporte.</p>
+<p class="tones" aria-hidden="true"><i style="background:#110607"></i><i style="background:#cf1729"></i><i style="background:#fc9b7d"></i><i style="background:#f9f0f1"></i><i style="background:#c3acae"></i></p>
+<p><code>data-palette=&quot;ruby&quot;</code></p><p><a href="modelos/noite/index.html?cores=ruby">Ver no site</a></p></div></li>
+<li class="card" style="--top:#06110c;--title:#f1f9f5;--page:#07120d;--text:#adc3b8;--button:#0b7a46;--label:#ffffff">
+<div class="sky"><h3>Esmeralda</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com agro, natureza, saúde.</p>
+<p class="tones" aria-hidden="true"><i style="background:#06110c"></i><i style="background:#0b7a46"></i><i style="background:#8eeb9e"></i><i style="background:#f1f9f5"></i><i style="background:#adc3b8"></i></p>
+<p><code>data-palette=&quot;emerald&quot;</code></p><p><a href="modelos/noite/index.html?cores=emerald">Ver no site</a></p></div></li>
+<li class="card" style="--top:#051012;--title:#eff9fa;--page:#061213;--text:#aac2c5;--button:#077283;--label:#ffffff">
+<div class="sky"><h3>Lagoa</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com turismo, praia, piscina.</p>
+<p class="tones" aria-hidden="true"><i style="background:#051012"></i><i style="background:#077283"></i><i style="background:#88f2e0"></i><i style="background:#eff9fa"></i><i style="background:#aac2c5"></i></p>
+<p><code>data-palette=&quot;lagoon&quot;</code></p><p><a href="modelos/noite/index.html?cores=lagoon">Ver no site</a></p></div></li>
+<li class="card" style="--top:#100b07;--title:#f8f5f1;--page:#110c08;--text:#c1b7af;--button:#a24f07;--label:#ffffff">
+<div class="sky"><h3>Âmbar</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com barbearia, cafeteria, oficina.</p>
+<p class="tones" aria-hidden="true"><i style="background:#100b07"></i><i style="background:#a24f07"></i><i style="background:#ffd77a"></i><i style="background:#f8f5f1"></i><i style="background:#c1b7af"></i></p>
+<p><code>data-palette=&quot;amber&quot;</code></p><p><a href="modelos/noite/index.html?cores=amber">Ver no site</a></p></div></li>
+<li class="card" style="--top:#0e0c0a;--title:#f6f5f3;--page:#0f0d0b;--text:#bbb9b4;--button:#875c12;--label:#ffffff">
+<div class="sky"><h3>Noite dourada</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com luxo, advocacia, joias.</p>
+<p class="tones" aria-hidden="true"><i style="background:#0e0c0a"></i><i style="background:#875c12"></i><i style="background:#f3da86"></i><i style="background:#f6f5f3"></i><i style="background:#bbb9b4"></i></p>
+<p><code>data-palette=&quot;gold&quot;</code></p><p><a href="modelos/noite/index.html?cores=gold">Ver no site</a></p></div></li>
+<li class="card" style="--top:#0a0b0d;--title:#f4f4f6;--page:#0b0c0e;--text:#b4b7bb;--button:#555d6d;--label:#ffffff">
+<div class="sky"><h3>Grafite</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com arquitetura, fotografia, portfólio.</p>
+<p class="tones" aria-hidden="true"><i style="background:#0a0b0d"></i><i style="background:#555d6d"></i><i style="background:#adbdcd"></i><i style="background:#f4f4f6"></i><i style="background:#b4b7bb"></i></p>
+<p><code>data-palette=&quot;graphite&quot;</code></p><p><a href="modelos/noite/index.html?cores=graphite">Ver no site</a></p></div></li>
+<li class="card" style="--top:#100413;--title:#f9effb;--page:#120514;--text:#c2a8c7;--button:#b510d5;--label:#ffffff">
+<div class="sky"><h3>Neon</h3><span class="cta">Pedir orçamento</span></div>
+<div class="body"><p>Combina com jogos, música, festa.</p>
+<p class="tones" aria-hidden="true"><i style="background:#100413"></i><i style="background:#b510d5"></i><i style="background:#7aedff"></i><i style="background:#f9effb"></i><i style="background:#c2a8c7"></i></p>
+<p><code>data-palette=&quot;neon&quot;</code></p><p><a href="modelos/noite/index.html?cores=neon">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="prancheta"><h2 id="prancheta">prancheta</h2><p>Papel, traço azul e volumes desenhados em isometria.</p>
+<ul class="list">
+<li class="card" style="--top:#f1f1ee;--title:#111216;--page:#f1f1ee;--text:#55585f;--button:#1b36c4;--label:#ffffff">
+<div class="sky"><h3>Azul de projeto</h3><span class="cta">Falar do projeto</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f1f1ee"></i><i style="background:#1b36c4"></i><i style="background:#111216"></i><i style="background:#55585f"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/prancheta/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f1efea;--title:#1a1511;--page:#f1efea;--text:#5f564e;--button:#8a3b12;--label:#ffffff">
+<div class="sky"><h3>Terra</h3><span class="cta">Falar do projeto</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f1efea"></i><i style="background:#8a3b12"></i><i style="background:#1a1511"></i><i style="background:#5f564e"></i></p>
+<p><code>data-cores=&quot;terra&quot;</code></p><p><a href="modelos/prancheta/index.html?cores=terra">Ver no site</a></p></div></li>
+<li class="card" style="--top:#eef1ec;--title:#101612;--page:#eef1ec;--text:#4f5a53;--button:#14603a;--label:#ffffff">
+<div class="sky"><h3>Mata</h3><span class="cta">Falar do projeto</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#eef1ec"></i><i style="background:#14603a"></i><i style="background:#101612"></i><i style="background:#4f5a53"></i></p>
+<p><code>data-cores=&quot;mata&quot;</code></p><p><a href="modelos/prancheta/index.html?cores=mata">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="botica"><h2 id="botica">botica</h2><p>Bancada de pedra, frascos desenhados e letra serifada.</p>
+<ul class="list">
+<li class="card" style="--top:#e6e8e0;--title:#1d281f;--page:#2c4a35;--text:#eef1e8;--button:#2c4a35;--label:#ffffff">
+<div class="sky"><h3>Sálvia</h3><span class="cta">Colocar na sacola</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e6e8e0"></i><i style="background:#2c4a35"></i><i style="background:#1d281f"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/botica/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#ede5dd;--title:#2b1d18;--page:#6b3326;--text:#f8efe8;--button:#6b3326;--label:#ffffff">
+<div class="sky"><h3>Argila</h3><span class="cta">Colocar na sacola</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#ede5dd"></i><i style="background:#6b3326"></i><i style="background:#2b1d18"></i></p>
+<p><code>data-cores=&quot;argila&quot;</code></p><p><a href="modelos/botica/index.html?cores=argila">Ver no site</a></p></div></li>
+<li class="card" style="--top:#e3e8ec;--title:#17222c;--page:#22405c;--text:#edf3f7;--button:#22405c;--label:#ffffff">
+<div class="sky"><h3>Azul de louça</h3><span class="cta">Colocar na sacola</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e3e8ec"></i><i style="background:#22405c"></i><i style="background:#17222c"></i></p>
+<p><code>data-cores=&quot;azul&quot;</code></p><p><a href="modelos/botica/index.html?cores=azul">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="grito"><h2 id="grito">grito</h2><p>Amarelo, roxo e letras enormes, com o copo que enche.</p>
+<ul class="list">
+<li class="card" style="--top:#ffd60a;--title:#1c0530;--page:#ffd60a;--text:#1c0530;--button:#3b0a66;--label:#ffffff">
+<div class="sky"><h3>Açaí</h3><span class="cta">Montar o meu</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#ffd60a"></i><i style="background:#3b0a66"></i><i style="background:#1c0530"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/grito/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#ffc9d6;--title:#33040f;--page:#ffc9d6;--text:#33040f;--button:#9d0f3b;--label:#ffffff">
+<div class="sky"><h3>Morango</h3><span class="cta">Montar o meu</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#ffc9d6"></i><i style="background:#9d0f3b"></i><i style="background:#33040f"></i></p>
+<p><code>data-cores=&quot;morango&quot;</code></p><p><a href="modelos/grito/index.html?cores=morango">Ver no site</a></p></div></li>
+<li class="card" style="--top:#c8f169;--title:#08210f;--page:#c8f169;--text:#08210f;--button:#0d4d2f;--label:#ffffff">
+<div class="sky"><h3>Limão</h3><span class="cta">Montar o meu</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#c8f169"></i><i style="background:#0d4d2f"></i><i style="background:#08210f"></i></p>
+<p><code>data-cores=&quot;limao&quot;</code></p><p><a href="modelos/grito/index.html?cores=limao">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="painel"><h2 id="painel">painel</h2><p>Quadro de pedidos funcionando na própria página.</p>
+<ul class="list">
+<li class="card" style="--top:#fbfcfc;--title:#0f1715;--page:#ffffff;--text:#56625f;--button:#0b6b57;--label:#ffffff">
+<div class="sky"><h3>Verde</h3><span class="cta">Pedir acesso</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#fbfcfc"></i><i style="background:#0b6b57"></i><i style="background:#0f1715"></i><i style="background:#56625f"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/painel/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#fbfbfe;--title:#12132b;--page:#ffffff;--text:#585a74;--button:#3a3fbf;--label:#ffffff">
+<div class="sky"><h3>Índigo</h3><span class="cta">Pedir acesso</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#fbfbfe"></i><i style="background:#3a3fbf"></i><i style="background:#12132b"></i><i style="background:#585a74"></i></p>
+<p><code>data-cores=&quot;indigo&quot;</code></p><p><a href="modelos/painel/index.html?cores=indigo">Ver no site</a></p></div></li>
+<li class="card" style="--top:#fbfbfb;--title:#111317;--page:#ffffff;--text:#575c66;--button:#23262d;--label:#ffffff">
+<div class="sky"><h3>Grafite escuro</h3><span class="cta">Pedir acesso</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#fbfbfb"></i><i style="background:#23262d"></i><i style="background:#111317"></i><i style="background:#575c66"></i></p>
+<p><code>data-cores=&quot;grafite&quot;</code></p><p><a href="modelos/painel/index.html?cores=grafite">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="cadeira"><h2 id="cadeira">cadeira</h2><p>Letreiro de rua, poste de barbeiro e agenda aberta.</p>
+<ul class="list">
+<li class="card" style="--top:#0f2340;--title:#efece4;--page:#efece4;--text:#575d69;--button:#b92a1e;--label:#ffffff">
+<div class="sky"><h3>Letreiro</h3><span class="cta">Solicitar horário</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#0f2340"></i><i style="background:#efece4"></i><i style="background:#b92a1e"></i><i style="background:#575d69"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/cadeira/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#17130f;--title:#f1eade;--page:#f1eade;--text:#575d69;--button:#83520a;--label:#ffffff">
+<div class="sky"><h3>Couro</h3><span class="cta">Solicitar horário</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#17130f"></i><i style="background:#f1eade"></i><i style="background:#83520a"></i><i style="background:#575d69"></i></p>
+<p><code>data-cores=&quot;couro&quot;</code></p><p><a href="modelos/cadeira/index.html?cores=couro">Ver no site</a></p></div></li>
+<li class="card" style="--top:#11332a;--title:#eef0e8;--page:#eef0e8;--text:#575d69;--button:#a03a10;--label:#ffffff">
+<div class="sky"><h3>Mata</h3><span class="cta">Solicitar horário</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#11332a"></i><i style="background:#eef0e8"></i><i style="background:#a03a10"></i><i style="background:#575d69"></i></p>
+<p><code>data-cores=&quot;mata&quot;</code></p><p><a href="modelos/cadeira/index.html?cores=mata">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="fluxo"><h2 id="fluxo">fluxo</h2><p>Bancada escura com diagrama, ramos e histórico.</p>
+<ul class="list">
+<li class="card" style="--top:#1b1f23;--title:#f0f3f4;--page:#c4f042;--text:#161a08;--button:#c4f042;--label:#161a08">
+<div class="sky"><h3>Grafite e lima</h3><span class="cta">Executar</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#1b1f23"></i><i style="background:#c4f042"></i><i style="background:#f0f3f4"></i><i style="background:#161a08"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/fluxo/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#eef1f2;--title:#14191c;--page:#0b5e58;--text:#ffffff;--button:#0b5e58;--label:#ffffff">
+<div class="sky"><h3>Papel</h3><span class="cta">Executar</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#eef1f2"></i><i style="background:#0b5e58"></i><i style="background:#14191c"></i><i style="background:#ffffff"></i></p>
+<p><code>data-cores=&quot;papel&quot;</code></p><p><a href="modelos/fluxo/index.html?cores=papel">Ver no site</a></p></div></li>
+<li class="card" style="--top:#2a2d38;--title:#f2f2f6;--page:#f0c987;--text:#241a08;--button:#f0c987;--label:#241a08">
+<div class="sky"><h3>Ardósia</h3><span class="cta">Executar</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#2a2d38"></i><i style="background:#f0c987"></i><i style="background:#f2f2f6"></i><i style="background:#241a08"></i></p>
+<p><code>data-cores=&quot;ardosia&quot;</code></p><p><a href="modelos/fluxo/index.html?cores=ardosia">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="ensaio"><h2 id="ensaio">ensaio</h2><p>Cinza de estúdio, capa assimétrica e obras grandes.</p>
+<ul class="list">
+<li class="card" style="--top:#d4d6d3;--title:#16181a;--page:#d4d6d3;--text:#45494b;--button:#16181a;--label:#f4f5f3">
+<div class="sky"><h3>Cinza médio</h3><span class="cta">Ver as obras</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#d4d6d3"></i><i style="background:#16181a"></i><i style="background:#45494b"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/ensaio/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#200e0d;--title:#f8dfd8;--page:#200e0d;--text:#d2a79d;--button:#ff7a5f;--label:#200e0d">
+<div class="sky"><h3>Câmara escura</h3><span class="cta">Ver as obras</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#200e0d"></i><i style="background:#ff7a5f"></i><i style="background:#f8dfd8"></i><i style="background:#d2a79d"></i></p>
+<p><code>data-cores=&quot;camara&quot;</code></p><p><a href="modelos/ensaio/index.html?cores=camara">Ver no site</a></p></div></li>
+<li class="card" style="--top:#eceff4;--title:#1f2630;--page:#eceff4;--text:#4d5866;--button:#2f4b6b;--label:#ffffff">
+<div class="sky"><h3>Neblina</h3><span class="cta">Ver as obras</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#eceff4"></i><i style="background:#2f4b6b"></i><i style="background:#1f2630"></i><i style="background:#4d5866"></i></p>
+<p><code>data-cores=&quot;neblina&quot;</code></p><p><a href="modelos/ensaio/index.html?cores=neblina">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="programa"><h2 id="programa">programa</h2><p>Cartaz com as datas gigantes e grade por local.</p>
+<ul class="list">
+<li class="card" style="--top:#ff5a36;--title:#16123a;--page:#16123a;--text:#bdb6e0;--button:#16123a;--label:#ff5a36">
+<div class="sky"><h3>Cartaz</h3><span class="cta">Ver a programação</span></div>
+<div class="body"><p>Base de cor cheia.</p>
+<p class="tones" aria-hidden="true"><i style="background:#ff5a36"></i><i style="background:#16123a"></i><i style="background:#bdb6e0"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/programa/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#0e5343;--title:#e4f5d0;--page:#f1f6f2;--text:#47615a;--button:#e4f5d0;--label:#0e5343">
+<div class="sky"><h3>Mangue</h3><span class="cta">Ver a programação</span></div>
+<div class="body"><p>Base de cor cheia.</p>
+<p class="tones" aria-hidden="true"><i style="background:#0e5343"></i><i style="background:#f1f6f2"></i><i style="background:#e4f5d0"></i><i style="background:#47615a"></i></p>
+<p><code>data-cores=&quot;mangue&quot;</code></p><p><a href="modelos/programa/index.html?cores=mangue">Ver no site</a></p></div></li>
+<li class="card" style="--top:#c8ccd6;--title:#1b1f2b;--page:#1b1f2b;--text:#b3b9c8;--button:#1b1f2b;--label:#c8ccd6">
+<div class="sky"><h3>Névoa</h3><span class="cta">Ver a programação</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#c8ccd6"></i><i style="background:#1b1f2b"></i><i style="background:#dfe3ee"></i><i style="background:#b3b9c8"></i></p>
+<p><code>data-cores=&quot;nevoa&quot;</code></p><p><a href="modelos/programa/index.html?cores=nevoa">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="morada"><h2 id="morada">morada</h2><p>Fachadas ilustradas e comparação lado a lado.</p>
+<ul class="list">
+<li class="card" style="--top:#f6f4ec;--title:#242f28;--page:#fffdf7;--text:#242f28;--button:#2c503b;--label:#ffffff">
+<div class="sky"><h3>Linho</h3><span class="cta">Compara dois imóveis</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f6f4ec"></i><i style="background:#2c503b"></i><i style="background:#242f28"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/morada/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f7ebdc;--title:#34231d;--page:#fff7eb;--text:#34231d;--button:#85351f;--label:#ffffff">
+<div class="sky"><h3>Barro</h3><span class="cta">Compara dois imóveis</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f7ebdc"></i><i style="background:#fff7eb"></i><i style="background:#85351f"></i><i style="background:#34231d"></i></p>
+<p><code>data-cores=&quot;barro&quot;</code></p><p><a href="modelos/morada/index.html?cores=barro">Ver no site</a></p></div></li>
+<li class="card" style="--top:#eef1f4;--title:#1a2531;--page:#fafcff;--text:#1a2531;--button:#254e72;--label:#ffffff">
+<div class="sky"><h3>Ardósia</h3><span class="cta">Compara dois imóveis</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#eef1f4"></i><i style="background:#254e72"></i><i style="background:#1a2531"></i></p>
+<p><code>data-cores=&quot;ardosia&quot;</code></p><p><a href="modelos/morada/index.html?cores=ardosia">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="rota"><h2 id="rota">rota</h2><p>Mapa com pontos ligados à lista de trechos.</p>
+<ul class="list">
+<li class="card" style="--top:#102f2d;--title:#f5f3d9;--page:#173f39;--text:#f5f3d9;--button:#e5f76c;--label:#15312a">
+<div class="sky"><h3>Floresta</h3><span class="cta">Monta um percurso</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#102f2d"></i><i style="background:#173f39"></i><i style="background:#e5f76c"></i><i style="background:#f5f3d9"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/rota/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#e5f1ee;--title:#123133;--page:#f7fffb;--text:#123133;--button:#185954;--label:#ffffff">
+<div class="sky"><h3>Neblina</h3><span class="cta">Monta um percurso</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e5f1ee"></i><i style="background:#f7fffb"></i><i style="background:#185954"></i><i style="background:#123133"></i></p>
+<p><code>data-cores=&quot;neblina&quot;</code></p><p><a href="modelos/rota/index.html?cores=neblina">Ver no site</a></p></div></li>
+<li class="card" style="--top:#391f1a;--title:#fcf1df;--page:#4f2c24;--text:#fcf1df;--button:#ffbc7d;--label:#311d11">
+<div class="sky"><h3>Cobre</h3><span class="cta">Monta um percurso</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#391f1a"></i><i style="background:#4f2c24"></i><i style="background:#ffbc7d"></i><i style="background:#fcf1df"></i></p>
+<p><code>data-cores=&quot;cobre&quot;</code></p><p><a href="modelos/rota/index.html?cores=cobre">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="aula"><h2 id="aula">aula</h2><p>Formas geométricas e caderno de exercícios.</p>
+<ul class="list">
+<li class="card" style="--top:#f6efdb;--title:#292526;--page:#fffdf7;--text:#292526;--button:#243d9d;--label:#ffffff">
+<div class="sky"><h3>Caderno</h3><span class="cta">Resolve exercícios e revê respostas</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f6efdb"></i><i style="background:#fffdf7"></i><i style="background:#243d9d"></i><i style="background:#292526"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/aula/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#e1f3ea;--title:#12372e;--page:#f9fffa;--text:#12372e;--button:#075b47;--label:#ffffff">
+<div class="sky"><h3>Menta</h3><span class="cta">Resolve exercícios e revê respostas</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e1f3ea"></i><i style="background:#f9fffa"></i><i style="background:#075b47"></i><i style="background:#12372e"></i></p>
+<p><code>data-cores=&quot;menta&quot;</code></p><p><a href="modelos/aula/index.html?cores=menta">Ver no site</a></p></div></li>
+<li class="card" style="--top:#292038;--title:#fff5f4;--page:#392c49;--text:#fff5f4;--button:#f3baef;--label:#351734">
+<div class="sky"><h3>Ameixa</h3><span class="cta">Resolve exercícios e revê respostas</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#292038"></i><i style="background:#392c49"></i><i style="background:#f3baef"></i><i style="background:#fff5f4"></i></p>
+<p><code>data-cores=&quot;ameixa&quot;</code></p><p><a href="modelos/aula/index.html?cores=ameixa">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="caderno"><h2 id="caderno">caderno</h2><p>Manchete editorial com gravuras.</p>
+<ul class="list">
+<li class="card" style="--top:#fcf7e9;--title:#28221f;--page:#fffaf1;--text:#28221f;--button:#a02f19;--label:#ffffff">
+<div class="sky"><h3>Marfim</h3><span class="cta">Pesquisa e lê artigos</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#fcf7e9"></i><i style="background:#a02f19"></i><i style="background:#28221f"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/caderno/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#151e2f;--title:#f2eddd;--page:#1d2b40;--text:#f2eddd;--button:#ffa27d;--label:#37180a">
+<div class="sky"><h3>Tinta</h3><span class="cta">Pesquisa e lê artigos</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#151e2f"></i><i style="background:#1d2b40"></i><i style="background:#ffa27d"></i><i style="background:#f2eddd"></i></p>
+<p><code>data-cores=&quot;tinta&quot;</code></p><p><a href="modelos/caderno/index.html?cores=tinta">Ver no site</a></p></div></li>
+<li class="card" style="--top:#eff3e8;--title:#132c24;--page:#f8fcf0;--text:#132c24;--button:#25694b;--label:#ffffff">
+<div class="sky"><h3>Folha</h3><span class="cta">Pesquisa e lê artigos</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#eff3e8"></i><i style="background:#25694b"></i><i style="background:#132c24"></i></p>
+<p><code>data-cores=&quot;folha&quot;</code></p><p><a href="modelos/caderno/index.html?cores=folha">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="oficio"><h2 id="oficio">oficio</h2><p>Cartazes sobrepostos e ficha de orçamento.</p>
+<ul class="list">
+<li class="card" style="--top:#f36d39;--title:#241e1b;--page:#fff8e9;--text:#241e1b;--button:#26206b;--label:#ffffff">
+<div class="sky"><h3>Laranja</h3><span class="cta">Calcula e revisa um orçamento</span></div>
+<div class="body"><p>Base de cor cheia.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f36d39"></i><i style="background:#fff8e9"></i><i style="background:#26206b"></i><i style="background:#241e1b"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/oficio/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#c2e0fa;--title:#142134;--page:#f6f9fd;--text:#142134;--button:#173a64;--label:#ffffff">
+<div class="sky"><h3>Gelo</h3><span class="cta">Calcula e revisa um orçamento</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#c2e0fa"></i><i style="background:#f6f9fd"></i><i style="background:#173a64"></i><i style="background:#142134"></i></p>
+<p><code>data-cores=&quot;gelo&quot;</code></p><p><a href="modelos/oficio/index.html?cores=gelo">Ver no site</a></p></div></li>
+<li class="card" style="--top:#d0e968;--title:#18251e;--page:#f8fbea;--text:#18251e;--button:#203e26;--label:#ffffff">
+<div class="sky"><h3>Lima</h3><span class="cta">Calcula e revisa um orçamento</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#d0e968"></i><i style="background:#f8fbea"></i><i style="background:#203e26"></i><i style="background:#18251e"></i></p>
+<p><code>data-cores=&quot;lima&quot;</code></p><p><a href="modelos/oficio/index.html?cores=lima">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="sessao"><h2 id="sessao">sessao</h2><p>Pôster e mapa de assentos.</p>
+<ul class="list">
+<li class="card" style="--top:#100f19;--title:#f8f5fb;--page:#211f30;--text:#f8f5fb;--button:#ffaf90;--label:#25171b">
+<div class="sky"><h3>Órbita</h3><span class="cta">Escolhe sessão e lugares</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#100f19"></i><i style="background:#211f30"></i><i style="background:#ffaf90"></i><i style="background:#f8f5fb"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/sessao/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#0a1e2d;--title:#ecfaff;--page:#0f3141;--text:#ecfaff;--button:#76e2fa;--label:#08212d">
+<div class="sky"><h3>Azul</h3><span class="cta">Escolhe sessão e lugares</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#0a1e2d"></i><i style="background:#0f3141"></i><i style="background:#76e2fa"></i><i style="background:#ecfaff"></i></p>
+<p><code>data-cores=&quot;azul&quot;</code></p><p><a href="modelos/sessao/index.html?cores=azul">Ver no site</a></p></div></li>
+<li class="card" style="--top:#301520;--title:#ffeef3;--page:#452030;--text:#ffeef3;--button:#ffd15f;--label:#301924">
+<div class="sky"><h3>Veludo</h3><span class="cta">Escolhe sessão e lugares</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#301520"></i><i style="background:#452030"></i><i style="background:#ffd15f"></i><i style="background:#ffeef3"></i></p>
+<p><code>data-cores=&quot;veludo&quot;</code></p><p><a href="modelos/sessao/index.html?cores=veludo">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="atelier"><h2 id="atelier">atelier</h2><p>Vista em perspectiva com veios de madeira e régua de largura.</p>
+<ul class="list">
+<li class="card" style="--top:#f4efe5;--title:#332a22;--page:#e5ded1;--text:#332a22;--button:#844022;--label:#ffffff">
+<div class="sky"><h3>Freijó</h3><span class="cta">Calcular a estante</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f4efe5"></i><i style="background:#e5ded1"></i><i style="background:#844022"></i><i style="background:#332a22"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/atelier/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#eeeeee;--title:#213229;--page:#dbe0ce;--text:#213229;--button:#304f39;--label:#ffffff">
+<div class="sky"><h3>Oliva</h3><span class="cta">Calcular a estante</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#eeeeee"></i><i style="background:#dbe0ce"></i><i style="background:#304f39"></i><i style="background:#213229"></i></p>
+<p><code>data-cores=&quot;oliva&quot;</code></p><p><a href="modelos/atelier/index.html?cores=oliva">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f0f3f5;--title:#202c48;--page:#dbe0e6;--text:#202c48;--button:#284a87;--label:#ffffff">
+<div class="sky"><h3>Lápis</h3><span class="cta">Calcular a estante</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f0f3f5"></i><i style="background:#dbe0e6"></i><i style="background:#284a87"></i><i style="background:#202c48"></i></p>
+<p><code>data-cores=&quot;lapis&quot;</code></p><p><a href="modelos/atelier/index.html?cores=lapis">Ver no site</a></p></div></li>
+<li class="card" style="--top:#1e2529;--title:#f9eddc;--page:#303a3e;--text:#f9eddc;--button:#e7b489;--label:#1f2121">
+<div class="sky"><h3>Noite</h3><span class="cta">Calcular a estante</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#1e2529"></i><i style="background:#303a3e"></i><i style="background:#e7b489"></i><i style="background:#f9eddc"></i></p>
+<p><code>data-cores=&quot;noite&quot;</code></p><p><a href="modelos/atelier/index.html?cores=noite">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="vinco"><h2 id="vinco">vinco</h2><p>Dupla de páginas com gravuras de roupas sobre fundos de cor.</p>
+<ul class="list">
+<li class="card" style="--top:#f7ede9;--title:#321b23;--page:#ebd9d1;--text:#321b23;--button:#921d39;--label:#ffffff">
+<div class="sky"><h3>Carmim</h3><span class="cta">Montar uma combinação</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f7ede9"></i><i style="background:#ebd9d1"></i><i style="background:#921d39"></i><i style="background:#321b23"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/vinco/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#ede9fa;--title:#261936;--page:#d7cfed;--text:#261936;--button:#4d3289;--label:#ffffff">
+<div class="sky"><h3>Lavanda</h3><span class="cta">Montar uma combinação</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#ede9fa"></i><i style="background:#d7cfed"></i><i style="background:#4d3289"></i><i style="background:#261936"></i></p>
+<p><code>data-cores=&quot;lavanda&quot;</code></p><p><a href="modelos/vinco/index.html?cores=lavanda">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f0eddd;--title:#1f3424;--page:#d5dfcd;--text:#1f3424;--button:#1a513b;--label:#ffffff">
+<div class="sky"><h3>Bosque</h3><span class="cta">Montar uma combinação</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f0eddd"></i><i style="background:#d5dfcd"></i><i style="background:#1a513b"></i><i style="background:#1f3424"></i></p>
+<p><code>data-cores=&quot;bosque&quot;</code></p><p><a href="modelos/vinco/index.html?cores=bosque">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f7f7f5;--title:#1d1c1c;--page:#dddbd6;--text:#1d1c1c;--button:#212121;--label:#ffffff">
+<div class="sky"><h3>Editorial</h3><span class="cta">Montar uma combinação</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f7f7f5"></i><i style="background:#dddbd6"></i><i style="background:#212121"></i></p>
+<p><code>data-cores=&quot;editorial&quot;</code></p><p><a href="modelos/vinco/index.html?cores=editorial">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="radio"><h2 id="radio">radio</h2><p>Mostrador analógico, ondas e faixas com marcações de horário.</p>
+<ul class="list">
+<li class="card" style="--top:#161b16;--title:#e5f0d7;--page:#262e25;--text:#e5f0d7;--button:#c3f168;--label:#14200d">
+<div class="sky"><h3>Fósforo</h3><span class="cta">Montar uma grade pessoal</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#161b16"></i><i style="background:#262e25"></i><i style="background:#c3f168"></i><i style="background:#e5f0d7"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/radio/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#11172b;--title:#f4f8ff;--page:#1f2c4a;--text:#f4f8ff;--button:#8abfff;--label:#091733">
+<div class="sky"><h3>Cobalto</h3><span class="cta">Montar uma grade pessoal</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#11172b"></i><i style="background:#1f2c4a"></i><i style="background:#8abfff"></i><i style="background:#f4f8ff"></i></p>
+<p><code>data-cores=&quot;cobalto&quot;</code></p><p><a href="modelos/radio/index.html?cores=cobalto">Ver no site</a></p></div></li>
+<li class="card" style="--top:#241525;--title:#fee8f4;--page:#38233a;--text:#fee8f4;--button:#f6aadd;--label:#230b24">
+<div class="sky"><h3>Amora</h3><span class="cta">Montar uma grade pessoal</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#241525"></i><i style="background:#38233a"></i><i style="background:#f6aadd"></i><i style="background:#fee8f4"></i></p>
+<p><code>data-cores=&quot;amora&quot;</code></p><p><a href="modelos/radio/index.html?cores=amora">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="horta"><h2 id="horta">horta</h2><p>Ilustrações botânicas, etiquetas por unidade e lista de compras.</p>
+<ul class="list">
+<li class="card" style="--top:#f6f3dd;--title:#1e361f;--page:#e9e9cf;--text:#1e361f;--button:#254f2e;--label:#ffffff">
+<div class="sky"><h3>Folha</h3><span class="cta">Somar a cesta</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f6f3dd"></i><i style="background:#e9e9cf"></i><i style="background:#254f2e"></i><i style="background:#1e361f"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/horta/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#fbf0e9;--title:#44213e;--page:#efded6;--text:#44213e;--button:#753453;--label:#ffffff">
+<div class="sky"><h3>Figo</h3><span class="cta">Somar a cesta</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#fbf0e9"></i><i style="background:#efded6"></i><i style="background:#753453"></i><i style="background:#44213e"></i></p>
+<p><code>data-cores=&quot;figo&quot;</code></p><p><a href="modelos/horta/index.html?cores=figo">Ver no site</a></p></div></li>
+<li class="card" style="--top:#fff4d9;--title:#54290f;--page:#f4e7c7;--text:#54290f;--button:#92360c;--label:#ffffff">
+<div class="sky"><h3>Caju</h3><span class="cta">Somar a cesta</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#fff4d9"></i><i style="background:#f4e7c7"></i><i style="background:#92360c"></i><i style="background:#54290f"></i></p>
+<p><code>data-cores=&quot;caju&quot;</code></p><p><a href="modelos/horta/index.html?cores=caju">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="peca"><h2 id="peca">peca</h2><p>Esculturas de cerâmica, legendas de acervo e percurso numerado.</p>
+<ul class="list">
+<li class="card" style="--top:#f1e8db;--title:#2c211d;--page:#e1d7c8;--text:#2c211d;--button:#843717;--label:#ffffff">
+<div class="sky"><h3>Terracota</h3><span class="cta">Planejar uma visita</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f1e8db"></i><i style="background:#e1d7c8"></i><i style="background:#843717"></i><i style="background:#2c211d"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/peca/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#22201f;--title:#f1ebe3;--page:#332f2c;--text:#f1ebe3;--button:#eac6a0;--label:#191514">
+<div class="sky"><h3>Basalto</h3><span class="cta">Planejar uma visita</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#22201f"></i><i style="background:#332f2c"></i><i style="background:#eac6a0"></i><i style="background:#f1ebe3"></i></p>
+<p><code>data-cores=&quot;basalto&quot;</code></p><p><a href="modelos/peca/index.html?cores=basalto">Ver no site</a></p></div></li>
+<li class="card" style="--top:#e6eee9;--title:#152f35;--page:#cfdfdc;--text:#152f35;--button:#125761;--label:#ffffff">
+<div class="sky"><h3>Oceano</h3><span class="cta">Planejar uma visita</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e6eee9"></i><i style="background:#cfdfdc"></i><i style="background:#125761"></i><i style="background:#152f35"></i></p>
+<p><code>data-cores=&quot;oceano&quot;</code></p><p><a href="modelos/peca/index.html?cores=oceano">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="foco"><h2 id="foco">foco</h2><p>Mesa de luz com duas iluminações da mesma natureza-morta.</p>
+<ul class="list">
+<li class="card" style="--top:#181919;--title:#f1f0eb;--page:#282927;--text:#f1f0eb;--button:#f5edca;--label:#201f19">
+<div class="sky"><h3>Prata</h3><span class="cta">Comparar a iluminação</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#181919"></i><i style="background:#282927"></i><i style="background:#f5edca"></i><i style="background:#f1f0eb"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/foco/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#151932;--title:#edf1ff;--page:#232947;--text:#edf1ff;--button:#aab7ff;--label:#12162d">
+<div class="sky"><h3>Safira</h3><span class="cta">Comparar a iluminação</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#151932"></i><i style="background:#232947"></i><i style="background:#aab7ff"></i><i style="background:#edf1ff"></i></p>
+<p><code>data-cores=&quot;safira&quot;</code></p><p><a href="modelos/foco/index.html?cores=safira">Ver no site</a></p></div></li>
+<li class="card" style="--top:#231b19;--title:#f6e9e2;--page:#342724;--text:#f6e9e2;--button:#f3b996;--label:#281818">
+<div class="sky"><h3>Bronze</h3><span class="cta">Comparar a iluminação</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#231b19"></i><i style="background:#342724"></i><i style="background:#f3b996"></i><i style="background:#f6e9e2"></i></p>
+<p><code>data-cores=&quot;bronze&quot;</code></p><p><a href="modelos/foco/index.html?cores=bronze">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="trama"><h2 id="trama">trama</h2><p>Planta de escritório com mobiliário desenhado e seletor por capacidade.</p>
+<ul class="list">
+<li class="card" style="--top:#edf2fa;--title:#182d4d;--page:#dbe5f1;--text:#182d4d;--button:#164aa3;--label:#ffffff">
+<div class="sky"><h3>Planta</h3><span class="cta">Encontrar uma sala</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#edf2fa"></i><i style="background:#dbe5f1"></i><i style="background:#164aa3"></i><i style="background:#182d4d"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/trama/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f4f3ef;--title:#242720;--page:#e7e5df;--text:#242720;--button:#343931;--label:#ffffff">
+<div class="sky"><h3>Granito</h3><span class="cta">Encontrar uma sala</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f4f3ef"></i><i style="background:#e7e5df"></i><i style="background:#343931"></i><i style="background:#242720"></i></p>
+<p><code>data-cores=&quot;granito&quot;</code></p><p><a href="modelos/trama/index.html?cores=granito">Ver no site</a></p></div></li>
+<li class="card" style="--top:#e8f2ed;--title:#133931;--page:#d3e6dc;--text:#133931;--button:#086053;--label:#ffffff">
+<div class="sky"><h3>Sálvia</h3><span class="cta">Encontrar uma sala</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e8f2ed"></i><i style="background:#d3e6dc"></i><i style="background:#086053"></i><i style="background:#133931"></i></p>
+<p><code>data-cores=&quot;salvia&quot;</code></p><p><a href="modelos/trama/index.html?cores=salvia">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="nuvem"><h2 id="nuvem">nuvem</h2><p>Console escuro com servidores em perspectiva e recibo de custos.</p>
+<ul class="list">
+<li class="card" style="--top:#0d1323;--title:#eaf2ff;--page:#172138;--text:#eaf2ff;--button:#72ead2;--label:#0a2b27">
+<div class="sky"><h3>Aurora</h3><span class="cta">Estimar o gasto mensal por servidor, armazenamento e tráfego</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#0d1323"></i><i style="background:#172138"></i><i style="background:#72ead2"></i><i style="background:#eaf2ff"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/nuvem/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f2f5fc;--title:#152342;--page:#ffffff;--text:#152342;--button:#384fa4;--label:#ffffff">
+<div class="sky"><h3>Bruma</h3><span class="cta">Estimar o gasto mensal por servidor, armazenamento e tráfego</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f2f5fc"></i><i style="background:#384fa4"></i><i style="background:#152342"></i></p>
+<p><code>data-cores=&quot;bruma&quot;</code></p><p><a href="modelos/nuvem/index.html?cores=bruma">Ver no site</a></p></div></li>
+<li class="card" style="--top:#211419;--title:#fff1e9;--page:#322226;--text:#fff1e9;--button:#ff9e78;--label:#371a0a">
+<div class="sky"><h3>Brasa</h3><span class="cta">Estimar o gasto mensal por servidor, armazenamento e tráfego</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#211419"></i><i style="background:#322226"></i><i style="background:#ff9e78"></i><i style="background:#fff1e9"></i></p>
+<p><code>data-cores=&quot;brasa&quot;</code></p><p><a href="modelos/nuvem/index.html?cores=brasa">Ver no site</a></p></div></li>
+<li class="card" style="--top:#062732;--title:#ecffff;--page:#0a3643;--text:#ecffff;--button:#92dcff;--label:#092433">
+<div class="sky"><h3>Lago</h3><span class="cta">Estimar o gasto mensal por servidor, armazenamento e tráfego</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#062732"></i><i style="background:#0a3643"></i><i style="background:#92dcff"></i><i style="background:#ecffff"></i></p>
+<p><code>data-cores=&quot;lago&quot;</code></p><p><a href="modelos/nuvem/index.html?cores=lago">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="farol"><h2 id="farol">farol</h2><p>Boletim com farol vetorial, indicadores de serviço e histórico expansível.</p>
+<ul class="list">
+<li class="card" style="--top:#f1f7f3;--title:#112f2d;--page:#ffffff;--text:#112f2d;--button:#006854;--label:#ffffff">
+<div class="sky"><h3>Maré</h3><span class="cta">Pesquisar e filtrar ocorrências por situação e ler atualizações</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f1f7f3"></i><i style="background:#ffffff"></i><i style="background:#006854"></i><i style="background:#112f2d"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/farol/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#10182b;--title:#f3f2ff;--page:#1b263e;--text:#f3f2ff;--button:#bbbcff;--label:#141737">
+<div class="sky"><h3>Luar</h3><span class="cta">Pesquisar e filtrar ocorrências por situação e ler atualizações</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#10182b"></i><i style="background:#1b263e"></i><i style="background:#bbbcff"></i><i style="background:#f3f2ff"></i></p>
+<p><code>data-cores=&quot;luar&quot;</code></p><p><a href="modelos/farol/index.html?cores=luar">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f4f6ff;--title:#101f48;--page:#ffffff;--text:#101f48;--button:#144bb6;--label:#ffffff">
+<div class="sky"><h3>Cobalto</h3><span class="cta">Pesquisar e filtrar ocorrências por situação e ler atualizações</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f4f6ff"></i><i style="background:#144bb6"></i><i style="background:#101f48"></i></p>
+<p><code>data-cores=&quot;cobalto&quot;</code></p><p><a href="modelos/farol/index.html?cores=cobalto">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="cofre"><h2 id="cofre">cofre</h2><p>Ficha de almoxarifado com etiquetas técnicas e extrato de movimentações.</p>
+<ul class="list">
+<li class="card" style="--top:#ece9df;--title:#27251c;--page:#fffdf5;--text:#27251c;--button:#8f340f;--label:#ffffff">
+<div class="sky"><h3>Oficina</h3><span class="cta">Registrar saídas e devoluções com limites e desfazer a última operação</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#ece9df"></i><i style="background:#fffdf5"></i><i style="background:#8f340f"></i><i style="background:#27251c"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/cofre/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#271e18;--title:#fff1de;--page:#372920;--text:#fff1de;--button:#ffa765;--label:#301b08">
+<div class="sky"><h3>Forja</h3><span class="cta">Registrar saídas e devoluções com limites e desfazer a última operação</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#271e18"></i><i style="background:#372920"></i><i style="background:#ffa765"></i><i style="background:#fff1de"></i></p>
+<p><code>data-cores=&quot;forja&quot;</code></p><p><a href="modelos/cofre/index.html?cores=forja">Ver no site</a></p></div></li>
+<li class="card" style="--top:#edf0f5;--title:#1f2c42;--page:#ffffff;--text:#1f2c42;--button:#264c87;--label:#ffffff">
+<div class="sky"><h3>Frio</h3><span class="cta">Registrar saídas e devoluções com limites e desfazer a última operação</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#edf0f5"></i><i style="background:#ffffff"></i><i style="background:#264c87"></i><i style="background:#1f2c42"></i></p>
+<p><code>data-cores=&quot;frio&quot;</code></p><p><a href="modelos/cofre/index.html?cores=frio">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="trilho"><h2 id="trilho">trilho</h2><p>Cartaz ferroviário com paisagem vetorial e bilhetes de horários.</p>
+<ul class="list">
+<li class="card" style="--top:#fff3da;--title:#23253d;--page:#fffdf7;--text:#23253d;--button:#a33312;--label:#ffffff">
+<div class="sky"><h3>Veraneio</h3><span class="cta">Comparar viagens por horário, duração ou tarifa e inverter o trajeto</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#fff3da"></i><i style="background:#fffdf7"></i><i style="background:#a33312"></i><i style="background:#23253d"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/trilho/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#e6efde;--title:#222f21;--page:#fffff1;--text:#222f21;--button:#215839;--label:#ffffff">
+<div class="sky"><h3>Bosque</h3><span class="cta">Comparar viagens por horário, duração ou tarifa e inverter o trajeto</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e6efde"></i><i style="background:#fffff1"></i><i style="background:#215839"></i><i style="background:#222f21"></i></p>
+<p><code>data-cores=&quot;bosque&quot;</code></p><p><a href="modelos/trilho/index.html?cores=bosque">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f8ecf1;--title:#33223c;--page:#fffbfc;--text:#33223c;--button:#763065;--label:#ffffff">
+<div class="sky"><h3>Uva</h3><span class="cta">Comparar viagens por horário, duração ou tarifa e inverter o trajeto</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f8ecf1"></i><i style="background:#fffbfc"></i><i style="background:#763065"></i><i style="background:#33223c"></i></p>
+<p><code>data-cores=&quot;uva&quot;</code></p><p><a href="modelos/trilho/index.html?cores=uva">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="turno"><h2 id="turno">turno</h2><p>Agenda semanal em papel com grade de turnos, carimbo e contagem de horas.</p>
+<ul class="list">
+<li class="card" style="--top:#faf0e9;--title:#43222a;--page:#fffdf9;--text:#43222a;--button:#962e46;--label:#ffffff">
+<div class="sky"><h3>Goiaba</h3><span class="cta">Distribuir pessoas por turno, evitar conflitos e identificar vagas</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#faf0e9"></i><i style="background:#fffdf9"></i><i style="background:#962e46"></i><i style="background:#43222a"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/turno/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#e8f3f6;--title:#152d3e;--page:#ffffff;--text:#152d3e;--button:#145771;--label:#ffffff">
+<div class="sky"><h3>Oceano</h3><span class="cta">Distribuir pessoas por turno, evitar conflitos e identificar vagas</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#e8f3f6"></i><i style="background:#ffffff"></i><i style="background:#145771"></i><i style="background:#152d3e"></i></p>
+<p><code>data-cores=&quot;oceano&quot;</code></p><p><a href="modelos/turno/index.html?cores=oceano">Ver no site</a></p></div></li>
+<li class="card" style="--top:#f0ecdc;--title:#2f3020;--page:#fffef9;--text:#2f3020;--button:#695123;--label:#ffffff">
+<div class="sky"><h3>Terra</h3><span class="cta">Distribuir pessoas por turno, evitar conflitos e identificar vagas</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f0ecdc"></i><i style="background:#fffef9"></i><i style="background:#695123"></i><i style="background:#2f3020"></i></p>
+<p><code>data-cores=&quot;terra&quot;</code></p><p><a href="modelos/turno/index.html?cores=terra">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="prisma"><h2 id="prisma">prisma</h2><p>Bancada de cores com amostras tipográficas e razão de contraste.</p>
+<ul class="list">
+<li class="card" style="--top:#f6f5f2;--title:#181822;--page:#ffffff;--text:#181822;--button:#4436ab;--label:#ffffff">
+<div class="sky"><h3>Giz</h3><span class="cta">Construir uma paleta, medir contraste entre fundo e texto e obter variáveis CSS</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#f6f5f2"></i><i style="background:#4436ab"></i><i style="background:#181822"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/prisma/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#eaf0e6;--title:#142e27;--page:#f7fff9;--text:#142e27;--button:#265532;--label:#ffffff">
+<div class="sky"><h3>Musgo</h3><span class="cta">Construir uma paleta, medir contraste entre fundo e texto e obter variáveis CSS</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#eaf0e6"></i><i style="background:#f7fff9"></i><i style="background:#265532"></i><i style="background:#142e27"></i></p>
+<p><code>data-cores=&quot;musgo&quot;</code></p><p><a href="modelos/prisma/index.html?cores=musgo">Ver no site</a></p></div></li>
+<li class="card" style="--top:#2d1830;--title:#fff4fa;--page:#3d2541;--text:#fff4fa;--button:#ffbaed;--label:#341830">
+<div class="sky"><h3>Ameixa</h3><span class="cta">Construir uma paleta, medir contraste entre fundo e texto e obter variáveis CSS</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#2d1830"></i><i style="background:#3d2541"></i><i style="background:#ffbaed"></i><i style="background:#fff4fa"></i></p>
+<p><code>data-cores=&quot;ameixa&quot;</code></p><p><a href="modelos/prisma/index.html?cores=ameixa">Ver no site</a></p></div></li>
+</ul></section>
+<section aria-labelledby="circuito"><h2 id="circuito">circuito</h2><p>Estação de montagem com gabinete vetorial e resumo de peças.</p>
+<ul class="list">
+<li class="card" style="--top:#131615;--title:#f6f9f4;--page:#212722;--text:#f6f9f4;--button:#b8f655;--label:#142504">
+<div class="sky"><h3>Pulso</h3><span class="cta">Combinar peças, calcular o custo e conferir soquete e potência</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#131615"></i><i style="background:#212722"></i><i style="background:#b8f655"></i><i style="background:#f6f9f4"></i></p>
+<p><code>sem atributo (padrão)</code></p><p><a href="modelos/circuito/index.html">Ver no site</a></p></div></li>
+<li class="card" style="--top:#edf1f8;--title:#151d33;--page:#ffffff;--text:#151d33;--button:#3342ac;--label:#ffffff">
+<div class="sky"><h3>Neve</h3><span class="cta">Combinar peças, calcular o custo e conferir soquete e potência</span></div>
+<div class="body"><p>Base clara.</p>
+<p class="tones" aria-hidden="true"><i style="background:#edf1f8"></i><i style="background:#ffffff"></i><i style="background:#3342ac"></i><i style="background:#151d33"></i></p>
+<p><code>data-cores=&quot;neve&quot;</code></p><p><a href="modelos/circuito/index.html?cores=neve">Ver no site</a></p></div></li>
+<li class="card" style="--top:#171326;--title:#f5efff;--page:#282039;--text:#f5efff;--button:#e6a0ff;--label:#220c2f">
+<div class="sky"><h3>Eclipse</h3><span class="cta">Combinar peças, calcular o custo e conferir soquete e potência</span></div>
+<div class="body"><p>Base escura.</p>
+<p class="tones" aria-hidden="true"><i style="background:#171326"></i><i style="background:#282039"></i><i style="background:#e6a0ff"></i><i style="background:#f5efff"></i></p>
+<p><code>data-cores=&quot;eclipse&quot;</code></p><p><a href="modelos/circuito/index.html?cores=eclipse">Ver no site</a></p></div></li>
+</ul></section>
+</main>
+</body>
+</html>

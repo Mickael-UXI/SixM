@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="botica" data-whatsapp="5500000000000" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Alecrim | Cuidado para o corpo</title>
+<meta name="description" content="Sabonete, óleo, creme e colônia feitos em pequenos lotes.">
+<meta property="og:title" content="Casa Alecrim, cuidado para o corpo">
+<meta property="og:description" content="Quatro produtos para o banho e para depois dele. Pedido pela sacola, combinado por mensagem.">
+<meta name="theme-color" content="#e6e8e0">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-display: swap; src: url("fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; src: url("fonts/instrument-sans-latin-standard-normal.woff2") format("woff2"); }
+:root { --bg: #e6e8e0; --ink: #1d281f; --mute: #4a564b; --accent: #2c4a35; --line: #b9bfb2; --paper: #f4f5ef; --on-accent: #eef1e8; --wall: #c6ccbb; --light: #eef0e2; --stone: #a9ab9e; --stone-edge: #c4c6ba; --field-1: #c6ccbb; --field-2: #d6cfbd; --field-3: #bcc7cb; --field-4: #cbc4cf; --edge: #747b6f; }
+/* Color sets: pick one with <html data-cores="name">. */
+[data-cores="argila"] { --bg: #ede5dd; --ink: #2b1d18; --mute: #5c4b44; --accent: #6b3326; --line: #cdbfb4; --paper: #f8f3ee; --on-accent: #f8efe8; --wall: #d9c6b8; --light: #f1e4d8; --stone: #b4a093; --stone-edge: #cdbdb0; --field-1: #d9c6b8; --field-2: #e0d3bd; --field-3: #c9c6c0; --field-4: #d5bfc0; --edge: #87756a; }
+[data-cores="azul"] { --bg: #e3e8ec; --ink: #17222c; --mute: #46545f; --accent: #22405c; --line: #b6c1c9; --paper: #f2f5f7; --on-accent: #edf3f7; --wall: #b9c8d3; --light: #dfe9ef; --stone: #98a5ae; --stone-edge: #bac5cd; --field-1: #b9c8d3; --field-2: #d2d3cc; --field-3: #c3cfd6; --field-4: #c4c3d3; --edge: #6d7a84; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.6 "Instrument Sans", sans-serif; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { font-family: "Newsreader", serif; font-weight: 360; line-height: 1.08; text-wrap: balance; }
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: .75rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+header a, header button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-decoration: none; background: none; border: 0; }
+header nav { display: flex; gap: 1.75rem; }
+header .mark { font-family: "Newsreader", serif; font-size: 1.6rem; }
+header .bag-button { justify-self: end; text-decoration: underline; text-underline-offset: 6px; }
+.hero { display: grid; grid-template-columns: 7fr 5fr; min-height: min(46rem, calc(100svh - 70px)); }
+.hero svg.still { width: 100%; height: 100%; display: block; }
+.hero .words { align-self: center; padding: clamp(2rem, 5vw, 5rem); }
+.hero h1 { font-size: clamp(2.6rem, 4.8vw, 4.6rem); }
+.hero p { margin: 1.5rem 0 2rem; color: var(--mute); font-size: 1.15rem; max-width: 26rem; }
+.button { min-height: 52px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1.75rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; text-decoration: none; transition: background-color .3s, color .3s; }
+.button:hover { background: transparent; color: var(--accent); }
+.light-shaft { opacity: .85; animation: sun 4.5s ease-out both; }
+@keyframes sun { from { transform: translateX(-60px); opacity: .3; } to { transform: none; opacity: .85; } }
+.shelf { padding: clamp(4rem, 9vw, 7rem) 0; }
+.shelf h2, .ritual h2, .visit h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+.shelf-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; padding-inline: clamp(1rem, 4vw, 3rem); }
+.arrows { display: flex; gap: .5rem; }
+.arrows button { min-height: 48px; padding: 0 1.1rem; background: none; border: 1px solid var(--ink); }
+.arrows button[aria-disabled="true"] { opacity: .45; cursor: default; }
+.products { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(17rem, 1fr); gap: 1px; background: var(--line); }
+.rail { margin-top: 2.5rem; overflow-x: auto; border-block: 1px solid var(--line); }
+/* Snapping is for the finger. With a mouse, WebKitGTK loses the click on a half visible product. */
+@media (pointer: coarse) { .rail { scroll-snap-type: x mandatory; } }
+.rail:focus-visible { outline-offset: -4px; }
+.products li { background: var(--bg); scroll-snap-align: start; display: flex; flex-direction: column; }
+.field { background: var(--field); aspect-ratio: 4 / 5; display: grid; place-items: end center; overflow: hidden; }
+.field img { width: 100%; height: 100%; object-fit: cover; }
+.field svg { height: 78%; margin-bottom: 9%; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.products li:hover .field svg { transform: translateY(-14px); }
+.info { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+.info h3 { font-size: 1.6rem; }
+.info p { color: var(--mute); flex: 1; }
+.variants { border: 0; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.variants legend { float: left; width: 100%; margin-bottom: .35rem; color: var(--mute); }
+.variants label { position: relative; display: inline-flex; }
+.variants input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.variants span { min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; border: 1px solid var(--edge); }
+.variants input:checked + span { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.variants input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* The whole row is the button; the price stays in the page when there is no script. */
+.buy { position: relative; min-height: 48px; margin-top: .75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0 1rem; border: 1px solid var(--ink); transition: background-color .3s, color .3s; }
+html:not(.js) .buy { padding: 0; border: 0; min-height: 0; }
+.buy button { min-height: 46px; background: none; border: 0; text-align: left; }
+.buy button::after { content: ""; position: absolute; inset: -1px; }
+.buy button:focus-visible { outline: 0; }
+.buy:has(button:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.js .buy:hover { background: var(--ink); color: var(--bg); }
+.price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ritual { display: grid; grid-template-columns: 5fr 7fr; gap: 3rem; padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem); background: var(--paper); }
+.ritual ol { list-style: none; counter-reset: step; border-top: 1px solid var(--line); }
+.ritual li { counter-increment: step; display: grid; grid-template-columns: 4rem 1fr; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+.ritual li::before { content: counter(step); font-family: "Newsreader", serif; font-size: 2.4rem; line-height: 1; }
+.ritual h3 { font-size: 1.7rem; }
+.ritual p { color: var(--mute); max-width: 32rem; }
+.visit { text-align: center; padding: clamp(4rem, 10vw, 8rem) 1rem; background: var(--accent); color: var(--on-accent); }
+.visit p { max-width: 30rem; margin: 1.25rem auto 2rem; }
+.visit .button { background: var(--on-accent); border-color: var(--on-accent); color: var(--accent); }
+.visit .button:hover { background: transparent; color: var(--on-accent); }
+.visit .button.btn:focus-visible { outline-color: #fff; }
+footer { padding: 2rem clamp(1rem, 4vw, 3rem); color: var(--mute); }
+dialog { margin: 0 0 0 auto; height: 100%; max-height: 100%; width: min(100%, 26rem); border: 0; padding: 1.5rem; background: var(--paper); color: var(--ink); }
+dialog[open] { display: flex; flex-direction: column; animation: slide .45s cubic-bezier(.2, .8, .2, 1); }
+dialog::backdrop { background: rgb(20 28 22 / .45); }
+@keyframes slide { from { transform: translateX(100%); } }
+.bag-head { display: flex; justify-content: space-between; align-items: center; }
+.bag-head h2 { font-size: 2rem; }
+.bag-head button { min-height: 44px; min-width: 44px; background: none; border: 0; text-decoration: underline; }
+/* A shade at the edge says there are more items above or below; it leaves when the list ends. */
+#lines { list-style: none; flex: 1; overflow-y: auto; margin-block: 1rem; background: linear-gradient(var(--paper) 40%, transparent) top / 100% 2rem local, linear-gradient(transparent, var(--paper) 60%) bottom / 100% 2rem local, linear-gradient(rgb(0 0 0 / .16), transparent) top / 100% .75rem scroll, linear-gradient(transparent, rgb(0 0 0 / .16)) bottom / 100% .75rem scroll; background-repeat: no-repeat; }
+#lines li { display: grid; grid-template-columns: 1fr auto; gap: .5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: center; }
+#lines .qty { display: flex; align-items: center; gap: .5rem; }
+#lines small { display: block; color: var(--mute); font-size: 1rem; }
+#lines .qty output { min-width: 2ch; text-align: center; font-variant-numeric: tabular-nums; }
+#lines .qty button { width: 44px; height: 44px; background: none; border: 1px solid var(--edge); }
+#lines .qty button:hover { border-color: var(--ink); }
+.bag-note { margin: -.5rem 0 1rem; color: var(--mute); }
+#send { width: 100%; }
+.total { display: flex; justify-content: space-between; gap: 1rem; font-family: "Newsreader", serif; font-size: 1.35rem; margin-bottom: 1rem; }
+@media (max-width: 820px) {
+  header { grid-template-columns: 1fr auto; }
+  header .mark { grid-row: 1; grid-column: 1; }
+  header .bag-button { grid-row: 1; grid-column: 2; }
+  header nav { grid-row: 2; grid-column: 1 / -1; justify-content: center; }
+  .hero { grid-template-columns: 1fr; }
+  .hero svg.still { height: auto; aspect-ratio: 1; max-height: 40svh; }
+  .hero .words { padding-inline: clamp(1rem, 4vw, 3rem); }
+  .ritual { grid-template-columns: 1fr; }
+  .products { grid-auto-columns: 82%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .light-shaft, dialog[open] { animation: none; }
+  .field svg, .button, .buy { transition: none; }
+}
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#produtos">Ir para os produtos</a>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <linearGradient id="amber"><stop offset="0" stop-color="#3a1f08"/><stop offset=".28" stop-color="#a96a22"/><stop offset=".45" stop-color="#7a4713"/><stop offset="1" stop-color="#2f1906"/></linearGradient>
+    <linearGradient id="clear"><stop offset="0" stop-color="#9fae98"/><stop offset=".3" stop-color="#eef2e6"/><stop offset=".55" stop-color="#cbd6c0"/><stop offset="1" stop-color="#8d9d87"/></linearGradient>
+    <linearGradient id="tin"><stop offset="0" stop-color="#8e918a"/><stop offset=".35" stop-color="#eceee6"/><stop offset=".6" stop-color="#b9bcb2"/><stop offset="1" stop-color="#7d8079"/></linearGradient>
+    <symbol id="pump" viewBox="0 0 120 260">
+      <path fill="#1c1d1a" d="M52 8h44v12H68v20h-16z"/><rect x="48" y="40" width="24" height="26" fill="#2a2b27"/>
+      <path fill="url(#amber)" d="M44 66h32c18 6 32 18 32 38v146q0 8-8 8H20q-8 0-8-8V104c0-20 14-32 32-38z"/>
+      <rect x="22" y="138" width="76" height="80" fill="#f1f0e6"/><text x="60" y="163" text-anchor="middle" font-family="Newsreader" font-size="10" fill="#1d281f" data-rotulo-marca>Casa Alecrim</text><path d="M34 176h52" stroke="#1d281f" stroke-width=".6"/><text x="60" y="194" text-anchor="middle" font-family="Instrument Sans" font-size="9" fill="#1d281f">sabonete líquido</text><text x="60" y="208" text-anchor="middle" font-family="Instrument Sans" font-size="8" fill="#4a564b">300 ml</text>
+    </symbol>
+    <symbol id="dropper" viewBox="0 0 120 260">
+      <rect x="49" y="42" width="22" height="34" rx="9" fill="#1c1d1a"/><rect x="42" y="74" width="36" height="28" fill="#2a2b27"/>
+      <path fill="url(#amber)" d="M40 102h40q16 4 16 24v124q0 8-8 8H32q-8 0-8-8V126q0-20 16-24z"/>
+      <rect x="31" y="148" width="58" height="74" fill="#f1f0e6"/><text x="60" y="172" text-anchor="middle" font-family="Newsreader" font-size="7.4" fill="#1d281f" data-rotulo-marca>Casa Alecrim</text><path d="M40 182h40" stroke="#1d281f" stroke-width=".6"/><text x="60" y="199" text-anchor="middle" font-family="Instrument Sans" font-size="7.8" fill="#1d281f">óleo corporal</text><text x="60" y="213" text-anchor="middle" font-family="Instrument Sans" font-size="8" fill="#4a564b">100 ml</text>
+    </symbol>
+    <symbol id="tube" viewBox="0 0 120 260">
+      <path fill="url(#tin)" d="M22 62h76l-12 160H34z"/><path stroke="#6d706a" stroke-width="1" d="M22 68h76M23 74h74"/><rect x="36" y="222" width="48" height="36" fill="#2a2b27"/>
+      <text x="60" y="118" text-anchor="middle" font-family="Newsreader" font-size="9" fill="#1d281f" data-rotulo-marca>Casa Alecrim</text><path d="M40 130h40" stroke="#1d281f" stroke-width=".6"/><text x="60" y="148" text-anchor="middle" font-family="Instrument Sans" font-size="7.8" fill="#1d281f">creme de mãos</text><text x="60" y="162" text-anchor="middle" font-family="Instrument Sans" font-size="8" fill="#1d281f">75 g</text>
+    </symbol>
+    <symbol id="flacon" viewBox="0 0 120 260">
+      <rect x="44" y="70" width="32" height="34" fill="#1c1d1a"/><rect x="52" y="104" width="16" height="12" fill="#8e918a"/>
+      <rect x="12" y="116" width="96" height="142" rx="6" fill="url(#clear)"/><rect x="18" y="146" width="84" height="106" rx="3" fill="#b9c6a6" opacity=".6"/>
+      <rect x="28" y="160" width="64" height="70" fill="#f4f5ef"/><text x="60" y="184" text-anchor="middle" font-family="Newsreader" font-size="8.4" fill="#1d281f" data-rotulo-marca>Casa Alecrim</text><path d="M40 194h40" stroke="#1d281f" stroke-width=".6"/><text x="60" y="211" text-anchor="middle" font-family="Instrument Sans" font-size="9" fill="#1d281f">colônia</text><text x="60" y="223" text-anchor="middle" font-family="Instrument Sans" font-size="8" fill="#4a564b">120 ml</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <nav aria-label="Principal"><a href="#produtos">Produtos</a><a href="#uso">Como usar</a><a href="#loja">A loja</a></nav>
+  <a class="mark" href="#inicio" data-marca>Casa Alecrim</a>
+  <a class="bag-button sem-js" href="#loja">Como pedir</a>
+  <button type="button" class="bag-button com-js" data-bag>Sacola (<span id="count">0</span>)</button>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <svg class="still" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Frascos de Casa Alecrim sobre uma bancada de pedra, com um ramo de alecrim">
+      <rect width="700" height="700" style="fill:var(--wall)"/>
+      <path class="light-shaft" style="fill:var(--light)" d="M250 0h230L260 540H40z"/>
+      <rect y="540" width="700" height="160" style="fill:var(--stone)"/><rect y="540" width="700" height="10" style="fill:var(--stone-edge)"/>
+      <g fill="#59604f" opacity=".3"><ellipse cx="262" cy="552" rx="120" ry="12"/><ellipse cx="420" cy="556" rx="90" ry="10"/><ellipse cx="540" cy="550" rx="80" ry="9"/></g>
+      <use href="#pump" x="150" y="160" width="182" height="394"/>
+      <use href="#flacon" x="330" y="234" width="150" height="325"/>
+      <use href="#dropper" x="468" y="270" width="130" height="282"/>
+      <g transform="translate(46 606) rotate(-6)"><path d="M0.0 46.0 L10.8 42.3 L21.7 38.5 L32.5 34.9 L43.3 31.3 L54.2 27.9 L65.0 24.6 L75.8 21.5 L86.7 18.5 L97.5 15.8 L108.3 13.3 L119.2 11.0 L130.0 9.0 L140.8 7.2 L151.7 5.6 L162.5 4.3 L173.3 3.2 L184.2 2.3 L195.0 1.6 L205.8 1.1 L216.7 0.7 L227.5 0.4 L238.3 0.2 L249.2 0.1 L260.0 -0.0" fill="none" stroke="#5a5236" stroke-width="3" stroke-linecap="round"/><ellipse cx="16.2" cy="29.4" rx="14.8" ry="2.6" fill="#3d5c46" transform="rotate(-63.7 16.2 29.4)"/><ellipse cx="22.9" cy="49.1" rx="14.8" ry="2.6" fill="#2c4a35" transform="rotate(25.7 22.9 49.1)"/><ellipse cx="29.0" cy="28.6" rx="14.5" ry="2.6" fill="#3d5c46" transform="rotate(-47.8 29.0 28.6)"/><ellipse cx="33.5" cy="42.0" rx="14.5" ry="2.6" fill="#2c4a35" transform="rotate(10.3 33.5 42.0)"/><ellipse cx="35.7" cy="23.5" rx="14.3" ry="2.6" fill="#3d5c46" transform="rotate(-61.7 35.7 23.5)"/><ellipse cx="41.9" cy="42.1" rx="14.3" ry="2.6" fill="#2c4a35" transform="rotate(24.7 41.9 42.1)"/><ellipse cx="45.9" cy="21.0" rx="14.0" ry="2.6" fill="#3d5c46" transform="rotate(-58.0 45.9 21.0)"/><ellipse cx="51.5" cy="38.2" rx="14.0" ry="2.6" fill="#2c4a35" transform="rotate(22.0 51.5 38.2)"/><ellipse cx="57.4" cy="19.6" rx="13.8" ry="2.6" fill="#3d5c46" transform="rotate(-47.6 57.4 19.6)"/><ellipse cx="61.6" cy="32.8" rx="13.8" ry="2.6" fill="#2c4a35" transform="rotate(12.6 61.6 32.8)"/><ellipse cx="63.9" cy="14.7" rx="13.6" ry="2.6" fill="#3d5c46" transform="rotate(-63.4 63.9 14.7)"/><ellipse cx="69.6" cy="33.5" rx="13.6" ry="2.6" fill="#2c4a35" transform="rotate(29.6 69.6 33.5)"/><ellipse cx="75.8" cy="13.6" rx="13.3" ry="2.6" fill="#3d5c46" transform="rotate(-50.7 75.8 13.6)"/><ellipse cx="80.0" cy="28.1" rx="13.3" ry="2.6" fill="#2c4a35" transform="rotate(18.4 80.0 28.1)"/><ellipse cx="85.5" cy="11.2" rx="13.1" ry="2.6" fill="#3d5c46" transform="rotate(-49.4 85.5 11.2)"/><ellipse cx="89.4" cy="25.4" rx="13.1" ry="2.6" fill="#2c4a35" transform="rotate(18.8 89.4 25.4)"/><ellipse cx="92.9" cy="7.3" rx="12.8" ry="2.6" fill="#3d5c46" transform="rotate(-61.1 92.9 7.3)"/><ellipse cx="97.5" cy="25.4" rx="12.8" ry="2.6" fill="#2c4a35" transform="rotate(32.2 97.5 25.4)"/><ellipse cx="105.4" cy="7.4" rx="12.6" ry="2.6" fill="#3d5c46" transform="rotate(-43.8 105.4 7.4)"/><ellipse cx="108.3" cy="19.8" rx="12.6" ry="2.6" fill="#2c4a35" transform="rotate(16.9 108.3 19.8)"/><ellipse cx="113.5" cy="4.1" rx="12.4" ry="2.6" fill="#3d5c46" transform="rotate(-51.9 113.5 4.1)"/><ellipse cx="116.9" cy="19.5" rx="12.4" ry="2.6" fill="#2c4a35" transform="rotate(27.1 116.9 19.5)"/><ellipse cx="122.5" cy="1.8" rx="12.1" ry="2.6" fill="#3d5c46" transform="rotate(-55.0 122.5 1.8)"/><ellipse cx="125.8" cy="18.2" rx="12.1" ry="2.6" fill="#2c4a35" transform="rotate(32.3 125.8 18.2)"/><ellipse cx="134.4" cy="2.4" rx="11.9" ry="2.6" fill="#3d5c46" transform="rotate(-39.3 134.4 2.4)"/><ellipse cx="136.4" cy="13.7" rx="11.9" ry="2.6" fill="#2c4a35" transform="rotate(18.7 136.4 13.7)"/><ellipse cx="141.7" cy="-1.2" rx="11.6" ry="2.6" fill="#3d5c46" transform="rotate(-53.5 141.7 -1.2)"/><ellipse cx="144.3" cy="14.9" rx="11.6" ry="2.6" fill="#2c4a35" transform="rotate(35.2 144.3 14.9)"/><ellipse cx="152.3" cy="-1.6" rx="11.4" ry="2.6" fill="#3d5c46" transform="rotate(-46.6 152.3 -1.6)"/><ellipse cx="154.3" cy="12.4" rx="11.4" ry="2.6" fill="#2c4a35" transform="rotate(30.4 154.3 12.4)"/><ellipse cx="162.9" cy="-1.5" rx="11.1" ry="2.6" fill="#3d5c46" transform="rotate(-38.0 162.9 -1.5)"/><ellipse cx="164.3" cy="9.8" rx="11.1" ry="2.6" fill="#2c4a35" transform="rotate(23.9 164.3 9.8)"/><ellipse cx="170.3" cy="-4.5" rx="10.9" ry="2.6" fill="#3d5c46" transform="rotate(-52.9 170.3 -4.5)"/><ellipse cx="172.0" cy="11.3" rx="10.9" ry="2.6" fill="#2c4a35" transform="rotate(40.9 172.0 11.3)"/><ellipse cx="181.7" cy="-3.4" rx="10.7" ry="2.6" fill="#3d5c46" transform="rotate(-38.2 181.7 -3.4)"/><ellipse cx="182.7" cy="8.3" rx="10.7" ry="2.6" fill="#2c4a35" transform="rotate(28.2 182.7 8.3)"/><ellipse cx="191.0" cy="-4.2" rx="10.4" ry="2.6" fill="#3d5c46" transform="rotate(-39.6 191.0 -4.2)"/><ellipse cx="191.9" cy="7.8" rx="10.4" ry="2.6" fill="#2c4a35" transform="rotate(31.4 191.9 7.8)"/><ellipse cx="199.2" cy="-6.0" rx="10.2" ry="2.6" fill="#3d5c46" transform="rotate(-49.4 199.2 -6.0)"/><ellipse cx="200.1" cy="8.7" rx="10.2" ry="2.6" fill="#2c4a35" transform="rotate(42.9 200.1 8.7)"/><ellipse cx="210.6" cy="-4.1" rx="9.9" ry="2.6" fill="#3d5c46" transform="rotate(-32.2 210.6 -4.1)"/><ellipse cx="211.1" cy="5.8" rx="9.9" ry="2.6" fill="#2c4a35" transform="rotate(27.2 211.1 5.8)"/><ellipse cx="219.0" cy="-5.8" rx="9.7" ry="2.6" fill="#3d5c46" transform="rotate(-42.8 219.0 -5.8)"/><ellipse cx="219.4" cy="6.9" rx="9.7" ry="2.6" fill="#2c4a35" transform="rotate(39.1 219.4 6.9)"/><ellipse cx="228.3" cy="-6.0" rx="9.5" ry="2.6" fill="#3d5c46" transform="rotate(-43.7 228.3 -6.0)"/><ellipse cx="228.6" cy="6.7" rx="9.5" ry="2.6" fill="#2c4a35" transform="rotate(41.0 228.6 6.7)"/><ellipse cx="239.1" cy="-4.3" rx="9.2" ry="2.6" fill="#3d5c46" transform="rotate(-30.2 239.1 -4.3)"/><ellipse cx="239.2" cy="4.7" rx="9.2" ry="2.6" fill="#2c4a35" transform="rotate(28.3 239.2 4.7)"/><ellipse cx="247.0" cy="-6.3" rx="9.0" ry="2.6" fill="#3d5c46" transform="rotate(-46.0 247.0 -6.3)"/><ellipse cx="247.1" cy="6.5" rx="9.0" ry="2.6" fill="#2c4a35" transform="rotate(44.7 247.1 6.5)"/><ellipse cx="257.3" cy="-5.2" rx="8.7" ry="2.6" fill="#3d5c46" transform="rotate(-37.5 257.3 -5.2)"/><ellipse cx="257.4" cy="5.3" rx="8.7" ry="2.6" fill="#2c4a35" transform="rotate(36.5 257.4 5.3)"/></g>
+    </svg>
+    <div class="words">
+      <h1>Cuidado de todo dia, feito em pequenos lotes.</h1>
+      <p>Quatro produtos para o banho e para depois dele. Pedido pela sacola, combinado por mensagem.</p>
+      <a class="button btn" href="#produtos">Ver os produtos</a>
+    </div>
+  </section>
+
+  <section class="shelf" id="produtos">
+    <div class="shelf-head">
+      <h2>Na estante</h2>
+      <div class="arrows com-js" id="arrows" hidden><button type="button" data-roll="-1">Anteriores</button><button type="button" data-roll="1">Próximos</button></div>
+    </div>
+    <!-- Fonte única dos produtos. data-item: código que não se repete. data-centavos: preço em centavos (4800 é R$ 48,00).
+         data-variante: peso ou volume. Com mais de um tamanho, use .variants: cada opção tem o próprio data-centavos. -->
+    <div class="rail" id="rail" tabindex="0" role="region" aria-label="Produtos, role para o lado">
+    <ul class="products">
+      <li data-item="sabonete-alecrim" data-variante="300 ml" data-centavos="4800" style="--field:var(--field-1)">
+        <div class="field"><svg viewBox="0 0 120 260" role="img" aria-label="Frasco de sabonete líquido com bomba"><use href="#pump"/></svg></div>
+        <div class="info">
+          <h3 data-nome>Sabonete de alecrim</h3>
+          <p>Limpa sem ressecar. Frasco de 300 ml.</p>
+          <div class="buy"><button type="button" class="com-js" data-add>Colocar na sacola</button><span class="price" data-preco>R$ 48,00</span></div>
+        </div>
+      </li>
+      <li data-item="oleo-laranjeira" data-variante="100 ml" data-centavos="6200" style="--field:var(--field-2)">
+        <div class="field"><svg viewBox="0 0 120 260" role="img" aria-label="Frasco de óleo corporal com conta-gotas"><use href="#dropper"/></svg></div>
+        <div class="info">
+          <h3 data-nome>Óleo de laranjeira</h3>
+          <p>Para a pele ainda úmida. Frascos de 100 ml e 30 ml.</p>
+          <fieldset class="variants com-js">
+            <legend>Tamanho</legend>
+            <label><input type="radio" name="tamanho-oleo" value="100 ml" data-centavos="6200" checked><span>100 ml</span></label>
+            <label><input type="radio" name="tamanho-oleo" value="30 ml" data-centavos="2800"><span>30 ml</span></label>
+          </fieldset>
+          <div class="buy"><button type="button" class="com-js" data-add>Colocar na sacola</button><span class="price" data-preco>R$ 62,00</span></div>
+        </div>
+      </li>
+      <li data-item="creme-capim-limao" data-variante="75 g" data-centavos="3900" style="--field:var(--field-3)">
+        <div class="field"><svg viewBox="0 0 120 260" role="img" aria-label="Bisnaga de creme de mãos"><use href="#tube"/></svg></div>
+        <div class="info">
+          <h3 data-nome>Creme de capim-limão</h3>
+          <p>Absorve rápido. Bisnaga de 75 g.</p>
+          <div class="buy"><button type="button" class="com-js" data-add>Colocar na sacola</button><span class="price" data-preco>R$ 39,00</span></div>
+        </div>
+      </li>
+      <li data-item="colonia-manha" data-variante="120 ml" data-centavos="8400" style="--field:var(--field-4)">
+        <div class="field"><svg viewBox="0 0 120 260" role="img" aria-label="Frasco de colônia"><use href="#flacon"/></svg></div>
+        <div class="info">
+          <h3 data-nome>Colônia da manhã</h3>
+          <p>Cítrica e leve. Frasco de 120 ml.</p>
+          <div class="buy"><button type="button" class="com-js" data-add>Colocar na sacola</button><span class="price" data-preco>R$ 84,00</span></div>
+        </div>
+      </li>
+    </ul>
+    </div>
+  </section>
+
+  <section class="ritual" id="uso">
+    <h2>Um banho em três tempos</h2>
+    <ol>
+      <li><div><h3>Lave</h3><p>Uma dose do sabonete nas mãos, depois no corpo, com água morna.</p></div></li>
+      <li><div><h3>Sele</h3><p>Antes de se secar, espalhe algumas gotas do óleo.</p></div></li>
+      <li><div><h3>Termine</h3><p>Creme nas mãos e colônia nos pulsos.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="visit" id="loja">
+    <h2>Venha sentir os cheiros.</h2>
+    <p>Na loja dá para experimentar tudo antes de levar. Pergunte o endereço e o horário, ou peça por mensagem.</p>
+    <a class="button btn" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Onde%20fica%20a%20loja%3F">Perguntar pelo WhatsApp</a>
+  </section>
+</main>
+<footer>Casa Alecrim, produtos para o corpo.</footer>
+
+<dialog id="bag" aria-labelledby="bag-title">
+  <div class="bag-head"><h2 id="bag-title">Sacola</h2><button type="button" data-close>Fechar</button></div>
+  <p class="sr-only" role="status" id="bag-status"></p>
+  <p id="bag-empty">A sacola está vazia. Escolha um produto na estante.</p>
+  <ul id="lines"></ul>
+  <div id="bag-order" hidden>
+    <p class="total"><span>Total dos produtos</span><span id="total"></span></p>
+    <p class="bag-note">Frete e pagamento são combinados na conversa. A loja confirma o pedido.</p>
+    <a class="button btn" id="send" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+  </div>
+  <a class="button btn" id="browse" href="#produtos">Escolher produtos</a>
+</dialog>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { make, money } = SixM;
+  const find = (selector) => document.querySelector(selector);
+  const dialog = find('#bag');
+  const lines = find('#lines');
+
+  // The labels drawn on the bottles repeat the name at the top of the page.
+  const brand = find('[data-marca]').textContent.trim();
+  const LABEL_FITS = 12;
+  for (const node of document.querySelectorAll('[data-rotulo-marca]')) {
+    node.textContent = brand;
+    if (brand.length > LABEL_FITS) node.setAttribute('font-size', (node.getAttribute('font-size') * LABEL_FITS / brand.length).toFixed(1));
+  }
+
+  /* ---------- bag: one line per item and size, always in cents ---------- */
+  const bag = new Map();
+  const SPEAK_MS = 150;
+  const summary = () => {
+    const items = [...bag.values()];
+    return {
+      items,
+      count: items.reduce((sum, item) => sum + item.qty, 0),
+      total: items.reduce((sum, item) => sum + item.qty * item.cents, 0),
+    };
+  };
+  const label = ({ name, variant }) => (variant ? `${name}, ${variant}` : name);
+  const order = find('#send');
+  const send = SixM.contact(order, 'Copiar o pedido');
+
+  function render() {
+    const { items, count, total } = summary();
+    find('#count').textContent = count;
+    find('#total').textContent = money(total);
+    find('#bag-empty').hidden = Boolean(items.length);
+    find('#bag-order').hidden = !items.length;
+    find('#browse').hidden = Boolean(items.length);
+    lines.replaceChildren(...items.map((item) => make('li', {},
+      make('div', {}, make('strong', { text: item.name }), item.variant ? make('small', { text: item.variant }) : make('br'), money(item.cents * item.qty)),
+      make('div', { class: 'qty' },
+        make('button', { type: 'button', 'data-key': item.key, 'data-by': '-1', 'aria-label': `Tirar um ${label(item)}`, text: '−' }),
+        make('output', { text: String(item.qty) }),
+        make('button', { type: 'button', 'data-key': item.key, 'data-by': '1', 'aria-label': `Mais um ${label(item)}`, text: '+' })))));
+    if (!items.length) return;
+    const list = items.map((item) => `${item.qty}x ${label(item)}: ${money(item.cents * item.qty)}`).join('\n');
+    send.set(`Olá! Quero fazer este pedido:\n${list}\nTotal dos produtos: ${money(total)}. Frete a combinar.`);
+  }
+
+  // Screen readers skip a live region that appears already filled, so the dialog opens first and the text comes after.
+  let saying = 0;
+  function say(text) {
+    clearTimeout(saying);
+    find('#bag-status').textContent = '';
+    if (text) saying = setTimeout(() => { find('#bag-status').textContent = text; }, SPEAK_MS);
+  }
+
+  function change(key, by) {
+    const item = bag.get(key);
+    item.qty += by;
+    if (item.qty <= 0) bag.delete(key);
+    render();
+    const { count, total } = summary();
+    say(count
+      ? `${label(item)}: ${Math.max(0, item.qty)}. ${count} na sacola, total ${money(total)}.`
+      : `${label(item)} saiu. A sacola está vazia.`);
+  }
+
+  /* ---------- shelf ---------- */
+  document.querySelectorAll('[data-item]').forEach((node, index) => {
+    const name = node.querySelector('[data-nome]').textContent.trim();
+    const price = node.querySelector('[data-preco]');
+    const options = [...node.querySelectorAll('.variants input')];
+    const current = () => options.find((option) => option.checked) ?? options[0];
+    const pick = () => {
+      const option = current();
+      return { variant: option ? option.value : node.dataset.variante ?? '', cents: SixM.cents(option ?? node) };
+    };
+    const button = node.querySelector('[data-add]');
+    const show = () => {
+      const { variant, cents } = pick();
+      price.textContent = cents === null ? 'Consulte' : money(cents);
+      button.hidden = cents === null;
+      button.setAttribute('aria-label', `Colocar na sacola: ${[name, variant].filter(Boolean).join(', ')}`);
+    };
+    node.addEventListener('change', show);
+    show();
+    button.addEventListener('click', () => {
+      const { variant, cents } = pick();
+      // The position keeps two products apart even if someone repeats a code by mistake.
+      const key = `${node.dataset.item}|${variant}|${index}`;
+      if (!bag.has(key)) bag.set(key, { key, name, variant, cents, qty: 0 });
+      change(key, 1);
+      dialog.showModal();
+    });
+  });
+
+  const rail = find('#rail');
+  const arrows = find('#arrows');
+  const measure = () => {
+    const room = rail.scrollWidth - rail.clientWidth;
+    arrows.hidden = room < 8;
+    for (const arrow of arrows.children) {
+      const end = Number(arrow.dataset.roll) < 0 ? rail.scrollLeft < 8 : rail.scrollLeft > room - 8;
+      arrow.setAttribute('aria-disabled', String(end));
+    }
+  };
+  arrows.addEventListener('click', ({ target }) => {
+    const step = rail.querySelector('li').offsetWidth;
+    if (target.dataset.roll) rail.scrollBy({ left: Number(target.dataset.roll) * step, behavior: SixM.reduced.matches ? 'auto' : 'smooth' });
+  });
+  rail.addEventListener('scroll', measure, { passive: true });
+  new ResizeObserver(measure).observe(rail);
+
+  /* ---------- dialog ---------- */
+  lines.addEventListener('click', ({ target }) => {
+    const button = target.closest('button[data-by]');
+    if (!button) return;
+    const { key, by } = button.dataset;
+    change(key, Number(by));
+    // The list was rebuilt: go back to the same button, then to the nearest useful one.
+    const again = [...lines.querySelectorAll('button')].find((node) => node.dataset.key === key && node.dataset.by === by);
+    (again ?? lines.querySelector('button') ?? find('#browse')).focus();
+  });
+  find('[data-bag]').addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('close', () => say(''));
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', ({ target }) => { if (target === dialog) dialog.close(); });
+  find('#browse').addEventListener('click', () => {
+    dialog.close();
+    rail.focus({ preventScroll: true });
+  });
+  render();
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

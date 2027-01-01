@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="prisma" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de cor · Oficina Prisma</title>
+<meta name="description" content="Construir uma paleta, medir contraste entre fundo e texto e obter variáveis CSS. Oficina Prisma em demonstração local.">
+<meta property="og:title" content="Laboratório de cor · Oficina Prisma">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%20-4%2040%2040%22%3E%3Crect%20x=%22-4%22%20y=%22-4%22%20width=%2240%22%20height=%2240%22%20rx=%228%22%20fill=%22%234436ab%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%23ffffff%22%20d=%22M16%201%2032%2029H0ZM16%209%207%2025H25ZM16%2015%2020%2023H12Z%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f2;--ink:#181822;--paper:#ffffff;--accent:#4436ab;--on:#ffffff;}
+[data-cores="musgo"]{--bg:#eaf0e6;--ink:#142e27;--paper:#f7fff9;--accent:#265532;--on:#ffffff;}
+[data-cores="ameixa"]{--bg:#2d1830;--ink:#fff4fa;--paper:#3d2541;--accent:#ffbaed;--on:#341830;}
+*{box-sizing:border-box;min-width:0}
+html{--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--hint:color-mix(in srgb,var(--ink) 79%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--pad:clamp(1rem,3vw,2.1rem);scroll-padding:1rem}
+body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden],html:not(.js) [data-ui],html.js [data-static]{display:none!important}
+main{width:min(92%,72rem);margin:auto;padding:clamp(1rem,3vw,2.75rem) 0 3rem}
+header,.row,.spread,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+.brand{font-size:1.23rem;letter-spacing:-.04em;flex-wrap:nowrap}
+.mark{width:2.1rem;flex:none;color:var(--accent)}
+.art{display:block;width:100%;height:auto;color:var(--accent)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.8rem)}
+h2{font-size:1.35rem}
+small,.note,[data-static]{font-size:.92rem;color:var(--hint)}
+.tag{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+button,input,select,summary,textarea{font:inherit;color:inherit;max-width:100%;min-height:46px;touch-action:manipulation;scroll-margin:1rem;accent-color:var(--accent)}
+button,input,select,textarea{padding:.62rem .85rem;border-radius:.5rem;border:1px solid var(--hint);background:var(--paper);min-width:min(46px,100%)}
+input,select,textarea{width:100%;color:var(--ink)}
+button{cursor:pointer;font-weight:650;border-color:var(--line)}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.18em}
+button:disabled{cursor:default;border-style:dashed;color:var(--hint)}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+summary{cursor:pointer;padding:.7rem 0}
+label{display:block;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+[data-static]{padding:1rem 0}
+header{margin-bottom:2.5rem}
+h1{font-size:clamp(2.6rem,6.6vw,5.6rem);font-weight:550;letter-spacing:-.07em}
+.page{margin-top:2rem;display:grid;grid-template-columns:1fr 1.65fr;gap:clamp(1rem,3vw,2.4rem)}
+.campos{display:grid;gap:1rem;align-content:start}
+.par{display:grid;grid-template-columns:minmax(4rem,1fr) 1.4fr;gap:.55rem;align-items:end}
+input[type=color]{height:4.7rem;padding:.1rem;cursor:pointer;background:var(--paper)}
+input[type=text],textarea{font:1rem/1.5 var(--mono);letter-spacing:.03em}
+input[type=text]{margin-top:.4rem}
+input[aria-invalid=true]{outline:3px dashed var(--accent)}
+#preview{background:var(--fundo,#fbefcd);color:var(--texto,#203858);padding:var(--pad);border-radius:1.55rem;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:1rem;border:1px solid var(--line);font-size:1.06rem}
+#preview strong{display:block;font:normal clamp(3.2rem,7.2vw,6.2rem)/1.07 var(--serif);letter-spacing:-.075em;margin-bottom:.75rem}
+.art{color:var(--destaque,#b73336)}
+.resultados{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.1rem 0}
+.resultados div{border-top:2px solid;padding-top:.7rem}
+.resultados dd{font-size:1.12rem;font-weight:650;margin-top:.4rem}
+#aviso{color:var(--accent);font-weight:620}
+aside{padding:1.15rem;border-radius:1rem;background:var(--paper)}
+textarea{margin-top:.75rem;resize:vertical}
+@media(max-width:50rem){.page{grid-template-columns:1fr}.campos{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}}
+@media(max-width:32rem){#preview,.resultados{grid-template-columns:1fr}.art{max-width:12rem;justify-self:end}}
+</style>
+</head>
+<body data-demo>
+<main>
+<header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M16 1 32 29H0ZM16 9 7 25H25ZM16 15 20 23H12Z"/></svg><strong data-marca>Oficina Prisma</strong></div><span class="tag">Cor sólida · sRGB</span></header>
+<h1>Laboratório de cor</h1>
+<div class="page">
+  <div class="campos" data-ui>
+    <div class="par">
+      <input id="corFundo" type="color" aria-label="Escolher cor de fundo">
+      <label for="fundo">Fundo<input id="fundo" type="text" value="#FBEFCD" spellcheck="false" autocomplete="off"></label>
+    </div>
+    <div class="par">
+      <input id="corTexto" type="color" aria-label="Escolher cor de texto">
+      <label for="texto">Texto<input id="texto" type="text" value="#203858" spellcheck="false" autocomplete="off"></label>
+    </div>
+    <div class="par">
+      <input id="corDestaque" type="color" aria-label="Escolher cor de destaque">
+      <label for="destaque">Destaque<input id="destaque" type="text" value="#B73336" spellcheck="false" autocomplete="off"></label>
+    </div>
+    <div class="row"><button id="inverter" class="primary">Inverter fundo e texto</button><button id="reset">Restaurar</button></div>
+    <p class="note">Escolha uma amostra ou digite seis dígitos hexadecimais, com ou sem #.</p>
+    <p role="status" id="aviso"></p>
+  </div>
+  <div>
+    <figure id="preview">
+      <figcaption><strong>Aa Éç</strong>O último raio de sol desenha o horizonte.</figcaption>
+      <svg class="art" viewBox="0 0 220 205" aria-hidden="true">
+        <circle cx="110" cy="97" r="95" fill="currentColor"/>
+        <path d="M110 2A95 95 0 0 0 110 192Z" fill="var(--texto,#203858)"/>
+        <path d="M8 163 110 37 212 163Z" fill="var(--fundo,#fbefcd)"/>
+        <path d="M110 37 212 163H110Z" fill="var(--texto,#203858)"/>
+        <circle cx="110" cy="135" r="32" fill="currentColor"/>
+        <path d="M10 182H210M50 198H170" stroke="var(--texto,#203858)" stroke-width="4"/>
+      </svg>
+    </figure>
+    <p data-static>Esta amostra usa texto azul, fundo creme e destaque vermelho. Ative o JavaScript para editar as cores e medir o contraste.</p>
+    <dl class="resultados" data-ui>
+      <div><dt>Texto sobre o fundo</dt><dd id="leitura"></dd></div>
+      <div><dt>Destaque sobre o fundo</dt><dd id="enfase"></dd></div>
+    </dl>
+    <aside data-ui>
+      <div class="spread"><label for="css">Variáveis CSS</label><button id="selecionar">Selecionar código</button></div>
+      <textarea id="css" rows="5" spellcheck="false" readonly></textarea>
+      <p class="note">Para texto de tamanho normal, o nível AA exige 4,5 para 1 e o AAA exige 7 para 1. Avaliamos os valores antes de arredondar.</p>
+    </aside>
+  </div>
+</div>
+</main>
+<script>
+'use strict';
+const tema = new URLSearchParams(location.search).get('cores');
+if (["musgo", "ameixa"].includes(tema)) document.documentElement.dataset.cores = tema;
+const el = id => document.getElementById(id);
+const pares = [['fundo','corFundo'],['texto','corTexto'],['destaque','corDestaque']];
+function luminancia(hex) {
+  const [r,g,b] = hex.slice(1).match(/../g).map(par => {
+    const canal = parseInt(par,16) / 255;
+    return canal <= 0.04045 ? canal / 12.92 : ((canal + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126*r + 0.7152*g + 0.0722*b;
+}
+function contraste(a,b) {
+  const valor = (Math.max(a,b) + 0.05) / (Math.min(a,b) + 0.05);
+  const nivel = valor >= 7 ? 'AAA' : valor >= 4.5 ? 'AA' : 'Abaixo de AA';
+  return valor.toFixed(2).replace('.',',') + '∶1 · ' + nivel;
+}
+function atualizar() {
+  const paleta = {};
+  const erros = [];
+  for (const [id,seletor] of pares) {
+    const hex = el(id).value.trim().toUpperCase().replace(/^#/, '');
+    const valido = /^[0-9A-F]{6}$/.test(hex);
+    el(id).setAttribute('aria-invalid', String(!valido));
+    if (valido) {
+      paleta[id] = '#' + hex;
+      el(seletor).value = paleta[id];
+    } else erros.push(id);
+  }
+  el('selecionar').disabled = erros.length > 0;
+  if (erros.length) {
+    el('aviso').textContent = 'Complete a cor de ' + erros.join(' e ') + '. A prévia mantém a última paleta válida.';
+    el('leitura').textContent = el('enfase').textContent = 'Sem cálculo';
+    el('css').value = '';
+    return;
+  }
+  for (const [id,cor] of Object.entries(paleta)) el('preview').style.setProperty('--' + id, cor);
+  const base = luminancia(paleta.fundo);
+  el('leitura').textContent = contraste(base,luminancia(paleta.texto));
+  el('enfase').textContent = contraste(base,luminancia(paleta.destaque));
+  el('aviso').textContent = 'Texto ' + el('leitura').textContent + '. Destaque ' + el('enfase').textContent + '.';
+  el('css').value = ':root {\n' + Object.entries(paleta).map(([id,cor]) => '  --' + id + ': ' + cor + ';').join('\n') + '\n}';
+}
+for (const [id,seletor] of pares) {
+  el(id).oninput = atualizar;
+  el(seletor).oninput = () => { el(id).value = el(seletor).value.toUpperCase(); atualizar(); };
+}
+el('inverter').onclick = () => {
+  [el('fundo').value,el('texto').value] = [el('texto').value,el('fundo').value];
+  atualizar();
+};
+el('selecionar').onclick = () => { el('css').focus(); el('css').select(); };
+el('reset').onclick = () => {
+  for (const [id] of pares) el(id).value = el(id).defaultValue;
+  atualizar();
+};
+atualizar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

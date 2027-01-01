@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="horta" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quintal Vivo | Feira da semana</title>
+<meta name="description" content="Monte uma cesta de hortaliças e frutas por unidade, confira as quantidades e acompanhe o total.">
+<meta property="og:title" content="Quintal Vivo | Feira da semana">
+<meta property="og:description" content="Monte uma cesta de hortaliças e frutas por unidade, confira as quantidades e acompanhe o total.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23254f2e'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='24' text-anchor='middle' fill='%23ffffff'%3EQ%3C/text%3E%3C/svg%3E">
+<script>
+{
+  const tema = new URLSearchParams(location.search).get('cores');
+  if (["figo", "caju"].includes(tema)) document.documentElement.dataset.cores = tema;
+  if (tema === 'padrao') delete document.documentElement.dataset.cores;
+}
+</script>
+<style>
+:root{--bg:#f6f3dd;--ink:#1e361f;--paper:#e9e9cf;--accent:#254f2e;--on:#ffffff;}
+[data-cores="figo"]{--bg:#fbf0e9;--ink:#44213e;--paper:#efded6;--accent:#753453;--on:#ffffff;}
+[data-cores="caju"]{--bg:#fff4d9;--ink:#54290f;--paper:#f4e7c7;--accent:#92360c;--on:#ffffff;}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,1310px);background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;--line:color-mix(in srgb,var(--ink) 32%,transparent);padding-bottom:3rem;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header{padding:1.45rem 0;border-bottom:1px solid var(--ink);margin-bottom:clamp(1.2rem,4vw,3rem)}
+[data-marca]{font-size:1.36rem;letter-spacing:-.04em}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,6.3rem);letter-spacing:-.06em}
+h2{font-size:1.45rem;letter-spacing:-.025em}
+.tag{font:600 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+svg{display:block;width:100%;height:auto}
+main *,header *{min-width:0}
+button,input,select{font:inherit;color:inherit;line-height:1.25;border:1px solid;background:var(--bg);padding:.65rem .95rem;min-height:46px;max-width:100%;accent-color:var(--accent)}
+button,select,input[type="range"]{cursor:pointer}
+button{font-weight:600}
+[data-somar],[aria-pressed="false"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.66;cursor:default;border-style:dashed}
+button:not(:disabled):hover,.primary{color:var(--on);background:var(--accent);border-color:var(--accent)}
+[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.primary:hover,[aria-pressed="true"]:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+a{color:inherit}
+.skip{position:absolute;left:4%;top:-8rem;background:var(--bg);padding:.8rem;z-index:5}
+.skip:focus{top:.5rem}
+[hidden],html:not(.js) .ui,.js .fallback{display:none!important}
+.fallback{margin:1rem 0}
+[role="status"]{font-weight:600}
+body{width:min(92%,1240px)}
+[data-marca]{background:var(--accent);color:var(--on);border-radius:45px;padding:.42rem 1.35rem;font-family:Georgia,serif}
+h1{font:700 clamp(2.6rem,6.6vw,5.6rem)/1 Georgia,serif;letter-spacing:-.06em}
+h2{font:700 1.4rem Georgia,serif}
+.abertura{margin-bottom:2.1rem}
+.abertura p{max-width:31ch}
+.feira{display:grid;grid-template-columns:2.3fr 1fr;gap:2rem;align-items:start}
+#banca{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem}
+article{border-top:1px solid;padding-top:.7rem;display:grid;grid-template-columns:1fr auto;align-items:end;gap:.45rem}
+article svg{grid-column:1/-1;background:var(--paper);height:clamp(125px,19vw,210px);border-radius:50%}
+article p{font-size:.92rem;margin-top:.25rem}
+[data-preco]{font-weight:750}
+button{border-radius:2rem}
+.passo{display:flex;align-items:center;gap:.42rem;font-variant-numeric:tabular-nums}
+.passo button{width:46px;padding:0;font-size:1.35rem}
+.passo span{min-width:2ch;text-align:center}
+aside{background:var(--paper);border-block:3px double;padding:1.5rem;display:grid;gap:1.35rem}
+aside li{margin-bottom:.55rem}
+ul{list-style:none;padding:0}
+#total{font-size:1.4rem}
+.soma{border-top:1px dashed;padding-top:1rem}
+@media(max-width:1110px){article{grid-template-columns:1fr;row-gap:.8rem}aside{padding:1.15rem}}
+@media(max-width:840px){.feira{grid-template-columns:1fr}#banca{gap:1.5rem 1rem}}
+@media(max-width:355px){#banca{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-demo>
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>Quintal Vivo</strong><span class="tag">Colheita · Sexta-feira</span></header>
+<main id="principal" tabindex="-1">
+<div class="row abertura"><h1>Direto da horta</h1><p>Escolha o que vai à mesa. A cada semana, uma cesta diferente.</p></div>
+<p class="fallback">Veja as porções e os preços desta semana. Ative o JavaScript para somar uma cesta.</p>
+<div class="feira"><section id="banca" aria-label="Banca da feira">
+<article data-centavos="690">
+<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M92 49Q41 23 25 86C13 140 83 179 110 155Q165 163 174 104Q186 25 92 49" fill="#c64726"/>
+<path d="M99 48Q57 36 49 95Q43 149 108 155Q138 90 99 48" fill="#e96132"/>
+<path d="M101 67Q71 56 46 72L78 45 60 17 96 39 110 12 116 40 158 30 134 53 162 74 121 63 108 90Z" fill="#386041"/>
+<path d="M36 97q0-12 8-19M62 112q-3-18 6-25" stroke="#f8a576" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+<div><h2>Tomate italiano</h2><p>bandeja de 500 g</p><p data-preco>R$ 6,90</p></div>
+<div class="passo ui">
+<button data-tirar aria-label="Retirar tomate italiano" disabled>−</button>
+<span data-contador>0</span>
+<button data-somar aria-label="Adicionar tomate italiano">+</button>
+</div></article>
+<article data-centavos="470">
+<svg viewBox="0 0 200 180" aria-hidden="true"><g transform="translate(72 4) rotate(25 0 75)">
+<path d="M0 62Q-50 37-30 20L-9 44Q-27 2-8 9L5 35Q13-6 28 10Q38 32 0 62Z" fill="#386c39"/>
+<path d="M-25 65Q-25 44 0 48Q30 49 24 74L4 164Q-6 176-25 65Z" fill="#fe8c27"/>
+<path d="M-24 70h22m8 18h14m-32 31H0M-6 136H5" stroke="#ab4b1f" stroke-width="3"/>
+</g><g transform="translate(125 4) rotate(31 0 75)">
+<path d="M0 62Q-50 37-30 20L-9 44Q-27 2-8 9L5 35Q13-6 28 10Q38 32 0 62Z" fill="#386c39"/>
+<path d="M-25 65Q-25 44 0 48Q30 49 24 74L4 164Q-6 176-25 65Z" fill="#df6c26"/>
+<path d="M-24 70h22m8 18h14m-32 31H0M-6 136H5" stroke="#ab4b1f" stroke-width="3"/>
+</g></svg>
+<div><h2>Cenoura</h2><p>maço de 400 g</p><p data-preco>R$ 4,70</p></div>
+<div class="passo ui">
+<button data-tirar aria-label="Retirar cenoura" disabled>−</button>
+<span data-contador>0</span>
+<button data-somar aria-label="Adicionar cenoura">+</button>
+</div></article>
+<article data-centavos="550">
+<svg viewBox="0 0 200 180" aria-hidden="true"><g transform="rotate(-40 100 149)"><path d="M100 149Q33 41 98 18Q163 38 100 149" fill="#386041"/><path d="M100 151L98 36M100 100L78 66M100 87L118 54" stroke="#aabb70" stroke-width="3" fill="none"/></g><g transform="rotate(40 100 149)"><path d="M100 149Q33 41 98 18Q163 38 100 149" fill="#23734d"/><path d="M100 151L98 36M100 100L78 66M100 87L118 54" stroke="#aabb70" stroke-width="3" fill="none"/></g><g transform="rotate(0 100 149)"><path d="M100 149Q33 41 98 18Q163 38 100 149" fill="#2d5a39"/><path d="M100 151L98 36M100 100L78 66M100 87L118 54" stroke="#aabb70" stroke-width="3" fill="none"/></g><g transform="rotate(-21 100 149)"><path d="M100 149Q33 41 98 18Q163 38 100 149" fill="#43804d"/><path d="M100 151L98 36M100 100L78 66M100 87L118 54" stroke="#aabb70" stroke-width="3" fill="none"/></g><g transform="rotate(24 100 149)"><path d="M100 149Q33 41 98 18Q163 38 100 149" fill="#519153"/><path d="M100 151L98 36M100 100L78 66M100 87L118 54" stroke="#aabb70" stroke-width="3" fill="none"/></g></svg>
+<div><h2>Couve</h2><p>maço de 6 folhas</p><p data-preco>R$ 5,50</p></div>
+<div class="passo ui">
+<button data-tirar aria-label="Retirar couve" disabled>−</button>
+<span data-contador>0</span>
+<button data-somar aria-label="Adicionar couve">+</button>
+</div></article>
+<article data-centavos="350">
+<svg viewBox="0 0 200 180" aria-hidden="true"><g transform="rotate(-26 100 100)">
+<path d="M93 58C70 9 145 22 161 33Q133 73 93 58" fill="#476e37"/>
+<path d="M34 79Q98 25 150 86Q169 93 152 114Q96 173 38 118Q12 105 34 79" fill="#f3b622"/>
+<path d="M37 99Q96 128 148 85Q169 93 152 114Q96 173 38 118Z" fill="#de9223"/>
+</g>
+<circle cx="142" cy="114" r="44" fill="#f6bc22"/><circle cx="142" cy="114" r="39" fill="#ffefac"/><circle cx="142" cy="114" r="34" fill="#f6cf46"/>
+<path d="M142 78v72m-36-36h72M117 89l50 50m0-50-50 50" stroke="#fff4b1" stroke-width="4"/></svg>
+<div><h2>Limão-siciliano</h2><p>unidade</p><p data-preco>R$ 3,50</p></div>
+<div class="passo ui">
+<button data-tirar aria-label="Retirar limão-siciliano" disabled>−</button>
+<span data-contador>0</span>
+<button data-somar aria-label="Adicionar limão-siciliano">+</button>
+</div></article>
+
+</section>
+<aside class="ui">
+<h2>Sua cesta</h2>
+<p id="vazio">Escolha um produto para começar.</p>
+<ul id="lista" hidden></ul>
+<div class="row soma" role="status" aria-atomic="true"><span id="quantidade">0 itens</span><strong id="total">R$ 0,00</strong></div>
+<button id="limpar" disabled>Esvaziar cesta</button>
+<small>Até 20 porções de cada produto. Esta lista serve para planejar a compra.</small>
+</aside></div>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const dinheiro = new Intl.NumberFormat('pt-BR', {style:'currency', currency:document.documentElement.dataset.moeda});
+
+const itens = all('#banca article').map(el => ({el, quantidade:0}));
+function atualizar() {
+  let total = 0, n = 0;
+  $('#lista').replaceChildren();
+  for (const {el, quantidade} of itens) {
+    el.querySelector('[data-contador]').textContent = quantidade;
+    el.querySelector('[data-tirar]').disabled = quantidade === 0;
+    el.querySelector('[data-somar]').disabled = quantidade === 20;
+    if (!quantidade) continue;
+    const valor = quantidade * Number(el.dataset.centavos);
+    total += valor;
+    n += quantidade;
+    const linha = document.createElement('li');
+    linha.textContent = quantidade + ' × ' + el.querySelector('h2').textContent + ' · ' + dinheiro.format(valor/100);
+    $('#lista').append(linha);
+  }
+  $('#lista').hidden = !n;
+  $('#vazio').hidden = Boolean(n);
+  $('#limpar').disabled = !n;
+  $('#quantidade').textContent = n + (n === 1 ? ' item' : ' itens');
+  $('#total').textContent = dinheiro.format(total/100);
+}
+itens.forEach(item => {
+  const somar = item.el.querySelector('[data-somar]');
+  const tirar = item.el.querySelector('[data-tirar]');
+  somar.onclick = () => {
+    item.quantidade = Math.min(item.quantidade+1, 20);
+    atualizar();
+    if (somar.disabled) tirar.focus();
+  };
+  tirar.onclick = () => {
+    item.quantidade = Math.max(0, item.quantidade-1);
+    atualizar();
+    if (tirar.disabled) somar.focus();
+  };
+});
+$('#limpar').onclick = () => {
+  itens.forEach(item => { item.quantidade = 0; });
+  atualizar();
+  $('[data-somar]').focus();
+};
+atualizar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

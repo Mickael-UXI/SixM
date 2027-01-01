@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="cadeira" data-whatsapp="5500000000000" data-moeda="BRL" data-fuso="America/Sao_Paulo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navalha | Barbearia com hora marcada</title>
+<meta name="description" content="Escolha o serviço, o dia e o horário e peça pelo WhatsApp. A barbearia confirma.">
+<meta property="og:title" content="Navalha, barbearia com hora marcada">
+<meta property="og:description" content="Escolha o serviço, o dia e o horário. A barbearia confirma por mensagem.">
+<meta name="theme-color" content="#0f2340">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+</script>
+<style>
+@font-face { font-family: "Big Shoulders Display"; font-weight: 100 900; font-display: swap; src: url("fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 300 900; font-display: swap; src: url("fonts/figtree-latin-wght-normal.woff2") format("woff2"); }
+/* Letra do aparelho na largura da letra do título: o texto não muda de lugar quando a fonte chega. */
+@font-face { font-family: "Reserva"; font-weight: 100 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 80%; }
+:root { --navy: #0f2340; --bone: #efece4; --accent: #b92a1e; --brass: #d8b45a; --ink: #13161c; --mute: #575d69; --line: #d6d2c7; --pole: #2b5797; --foco: var(--navy); }
+/* Color sets: pick one with <html data-cores="name">. */
+[data-cores="couro"] { --navy: #17130f; --bone: #f1eade; --accent: #83520a; --brass: #d8b45a; --line: #ddd3c1; --pole: #3d3428; }
+[data-cores="mata"] { --navy: #11332a; --bone: #eef0e8; --accent: #a03a10; --brass: #e0bd6a; --line: #d3d7ca; --pole: #1d6b52; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bone); color: var(--ink); font: 400 1rem/1.5 "Figtree", sans-serif; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button, label { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+header, .sign, footer { --foco: var(--brass); }
+h1, h2 { font-family: "Big Shoulders Display", "Reserva", sans-serif; font-weight: 850; line-height: .92; }
+header { background: var(--navy); color: var(--bone); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem clamp(1rem, 4vw, 3rem); border-bottom: 4px solid var(--brass); }
+header a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+header .mark { font-family: "Big Shoulders Display", "Reserva", sans-serif; font-weight: 850; font-size: 2rem; }
+header nav { display: flex; gap: 1.75rem; }
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 30rem); gap: clamp(1.5rem, 4vw, 4rem); padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem); background: var(--navy); color: var(--bone); }
+/* The form is taller than the title: the title follows the reading instead of leaving an empty side. */
+@media (min-width: 961px) and (min-height: 640px) { .sign > :last-child { position: sticky; top: clamp(1.5rem, 5vw, 4rem); } }
+.sign { display: grid; grid-template-columns: auto 1fr; gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+.pole { width: clamp(2rem, 4vw, 3.5rem); height: calc(100% - 28px); min-height: 14rem; position: relative; margin-block: 14px; border-radius: 4px; border: 2px solid var(--brass); background: repeating-linear-gradient(-45deg, #fff 0 14px, var(--accent) 14px 28px, #fff 28px 42px, var(--pole) 42px 56px); background-size: 100% 79.2px; animation: pole 1.5s linear 3; }
+.pole:hover { animation-iteration-count: infinite; animation-name: pole-hover; }
+.pole::before, .pole::after { content: ""; position: absolute; left: -8px; right: -8px; height: 16px; background: var(--brass); border-radius: 8px; }
+.pole::before { top: -14px; }
+.pole::after { bottom: -14px; }
+.pole i { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .35), transparent 35% 60%, rgb(0 0 0 / .4)); }
+/* Turns for under five seconds, then rests; the pointer wakes it up. */
+@keyframes pole { to { background-position: 0 79.2px; } }
+@keyframes pole-hover { to { background-position: 0 79.2px; } }
+.sign h1 { font-size: clamp(3.8rem, 9.5vw, 9rem); }
+.sign p { font-size: 1.2rem; margin-top: 1.25rem; max-width: 24rem; color: color-mix(in srgb, var(--bone) 80%, var(--navy)); }
+.open { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.5rem; padding: .5rem 1rem; border: 1px solid color-mix(in srgb, var(--bone) 35%, transparent); border-radius: 99px; }
+.open::before { content: ""; width: .65rem; height: .65rem; border-radius: 50%; background: #9aa3b5; }
+.open.yes::before { background: #4ddb8a; box-shadow: 0 0 0 4px rgb(77 219 138 / .22); }
+.booking { min-width: 0; background: var(--bone); color: var(--ink); border-radius: 14px; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 0 30px 60px -30px #000; align-self: start; }
+.booking h2 { font-size: 2.4rem; }
+.booking .sem-js p { margin-top: 1rem; }
+fieldset { border: 0; margin-top: 1.25rem; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .5rem; }
+legend span { font-weight: 400; color: var(--mute); }
+.choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.choices label { position: relative; display: block; }
+.choices input + span { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 48px; padding: .35rem .9rem; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; transition: background-color .15s, border-color .15s; }
+.choices input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+.choices input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choices input:not(:disabled) + span:hover { border-color: var(--navy); }
+.choices input:disabled + span { border-style: dashed; background: transparent; color: var(--mute); cursor: not-allowed; text-decoration: line-through; }
+.services { display: grid; gap: .5rem; }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(2.9rem, 1fr)); gap: .35rem; }
+.days input + span { flex-direction: column; justify-content: center; gap: 0; line-height: 1.2; }
+.days input + span { min-height: 72px; }
+.days b { font-size: 1.35rem; }
+.times { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.times input + span { justify-content: center; font-variant-numeric: tabular-nums; }
+.times .pausa { grid-column: 1 / -1; color: var(--mute); font-size: .95rem; }
+.help { margin-top: .5rem; color: var(--mute); font-size: .95rem; }
+.booking input[type="text"] { width: 100%; min-height: 48px; padding: 0 .9rem; border: 1.5px solid #8d897d; border-radius: 8px; background: #fff; }
+.button { min-height: 56px; display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 1.25rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.button:hover { background: color-mix(in srgb, var(--accent) 86%, #000); }
+header .button { display: inline-flex; width: auto; min-height: 46px; margin: 0; padding: 0 1.1rem; font-size: 1rem; }
+.summary { margin-top: 1rem; padding: .9rem 1rem; border-left: 4px solid var(--brass); background: #fff; }
+.summary strong, .summary span { display: block; }
+.summary span { color: var(--mute); }
+.summary.falta { border-left-color: var(--accent); }
+.summary.falta span { color: var(--accent); font-weight: 600; }
+/* What is missing is marked where it is chosen, not only in the summary. */
+form:has(.summary.falta) #times { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 6px; }
+.note { margin-top: .75rem; color: var(--mute); }
+.ready:not(:empty) { margin-top: 1rem; }
+.sent { margin-top: .25rem; }
+.sent a { min-height: 44px; display: inline-flex; align-items: center; }
+.sent .button, .vazio .button { display: flex; }
+.board, .find { padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem); }
+.board h2, .find h2 { font-size: clamp(3rem, 7vw, 5.5rem); margin-bottom: 2rem; }
+.prices { list-style: none; max-width: 52rem; }
+.prices li { display: flex; align-items: baseline; gap: .75rem; padding-block: .9rem; font-size: clamp(1.1rem, 2.4vw, 1.5rem); }
+.prices small { color: var(--mute); font-size: 1rem; }
+.prices i { flex: 1; min-width: 1rem; border-bottom: 3px dotted #9d988b; }
+.prices b { font-family: "Big Shoulders Display", "Reserva", sans-serif; font-size: 1.6em; line-height: 1; }
+.board > p { max-width: 40rem; margin-top: 1.5rem; color: var(--mute); }
+.find { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; background: #fff; }
+.find h2 { grid-column: 1 / -1; margin-bottom: 0; }
+.find svg { width: 100%; height: auto; border-radius: 12px; }
+.hours { width: 100%; border-collapse: collapse; align-self: start; }
+.hours th, .hours td { text-align: left; padding: .9rem .75rem; border-bottom: 1px solid var(--line); }
+.hours td { text-align: right; font-variant-numeric: tabular-nums; }
+.hours tr.today { background: var(--navy); color: #fff; }
+.special { list-style: none; margin-top: 1.25rem; color: var(--mute); }
+footer { background: var(--navy); color: var(--bone); padding: 2rem clamp(1rem, 4vw, 3rem); }
+@media (max-width: 900px) {
+  header { flex-wrap: wrap; row-gap: 0; }
+  header nav { order: 3; width: 100%; justify-content: center; }
+  .hero, .find { grid-template-columns: minmax(0, 1fr); }
+  .pole { max-height: 15rem; }
+}
+@media (max-width: 480px) {
+  .times { grid-template-columns: repeat(3, 1fr); }
+  .prices li { flex-wrap: wrap; gap: 0 .6rem; }
+  .prices small { order: 1; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pole, .pole:hover { animation: none; }
+  .choices input + span { transition: none; }
+}
+/* nucleo.css:inicio, gerado por scripts/sync-nucleo.mjs */
+/* Peças estáticas e interativas: as segundas só aparecem quando o script iniciou. */
+html:not(.js):not(.montando) .com-js { display: none !important; }
+.js .sem-js, .montando .sem-js { display: none !important; }
+/* While the page arrives the interactive parts hold their place. [data-monta]: a section the script reshapes. */
+.montando:not(.js) :is(.com-js, [data-monta], [data-monta] ~ *) { visibility: hidden !important; }
+[hidden] { display: none !important; }
+/* A long word or brand breaks instead of pushing the page sideways. */
+h1, h2, h3, [data-marca] { min-width: 0; overflow-wrap: anywhere; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: fixed; z-index: 60; top: .5rem; left: .5rem; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1rem; background: #fff; color: #111; transform: translateY(-300%); }
+.pular:focus { transform: none; }
+[data-movimento="pausado"] *, [data-movimento="pausado"] *::before, [data-movimento="pausado"] *::after { animation-play-state: paused !important; }
+.sixm-texto { width: 100%; margin-top: .75rem; padding: .75rem; border: 1px solid currentColor; border-radius: 8px; background: #fff; color: #111; font: inherit; resize: vertical; }
+.sixm-aviso:not(:empty) { margin-top: .5rem; font-size: 1rem; max-width: none; }
+/* nucleo.css:fim */
+</style>
+</head>
+<body data-demo>
+<a class="pular" href="#marcar">Ir para o agendamento</a>
+<header>
+  <a class="mark" href="#inicio" data-marca>Navalha</a>
+  <nav aria-label="Principal"><a href="#precos">Preços</a><a href="#onde">Onde e quando</a></nav>
+  <a class="button btn" href="#marcar">Solicitar horário</a>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="sign">
+      <div class="pole" aria-hidden="true"><i></i></div>
+      <div>
+        <h1>Sentou, cortou.</h1>
+        <p>Corte e barba com hora marcada, sem fila de sábado. Sobrancelha é na hora.</p>
+        <p class="open" id="open">Veja os horários de atendimento</p>
+      </div>
+    </div>
+
+    <!-- agenda:inicio. Regras: data-grade (minutos entre inícios), data-antecedencia (minutos),
+         data-horizonte (dias pesquisados) e data-dias (quantos dias mostrar). -->
+    <section class="booking" id="marcar" data-monta aria-labelledby="marcar-titulo" data-grade="60" data-antecedencia="30" data-horizonte="60" data-dias="6">
+      <h2 id="marcar-titulo">Marque o seu horário</h2>
+      <div class="sem-js">
+        <p>Confira os <a href="#precos">serviços</a> e os <a href="#onde">horários</a> e peça por mensagem. A barbearia confirma.</p>
+        <a class="button btn" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20solicitar%20um%20hor%C3%A1rio.">Pedir pelo WhatsApp</a>
+      </div>
+      <form class="com-js" novalidate>
+        <fieldset><legend>Serviço</legend><div class="choices services" id="services"></div></fieldset>
+        <div id="agenda">
+          <fieldset><legend>Dia <span id="month"></span></legend><div class="choices days" id="days"></div></fieldset>
+          <fieldset><legend>Horário <span id="zone"></span></legend><div class="choices times" id="times"></div><p class="help" id="times-help"></p></fieldset>
+          <fieldset><legend><label for="name">Seu nome</label></legend><input type="text" id="name" autocomplete="name" maxlength="60"></fieldset>
+          <p class="summary" id="summary" role="status"></p>
+          <button type="submit" class="button btn">Solicitar horário</button>
+          <p class="note">É um pedido: o horário só fica reservado quando a barbearia confirmar.</p>
+          <p class="ready" role="status" id="sent-note"></p>
+          <div class="sent" id="sent" hidden>
+            <a id="sent-link" target="_blank" rel="noopener">Abrir a conversa de novo</a>
+          </div>
+        </div>
+        <div class="vazio" id="empty" hidden>
+          <p class="summary" role="status" id="empty-text"></p>
+          <a class="button btn" data-acao="whatsapp" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quando%20voc%C3%AAs%20voltam%20a%20atender%3F">Perguntar por mensagem</a>
+        </div>
+      </form>
+    </section>
+    <!-- agenda:fim -->
+  </section>
+
+  <section class="board" id="precos" data-monta>
+    <h2>Tabela</h2>
+    <!-- Fonte única dos serviços. data-min: duração. data-centavos: preço. data-online: aparece no agendamento. -->
+    <ul class="prices">
+      <li data-servico="corte" data-min="40" data-centavos="4500" data-online><span data-nome>Corte</span><small data-duracao>40 min</small><i></i><b data-preco>R$ 45</b></li>
+      <li data-servico="barba" data-min="30" data-centavos="3500" data-online><span data-nome>Barba</span><small data-duracao>30 min</small><i></i><b data-preco>R$ 35</b></li>
+      <li data-servico="corte-barba" data-min="70" data-centavos="7000" data-online><span data-nome>Corte e barba</span><small data-duracao>1h10</small><i></i><b data-preco>R$ 70</b></li>
+      <li data-servico="sobrancelha" data-min="15" data-centavos="1500"><span data-nome>Sobrancelha</span><small><span data-duracao>15 min</span>, por ordem de chegada</small><i></i><b data-preco>R$ 15</b></li>
+      <li data-servico="corte-infantil" data-min="40" data-centavos="3800"><span data-nome>Corte infantil</span><small><span data-duracao>40 min</span>, por ordem de chegada</small><i></i><b data-preco>R$ 38</b></li>
+    </ul>
+    <p>Sobrancelha e corte infantil são feitos na hora, sem agendamento pelo site.</p>
+  </section>
+
+  <section class="find" id="onde">
+    <h2>Onde e quando</h2>
+    <svg viewBox="0 0 600 420" role="img" aria-label="Mapa ilustrado: a barbearia fica na esquina da praça">
+      <rect width="600" height="420" fill="#e4e0d5"/>
+      <path d="M0 120H600M0 300H600M150 0V420M430 0V420" stroke="#fff" stroke-width="34"/>
+      <path d="M0 400L600 180" stroke="#fff" stroke-width="22"/>
+      <rect x="185" y="155" width="210" height="110" rx="10" fill="#bfd3b4"/>
+      <g fill="#8fb183"><circle cx="220" cy="190" r="17"/><circle cx="300" cy="238" r="20"/><circle cx="360" cy="186" r="15"/></g>
+      <text x="290" y="205" text-anchor="middle" font-family="Figtree" font-size="22" fill="#24401f">Praça</text>
+      <path d="M413 96c-22 0-38 17-38 38c0 27 38 62 38 62s38-35 38-62c0-21-16-38-38-38z" style="fill:var(--accent)"/>
+      <circle cx="413" cy="134" r="13" fill="#fff"/>
+    </svg>
+    <div>
+      <!-- Fonte única dos horários. data-dia: 0 é domingo. data-turnos: um ou mais períodos; vazio é fechado; "18:00-01:00" passa da meia-noite. -->
+      <table class="hours">
+        <caption class="sr-only">Horário de atendimento</caption>
+        <tbody>
+          <tr data-dia="1" data-turnos="09:00-12:00 13:00-19:00"><th scope="row">Segunda</th><td>9h às 12h, 13h às 19h</td></tr>
+          <tr data-dia="2" data-turnos="09:00-12:00 13:00-19:00"><th scope="row">Terça</th><td>9h às 12h, 13h às 19h</td></tr>
+          <tr data-dia="3" data-turnos="09:00-12:00 13:00-19:00"><th scope="row">Quarta</th><td>9h às 12h, 13h às 19h</td></tr>
+          <tr data-dia="4" data-turnos="09:00-12:00 13:00-19:00"><th scope="row">Quinta</th><td>9h às 12h, 13h às 19h</td></tr>
+          <tr data-dia="5" data-turnos="09:00-12:00 13:00-20:00"><th scope="row">Sexta</th><td>9h às 12h, 13h às 20h</td></tr>
+          <tr data-dia="6" data-turnos="09:00-17:00"><th scope="row">Sábado</th><td>9h às 17h</td></tr>
+          <tr data-dia="0" data-turnos=""><th scope="row">Domingo</th><td>Fechado</td></tr>
+        </tbody>
+      </table>
+      <!-- Feriados e dias especiais: "MM-DD" vale todo ano, "AAAA-MM-DD" vale uma vez. -->
+      <ul class="special">
+        <li data-excecao="12-25" data-turnos="">Natal, 25 de dezembro: fechado</li>
+        <li data-excecao="01-01" data-turnos="">Ano-novo, 1º de janeiro: fechado</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>Navalha, barbearia com hora marcada.</footer>
+
+<script>
+/* nucleo.js:inicio, gerado por scripts/sync-nucleo.mjs */
+/**
+ * Funções comuns aos modelos: dinheiro, datas do negócio, contato e movimento.
+ * A configuração vem de atributos do <html>:
+ *   lang, data-whatsapp (só dígitos, com o país), data-moeda (BRL, EUR...), data-fuso (IANA).
+ * Este bloco é copiado para cada modelo por scripts/sync-nucleo.mjs. Edite a origem, não a cópia.
+ */
+const SixM = (() => {
+  'use strict';
+
+  const root = document.documentElement;
+  const locale = root.lang || 'pt-BR';
+  const currency = root.dataset.moeda || 'BRL';
+  const timeZone = root.dataset.fuso || Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const digits = (root.dataset.whatsapp ?? '').replace(/\D/g, '');
+  /** E.164 allows up to 15 digits; fewer than 8 is a typo, not a number. */
+  const phone = digits.length >= 8 && digits.length <= 15 ? digits : '';
+
+  /* ---------- text and money ---------- */
+  const plain = (text) => text.replace(/[\u00a0\u202f]/g, ' ');
+  /** Always receives whole cents. `short` drops ",00" from round values. */
+  const money = (cents, { short = false } = {}) => new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: short && cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const cents = (node, name = 'centavos') => {
+    const value = Number(node.dataset[name]);
+    return Number.isInteger(value) && value >= 0 ? value : null;
+  };
+  const make = (tag, props = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === null || value === undefined || value === false) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...children.filter((child) => child !== null && child !== undefined));
+    return node;
+  };
+
+  /* ---------- civil time of the business ---------- */
+  /** Date and minutes on the wall clock of the business, whatever the visitor's zone. */
+  const civil = (instant = new Date(), zone = timeZone) => {
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+      }).formatToParts(instant).map(({ type, value }) => [type, value]),
+    );
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
+  };
+  /** Civil dates are plain "YYYY-MM-DD" text; UTC here only avoids daylight saving jumps. */
+  const asUtc = (date) => new Date(`${date}T00:00:00Z`);
+  const addDays = (date, amount) => {
+    const next = asUtc(date);
+    next.setUTCDate(next.getUTCDate() + amount);
+    return next.toISOString().slice(0, 10);
+  };
+  const weekday = (date) => asUtc(date).getUTCDay();
+  const formatDate = (date, options) => new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(asUtc(date));
+  const parseTime = (text) => {
+    const [hours, minutes = '0'] = text.split(':');
+    return Number(hours) * 60 + Number(minutes);
+  };
+  const clock = (minutes) => {
+    const rest = minutes % 60;
+    return `${Math.floor(minutes / 60) % 24}h${rest ? String(rest).padStart(2, '0') : ''}`;
+  };
+  const duration = (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)}h${minutes % 60 ? String(minutes % 60).padStart(2, '0') : ''}`);
+  const DAY = 1440;
+  /** "09:00-12:00 18:00-01:00" becomes [[540, 720], [1080, 1500]]: an end before the start is after midnight. */
+  const periods = (text = '') => {
+    const ranges = text.trim().split(/[\s,]+/)
+      .filter(s => /^(?:[01]?\d|2[0-3]):[0-5]\d-(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00)$/.test(s))
+      .map(s => s.split('-').map(parseTime)).filter(([a,b]) => b !== a)
+      .map(([a,b]) => [a,b > a ? b : b + DAY]).sort(([a],[b]) => a-b);
+    const merged = [];
+    for (const [a,b] of ranges) {
+      const last = merged.at(-1);
+      if (last && last[1] > a) last[1] = Math.max(last[1],b);
+      else merged.push([a,b]);
+    }
+    return merged;
+  };
+  /** The period open right now, also when it started yesterday; `hoursOn` gives the periods of a date. */
+  const openPeriod = (hoursOn, now = civil()) => [0, 1].map((back) => hoursOn(addDays(now.date, -back)).find(([from, to]) => now.minutes + back * DAY >= from && now.minutes + back * DAY < to)).find(Boolean) ?? null;
+  /** True when the visitor reads a different wall clock from the business. */
+  const otherZone = (instant = new Date()) => {
+    const here = civil(instant, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const there = civil(instant);
+    return here.date !== there.date || here.minutes !== there.minutes;
+  };
+  /** How people call the clock of the business: "Horário Padrão de Brasília", never "America/Sao_Paulo". */
+  const zoneName = (instant = new Date()) => new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: 'longGeneric' }).formatToParts(instant).find(({ type }) => type === 'timeZoneName').value;
+
+  /* ---------- contact ---------- */
+  const whatsapp = (message) => (phone ? `https://wa.me/${phone}?text=${encodeURIComponent(plain(message))}` : null);
+
+  /** Without a number the visitor still leaves with the finished text, ready to paste. */
+  function offerCopy(anchor, label = 'Copiar o texto') {
+    const text = make('textarea', { readonly: true, rows: '4', 'aria-label': 'Texto do pedido', class: 'sixm-texto', hidden: true });
+    const note = make('p', { role: 'status', class: 'sixm-aviso' });
+    const button = make('button', { type: 'button', class: anchor.className, 'data-copiar': true, text: label });
+    button.addEventListener('click', async () => {
+      text.hidden = false;
+      text.select();
+      try {
+        await navigator.clipboard.writeText(text.value);
+        note.textContent = 'Texto copiado. Falta o negócio informar aqui para onde enviar.';
+      } catch {
+        note.textContent = 'Selecione e copie o texto. Falta o negócio informar aqui para onde enviar.';
+      }
+    });
+    anchor.hidden = true;
+    anchor.removeAttribute('href');
+    anchor.after(button, text, note);
+    return text;
+  }
+
+  /** One contact link. `set(message)` keeps its address in step with the page. */
+  function contact(anchor, copyLabel) {
+    if (phone) return { set: (message) => { anchor.href = whatsapp(message); } };
+    const text = offerCopy(anchor, copyLabel);
+    return { set: (message) => { text.value = plain(message); } };
+  }
+
+  /** Fixed links: the number comes from data-whatsapp, the message stays the one written in the page. */
+  function wireContacts(scope = document) {
+    for (const anchor of scope.querySelectorAll('a[data-acao="whatsapp"]')) {
+      let message = anchor.dataset.mensagem;
+      if (message === undefined) {
+        const query = (anchor.getAttribute('href') ?? '').split('?')[1] ?? '';
+        message = new URLSearchParams(query).get('text') ?? '';
+      }
+      contact(anchor).set(message);
+    }
+  }
+
+  /* ---------- motion ---------- */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onMotionChange = (listener) => reduced.addEventListener('change', listener);
+  /** <button data-pausar> stops and resumes the looping animations of the page. */
+  function wirePause() {
+    for (const button of document.querySelectorAll('[data-pausar]')) {
+      button.addEventListener('click', () => {
+        const paused = root.dataset.movimento !== 'pausado';
+        root.dataset.movimento = paused ? 'pausado' : 'ativo';
+        button.textContent = paused ? 'Retomar movimento' : 'Pausar movimento';
+      });
+    }
+  }
+
+  /**
+   * Runs the page. Interactive parts only replace the static ones (.sem-js) when everything
+   * started, so a script failure leaves a readable page with working links.
+   */
+  function start(run) {
+    // Sample pages accept ?cores=name so the gallery can preview the color sets.
+    if (document.body.hasAttribute('data-demo')) {
+      const chosen = new URLSearchParams(location.search).get('cores');
+      if (chosen) root.dataset.cores = chosen;
+    }
+    run();
+    wireContacts();
+    wirePause();
+    root.classList.add('js');
+  }
+
+  return { root, locale, phone, timeZone, plain, money, cents, make, civil, addDays, weekday, formatDate, parseTime, clock, duration, periods, openPeriod, otherZone, zoneName, whatsapp, contact, reduced, onMotionChange, start };
+})();
+/* nucleo.js:fim */
+
+SixM.start(() => {
+  const { make, money, civil, addDays, weekday, formatDate, clock, duration, periods, openPeriod } = SixM;
+  const find = (selector) => document.querySelector(selector);
+  const box = find('#marcar');
+  const form = box.querySelector('form');
+  const setting = (name, fallback) => (box.dataset[name] === undefined ? fallback : Number(box.dataset[name]));
+  const GRID = Math.max(5, setting('grade', 60));
+  const LEAD = setting('antecedencia', 0);
+  const HORIZON = setting('horizonte', 60);
+  const DAYS_SHOWN = setting('dias', 6);
+  const MINUTE_MS = 60_000;
+  const MIDNIGHT = 1440;
+
+  /* ---------- data written in the page ---------- */
+  const services = [...document.querySelectorAll('[data-servico]')].map((row) => {
+    const service = {
+      id: row.dataset.servico,
+      name: row.querySelector('[data-nome]').textContent.trim(),
+      minutes: Number(row.dataset.min),
+      cents: SixM.cents(row),
+      online: row.hasAttribute('data-online'),
+    };
+    row.querySelector('[data-preco]').textContent = money(service.cents, { short: true });
+    const length = row.querySelector('[data-duracao]');
+    if (length) length.textContent = duration(service.minutes);
+    return service;
+  });
+  const online = services.filter((service) => service.online);
+  const weekly = new Map();
+  for (const row of document.querySelectorAll('tr[data-dia]')) {
+    const list = periods(row.dataset.turnos);
+    weekly.set(Number(row.dataset.dia), list);
+    row.querySelector('td').textContent = list.map(([from, to]) => `${clock(from)} às ${clock(to)}`).join(', ') || 'Fechado';
+  }
+  const special = new Map([...document.querySelectorAll('[data-excecao]')].map((row) => [row.dataset.excecao, periods(row.dataset.turnos)]));
+  const hoursOn = (date) => special.get(date) ?? special.get(date.slice(5)) ?? weekly.get(weekday(date)) ?? [];
+
+  /* ---------- rules ---------- */
+  /** A start is offered only when the whole service fits inside one period. Starts stop at midnight, so the day in the request is never in doubt. */
+  const slotsOn = (date, minutes) => {
+    const earliest = civil(new Date(Date.now() + LEAD * MINUTE_MS));
+    return hoursOn(date).map(([from, to]) => {
+      const starts = [];
+      for (let at = from; at < Math.min(to, MIDNIGHT); at += GRID) {
+        const inTime = date > earliest.date || (date === earliest.date && at >= earliest.minutes);
+        starts.push({ at, fits: at + minutes <= to, inTime });
+      }
+      return { from, to, starts };
+    });
+  };
+  const usable = (slot) => slot.fits && slot.inTime;
+  const daysFor = (service) => {
+    const found = [];
+    const today = civil().date;
+    for (let offset = 0; offset <= HORIZON && found.length < DAYS_SHOWN; offset += 1) {
+      const date = addDays(today, offset);
+      if (slotsOn(date, service.minutes).some(({ starts }) => starts.some(usable))) found.push(date);
+    }
+    return found;
+  };
+
+  /* ---------- state and screen ---------- */
+  const state = { service: online[0] ?? null, date: null, at: null };
+  let shown = '';
+  let warning = '';
+  const sentence = (text) => text.charAt(0).toLocaleUpperCase(SixM.locale) + text.slice(1);
+  const longDate = (date) => formatDate(date, { weekday: 'long', day: 'numeric', month: 'long' });
+  const radio = (name, value, checked, disabled, ...content) => make('label', {}, make('input', { type: 'radio', name, value, checked, disabled }), make('span', {}, ...content));
+
+  find('#services').append(...online.map((service) => radio('service', service.id, service === state.service, false, make('span', { text: `${service.name}, ${duration(service.minutes)}` }), make('b', { text: money(service.cents, { short: true }) }))));
+
+  const sent = SixM.contact(find('#sent-link'), 'Copiar o pedido');
+  const unsend = () => { find('#sent').hidden = true; find('#sent-note').textContent = ''; };
+
+  function badge() {
+    const now = civil();
+    const list = hoursOn(now.date);
+    const current = openPeriod(hoursOn, now);
+    const node = find('#open');
+    node.classList.toggle('yes', Boolean(current));
+    document.querySelectorAll('tr[data-dia]').forEach((row) => row.classList.toggle('today', Number(row.dataset.dia) === weekday(now.date)));
+    if (current) {
+      const back = list.find(([from]) => from >= current[1] && from > now.minutes);
+      node.textContent = `Aberto agora, até ${clock(current[1])}${back ? `. Volta às ${clock(back[0])}` : ''}`;
+      return;
+    }
+    for (let offset = 0; offset <= HORIZON; offset += 1) {
+      const date = addDays(now.date, offset);
+      const next = hoursOn(date).find(([from]) => offset > 0 || from > now.minutes);
+      if (!next) continue;
+      const day = offset === 0 ? 'hoje' : offset === 1 ? 'amanhã' : offset < 7 ? formatDate(date, { weekday: 'long' }) : formatDate(date, { day: 'numeric', month: 'long' });
+      node.textContent = `Fechado agora. Abre ${day} às ${clock(next[0])}`;
+      return;
+    }
+    node.textContent = 'Fechado no momento';
+  }
+
+  const valid = () => Boolean(state.service && state.date && state.at !== null && slotsOn(state.date, state.service.minutes).some(({ starts }) => starts.some((slot) => slot.at === state.at && usable(slot))));
+  const describe = () => `${state.service.name} (${duration(state.service.minutes)}, ${money(state.service.cents, { short: true })}), ${longDate(state.date)}, às ${clock(state.at)}`;
+
+  function summarize() {
+    const node = find('#summary');
+    node.classList.toggle('falta', Boolean(warning));
+    const { service, date, at } = state;
+    const price = `${duration(service.minutes)}, ${money(service.cents, { short: true })}`;
+    node.replaceChildren(
+      make('strong', { text: `${service.name}, ${price}` }),
+      make('span', { text: warning || sentence(at === null ? `${longDate(date)}. Escolha um horário para continuar.` : `${longDate(date)}, das ${clock(at)} às ${clock(at + service.minutes)}.`) }),
+    );
+  }
+
+  const heading = find('#marcar-titulo');
+  const ownHeading = heading.textContent;
+  const shortcut = document.querySelector('header a[href="#marcar"]');
+  const ownShortcut = shortcut?.textContent;
+  /** Rebuilds days and times from the clock and the service; drops a choice that no longer fits. */
+  function refresh({ keepWarning = false } = {}) {
+    badge();
+    if (!keepWarning) warning = '';
+    const days = state.service ? daysFor(state.service) : [];
+    find('#agenda').hidden = !days.length;
+    find('#empty').hidden = Boolean(days.length);
+    heading.textContent = days.length ? ownHeading : 'Combine por mensagem';
+    if (shortcut) shortcut.textContent = days.length ? ownShortcut : 'Perguntar';
+    if (!days.length) {
+      state.date = null;
+      state.at = null;
+      shown = '';
+      unsend();
+      find('#empty-text').textContent = online.length
+        ? `Não há atendimento nos próximos ${HORIZON} dias. Pergunte quando a agenda reabre.`
+        : 'No momento os horários são combinados por mensagem.';
+      return;
+    }
+    if (state.at !== null && !valid()) {
+      warning = `${state.service.name} já não cabe às ${clock(state.at)}. Escolha outro horário.`;
+      state.at = null;
+      unsend();
+    }
+    if (!days.includes(state.date)) [state.date] = days;
+
+    const signature = JSON.stringify([days, state.date, state.service.id, slotsOn(state.date, state.service.minutes)]);
+    if (signature !== shown) {
+      shown = signature;
+      const focused = form.contains(document.activeElement) ? document.activeElement : null;
+      find('#days').replaceChildren(...days.map((date) => {
+        const label = radio('day', date, date === state.date, false,
+          make('small', { text: formatDate(date, { weekday: 'short' }).replace('.', '') }),
+          make('b', { text: String(Number(date.slice(8))) }),
+          make('small', { text: formatDate(date, { month: 'short' }).replace('.', '') }));
+        label.firstChild.setAttribute('aria-label', longDate(date));
+        return label;
+      }));
+      const groups = slotsOn(state.date, state.service.minutes);
+      find('#times').replaceChildren(...groups.flatMap(({ from, starts }, index) => [
+        index ? make('p', { class: 'pausa', text: `Pausa das ${clock(groups[index - 1].to)} às ${clock(from)}` }) : null,
+        ...starts.map((slot) => radio('time', String(slot.at), slot.at === state.at, !usable(slot), clock(slot.at))),
+      ]).filter(Boolean));
+      const blocked = groups.flatMap(({ starts }) => starts).filter((slot) => !usable(slot));
+      find('#times-help').textContent = blocked.length ? 'Riscados: já passaram ou o serviço terminaria fora do atendimento.' : '';
+      if (focused && !focused.isConnected) form.querySelector(`input[name="${focused.name}"]:checked`)?.focus();
+    }
+    find('#month').textContent = formatDate(state.date, { month: 'long', year: 'numeric' });
+    find('#zone').textContent = SixM.otherZone() ? `(${SixM.zoneName()})` : '';
+    summarize();
+  }
+
+  form.addEventListener('change', ({ target }) => {
+    if (target.name === 'service') state.service = online.find((service) => service.id === target.value);
+    else if (target.name === 'day') {
+      state.date = target.value;
+      state.at = null;
+    } else if (target.name === 'time') state.at = Number(target.value);
+    unsend();
+    refresh();
+  });
+
+  // Click, tap and Enter all end here, so nothing leaves without being checked again.
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    refresh({ keepWarning: Boolean(warning) });
+    if (!state.date) return;
+    if (state.at === null) {
+      warning ||= 'Falta escolher o horário.';
+      summarize();
+      form.querySelector('input[name="time"]:not(:disabled)')?.focus();
+      return;
+    }
+    const name = find('#name').value.trim();
+    const zone = SixM.otherZone() ? ` (${SixM.zoneName()})` : '';
+    const message = `Olá! Quero solicitar um horário: ${describe()}${zone}.${name ? ` Nome: ${name}.` : ''} Aguardo a confirmação.`;
+    sent.set(message);
+    find('#sent').hidden = false;
+    const url = SixM.whatsapp(message);
+    find('#sent-note').textContent = url ? 'Pedido pronto na conversa. Envie a mensagem e aguarde a confirmação.' : 'Pedido pronto. Copie o texto para enviar.';
+    if (url) window.open(url, '_blank', 'noopener');
+  });
+
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh({ keepWarning: true }); });
+  setInterval(() => { if (!document.hidden) refresh({ keepWarning: true }); }, MINUTE_MS);
+  refresh();
+});
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

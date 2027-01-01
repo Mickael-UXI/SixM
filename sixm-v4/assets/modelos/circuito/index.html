@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="circuito" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte seu PC · Bloco PC</title>
+<meta name="description" content="Combinar peças, calcular o custo e conferir soquete e potência. Bloco PC em demonstração local.">
+<meta property="og:title" content="Monte seu PC · Bloco PC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%20-4%2040%2040%22%3E%3Crect%20x=%22-4%22%20y=%22-4%22%20width=%2240%22%20height=%2240%22%20rx=%228%22%20fill=%22%23b8f655%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%23142504%22%20d=%22M5%205H27V27H5ZM9%209V23H23V9ZM12%2012H20V20H12ZM10%200H13V5H10ZM19%200H22V5H19ZM10%2027H13V32H10ZM19%2027H22V32H19ZM0%2010H5V13H0ZM0%2019H5V22H0ZM27%2010H32V13H27ZM27%2019H32V22H27Z%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#131615;--ink:#f6f9f4;--paper:#212722;--accent:#b8f655;--on:#142504;}
+[data-cores="neve"]{--bg:#edf1f8;--ink:#151d33;--paper:#ffffff;--accent:#3342ac;--on:#ffffff;}
+[data-cores="eclipse"]{--bg:#171326;--ink:#f5efff;--paper:#282039;--accent:#e6a0ff;--on:#220c2f;}
+*{box-sizing:border-box;min-width:0}
+html{--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--hint:color-mix(in srgb,var(--ink) 79%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--pad:clamp(1rem,3vw,2.1rem);scroll-padding:1rem}
+body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden],html:not(.js) [data-ui],html.js [data-static]{display:none!important}
+main{width:min(92%,72rem);margin:auto;padding:clamp(1rem,3vw,2.75rem) 0 3rem}
+header,.row,.spread,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+.brand{font-size:1.23rem;letter-spacing:-.04em;flex-wrap:nowrap}
+.mark{width:2.1rem;flex:none;color:var(--accent)}
+.art{display:block;width:100%;height:auto;color:var(--accent)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.8rem)}
+h2{font-size:1.35rem}
+small,.note,[data-static]{font-size:.92rem;color:var(--hint)}
+.tag{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+button,input,select,summary,textarea{font:inherit;color:inherit;max-width:100%;min-height:46px;touch-action:manipulation;scroll-margin:1rem;accent-color:var(--accent)}
+button,input,select,textarea{padding:.62rem .85rem;border-radius:.5rem;border:1px solid var(--hint);background:var(--paper);min-width:min(46px,100%)}
+input,select,textarea{width:100%;color:var(--ink)}
+button{cursor:pointer;font-weight:650;border-color:var(--line)}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.18em}
+button:disabled{cursor:default;border-style:dashed;color:var(--hint)}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+summary{cursor:pointer;padding:.7rem 0}
+label{display:block;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+[data-static]{padding:1rem 0}
+header{border-bottom:1px solid var(--line);padding-bottom:1.3rem}
+header .tag{color:var(--accent)}
+.estacao{display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:clamp(1rem,4vw,4rem);margin-top:2rem}
+h1{font-size:clamp(2.6rem,6.3vw,5rem);font-weight:850;font-style:italic;letter-spacing:-.07em}
+.art{max-width:28rem;margin:1.4rem auto}
+section{padding:var(--pad);background:var(--paper);border-top:5px solid var(--accent)}
+label{margin-top:1.1rem;font:600 .88rem var(--mono)}
+select{margin-top:.45rem;border-radius:.2rem;padding:.75rem .6rem}
+#total{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.05em;color:var(--accent)}
+.custo{border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1rem}
+#aviso{border-left:3px solid var(--accent);padding:.7rem 1rem;margin:1.2rem 0;background:var(--tint)}
+button{border-radius:.2rem}
+footer{padding-top:1.5rem}
+@media(max-width:50rem){.estacao{grid-template-columns:1fr}.art{max-width:15rem}}
+.consulta{padding:var(--pad);margin-top:1.6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);font-size:1rem}
+.consulta h2{margin-bottom:1rem}
+.consulta ul{padding-left:1.3rem}
+.consulta li{margin:.45rem 0}
+</style>
+</head>
+<body data-demo>
+<main>
+<header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M5 5H27V27H5ZM9 9V23H23V9ZM12 12H20V20H12ZM10 0H13V5H10ZM19 0H22V5H19ZM10 27H13V32H10ZM19 27H22V32H19ZM0 10H5V13H0ZM0 19H5V22H0ZM27 10H32V13H27ZM27 19H32V22H27Z"/></svg><strong data-marca>Bloco PC</strong></div><span class="tag">Configurador · Série 01</span></header>
+<div class="estacao">
+  <div>
+    <h1>Monte seu PC</h1>
+    <svg class="art" viewBox="0 0 390 345" aria-hidden="true">
+      <g fill="none" stroke="currentColor">
+        <path d="M11 249 216 160 379 235 173 330Z" stroke-dasharray="3 6"/>
+        <path d="M14 280 140 336M244 334 374 274M18 219V104L57 85M336 125 367 139V225" opacity=".6"/>
+        <g fill="var(--paper)" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M60 59 171 10 324 75 213 126Z" fill="var(--tint)"/>
+          <path d="M60 59V249L213 315V126Z"/>
+          <path d="M213 126 324 75V264L213 315Z" fill="var(--bg)"/>
+          <path d="M74 81 198 135V291L74 237Z" fill="var(--bg)"/>
+          <path d="M76 200 198 254M76 186 172 227V204L76 163M87 116 125 132V166L87 150Z"/>
+          <path d="M141 118V180M153 124V185M165 129V191" stroke-width="5"/>
+          <path d="M85 219 184 262M110 57 178 28M129 65 197 36M148 73 216 44M167 81 235 52M186 89 254 60" opacity=".45"/>
+        </g>
+        <g transform="matrix(1 -.45 0 1 270 143)" stroke-width="3">
+          <g id="ventoinha">
+            <circle r="34"/><circle r="30" stroke-width="1"/><circle r="6" fill="currentColor"/>
+            <path d="M0-8Q3-27 21-16M8 0Q27 3 16 21M0 8Q-3 27-21 16M-8 0Q-27-3-16-21" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <use href="#ventoinha" y="79"/>
+        </g>
+      </g>
+    </svg>
+    <p class="note">Peças e preços fictícios. A estimativa inclui 80 W para os demais componentes e reserva de 20% sobre a soma.</p>
+  </div>
+  <div data-static class="consulta">
+  <h2>Montagem de exemplo</h2>
+  <ul>
+    <li>Delta 6 · Soquete A · 65 W · R$ 780,00</li>
+    <li>Base M · Soquete A · R$ 590,00</li>
+    <li>Raio 20 · 180 W · R$ 1.790,00</li>
+    <li>Pilar · 450 W · R$ 270,00</li>
+  </ul>
+  <p><strong>R$ 3.430,00</strong> nas quatro peças. A potência mínima estimada é de 390 W. Ative o JavaScript para escolher outros componentes.</p>
+</div>
+  <section data-ui>
+    <h2>Seleção de peças</h2>
+    <label for="cpu">01 / Processador</label>
+    <select id="cpu">
+      <option data-socket="A" data-w="65" data-centavos="78000">Delta 6 · A · 65 W</option>
+      <option data-socket="B" data-w="120" data-centavos="148000">Delta 12 · B · 120 W</option>
+    </select>
+    <label for="placa">02 / Placa-mãe</label>
+    <select id="placa">
+      <option data-socket="A" data-centavos="59000">Base M · Soquete A</option>
+      <option data-socket="B" data-centavos="85000">Base X · Soquete B</option>
+    </select>
+    <label for="gpu">03 / Placa de vídeo</label>
+    <select id="gpu">
+      <option data-w="0" data-centavos="0">Vídeo integrado · 0 W extras</option>
+      <option data-w="180" data-centavos="179000" selected>Raio 20 · 180 W</option>
+      <option data-w="360" data-centavos="328000">Raio 40 · 360 W</option>
+    </select>
+    <label for="fonte">04 / Fonte</label>
+    <select id="fonte">
+      <option data-w="450" data-centavos="27000">Pilar 450 W</option>
+      <option data-w="650" data-centavos="42000">Pilar 650 W</option>
+      <option data-w="800" data-centavos="59000">Pilar 800 W</option>
+    </select>
+    <div class="spread custo"><span class="tag">Total das peças</span><strong id="total"></strong></div>
+    <p id="aviso" role="status"></p>
+    <div class="row"><button id="ajustar" class="primary">Ajustar placa e fonte</button><button id="reset">Restaurar</button></div>
+    <details><summary>Conferir valores por peça</summary><dl id="precos"></dl></details>
+  </section>
+</div>
+<footer class="note">A conferência cobre soquete e potência estimada. Verifique também dimensões, conectores, memória e firmware antes de montar.</footer>
+</main>
+<script>
+'use strict';
+const tema = new URLSearchParams(location.search).get('cores');
+if (["neve", "eclipse"].includes(tema)) document.documentElement.dataset.cores = tema;
+const el = id => document.getElementById(id);
+const dinheiro = valor => (valor / 100).toLocaleString(document.documentElement.lang, {
+  style: 'currency', currency: document.documentElement.dataset.moeda
+});
+const grupos = ['cpu','placa','gpu','fonte'].map(el);
+const padrao = grupos.map(campo => campo.selectedIndex);
+const parte = id => el(id).selectedOptions[0].dataset;
+const demanda = () => Math.ceil((Number(parte('cpu').w) + Number(parte('gpu').w) + 80) * 120 / 100);
+function conferir(prefixo = '') {
+  el('precos').replaceChildren();
+  let total = 0;
+  for (const grupo of grupos) {
+    const opcao = grupo.selectedOptions[0];
+    const valor = Number(opcao.dataset.centavos);
+    total += valor;
+    const linha = document.createElement('div');
+    linha.className = 'spread';
+    const nome = document.createElement('dt'), preco = document.createElement('dd');
+    nome.textContent = opcao.textContent;
+    preco.textContent = dinheiro(valor);
+    linha.append(nome,preco);
+    el('precos').append(linha);
+  }
+  el('total').textContent = dinheiro(total);
+  const problemas = [];
+  if (parte('cpu').socket !== parte('placa').socket) problemas.push('Soquete incompatível. Escolha placa ' + parte('cpu').socket + '.');
+  if (Number(parte('fonte').w) < demanda()) problemas.push('Fonte insuficiente.');
+  const estado = problemas.length ? problemas.join(' ') : 'Soquete e potência compatíveis.';
+  el('aviso').textContent = prefixo + estado + ' Potência mínima estimada de ' + demanda() + ' W. Total de ' + dinheiro(total) + '.';
+}
+function maisBarata(id,serve) {
+  return [...el(id).options].filter(p => serve(p.dataset)).sort((a,b) => a.dataset.centavos - b.dataset.centavos)[0];
+}
+el('ajustar').onclick = () => {
+  const placa = maisBarata('placa', p => p.socket === parte('cpu').socket);
+  const fonte = maisBarata('fonte', p => Number(p.w) >= demanda());
+  if (!placa || !fonte) return conferir('Nenhuma combinação disponível. ');
+  placa.selected = true;
+  fonte.selected = true;
+  conferir('Placa e fonte de menor custo selecionadas. ');
+};
+grupos.forEach(campo => { campo.onchange = () => conferir(); });
+el('reset').onclick = () => {
+  grupos.forEach((campo,i) => { campo.selectedIndex = padrao[i]; });
+  conferir();
+};
+conferir();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

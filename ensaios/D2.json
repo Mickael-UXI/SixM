@@ -1,0 +1,32 @@
+{
+  "caso": "D2",
+  "modo": "profundo",
+  "acesso": "local",
+  "entrada": "Investigue a sacola em arquivos locais, sem editar. Dois IDs com o mesmo nome e tamanho.",
+  "esperado_resultado": [
+    4800,
+    11000,
+    2,
+    17200,
+    true,
+    true
+  ],
+  "observado_resultado": [
+    4800,
+    11000,
+    2,
+    17200,
+    true,
+    true
+  ],
+  "estado_teste": "passou",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "dados/D2.json",
+    "resultado/D2.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "Somar por nome poderia mesclar produtos, mas o script real separou os dois itens e totalizou R$ 110,00. A mutação em memória que agrupa por nome reproduziu o defeito apenas no controle.",
+  "limite": "JavaScript original da Botica em Node com DOM mínimo e entradas sintéticas. Nenhum arquivo do modelo foi editado. Frete e interface visual ficaram fora do teste."
+}

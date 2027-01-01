@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="nuvem" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto custa sua nuvem? · Alta Camada</title>
+<meta name="description" content="Estimar o gasto mensal por servidor, armazenamento e tráfego. Alta Camada em demonstração local.">
+<meta property="og:title" content="Quanto custa sua nuvem? · Alta Camada">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%20-4%2040%2040%22%3E%3Crect%20x=%22-4%22%20y=%22-4%22%20width=%2240%22%20height=%2240%22%20rx=%228%22%20fill=%22%2372ead2%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%230a2b27%22%20d=%22M1%2010%2016%202%2031%2010%2016%2018ZM1%2015%2016%2023%2031%2015V20L16%2028%201%2020Z%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0d1323;--ink:#eaf2ff;--paper:#172138;--accent:#72ead2;--on:#0a2b27;}
+[data-cores="bruma"]{--bg:#f2f5fc;--ink:#152342;--paper:#ffffff;--accent:#384fa4;--on:#ffffff;}
+[data-cores="brasa"]{--bg:#211419;--ink:#fff1e9;--paper:#322226;--accent:#ff9e78;--on:#371a0a;}
+[data-cores="lago"]{--bg:#062732;--ink:#ecffff;--paper:#0a3643;--accent:#92dcff;--on:#092433;}
+*{box-sizing:border-box;min-width:0}
+html{--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--hint:color-mix(in srgb,var(--ink) 79%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--pad:clamp(1rem,3vw,2.1rem);scroll-padding:1rem}
+body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden],html:not(.js) [data-ui],html.js [data-static]{display:none!important}
+main{width:min(92%,72rem);margin:auto;padding:clamp(1rem,3vw,2.75rem) 0 3rem}
+header,.row,.spread,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+.brand{font-size:1.23rem;letter-spacing:-.04em;flex-wrap:nowrap}
+.mark{width:2.1rem;flex:none;color:var(--accent)}
+.art{display:block;width:100%;height:auto;color:var(--accent)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.8rem)}
+h2{font-size:1.35rem}
+small,.note,[data-static]{font-size:.92rem;color:var(--hint)}
+.tag{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+button,input,select,summary,textarea{font:inherit;color:inherit;max-width:100%;min-height:46px;touch-action:manipulation;scroll-margin:1rem;accent-color:var(--accent)}
+button,input,select,textarea{padding:.62rem .85rem;border-radius:.5rem;border:1px solid var(--hint);background:var(--paper);min-width:min(46px,100%)}
+input,select,textarea{width:100%;color:var(--ink)}
+button{cursor:pointer;font-weight:650;border-color:var(--line)}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.18em}
+button:disabled{cursor:default;border-style:dashed;color:var(--hint)}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+summary{cursor:pointer;padding:.7rem 0}
+label{display:block;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+[data-static]{padding:1rem 0}
+header{padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+header .tag{color:var(--accent)}
+.intro{display:grid;grid-template-columns:1fr minmax(15rem,34%);align-items:center;margin:1.45rem 0}
+.intro p{margin-top:.9rem;max-width:49ch;color:var(--hint);font-size:1.11rem}
+.console{display:grid;grid-template-columns:1.2fr 1fr;border:1px solid var(--line);border-radius:1.5rem;background:var(--paper)}
+section,aside{padding:var(--pad)}
+aside{background:var(--tint);border-radius:1.5rem}
+.item{margin-top:1.45rem}
+.item b{font:600 1.2rem var(--mono);color:var(--accent)}
+input[type=range]{display:block;padding:0;margin:0;cursor:pointer;background:transparent}
+#total{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em;display:block;margin:.35rem 0 .9rem}
+dl>div{border-bottom:1px solid var(--line);padding:.56rem 0}
+dd{font:1rem var(--mono)}
+aside .row{margin:1rem 0}
+#comparacao{min-height:3em}
+@media(max-width:46rem){.console,.intro{grid-template-columns:1fr}.intro .art{width:min(17rem,100%);margin:.7rem auto 0}.item{margin-top:1rem}}
+.consulta{padding:var(--pad);margin-top:1.6rem;border:1px solid var(--line);border-radius:.7rem;background:var(--paper);color:var(--ink);font-size:1rem}
+.consulta h2{margin-bottom:1rem}
+.consulta ul{padding-left:1.3rem}
+.consulta li{margin:.45rem 0}
+</style>
+</head>
+<body data-demo>
+<main>
+<header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M1 10 16 2 31 10 16 18ZM1 15 16 23 31 15V20L16 28 1 20Z"/></svg><strong data-marca>Alta Camada</strong></div><span class="tag">Simulador de infraestrutura</span></header>
+<div class="intro">
+  <div><h1>Quanto custa sua nuvem?</h1><p>Dimensione o ambiente e salve uma referência para comparar duas configurações.</p></div>
+  <svg class="art" viewBox="0 0 360 156" aria-hidden="true">
+    <g fill="none" stroke="currentColor">
+      <path d="M4 99 181 15 355 98 246 150M25 121 201 37 342 104M82 141 306 34M126 152 351 45M65 45 280 148M5 57 202 151" opacity=".23"/>
+      <path d="M32 98 142 47M260 74 315 100 252 130M103 136 185 97" stroke-width="2" stroke-dasharray="5 5"/>
+      <g fill="var(--paper)" stroke-width="1.5"><circle cx="32" cy="98" r="6"/><circle cx="315" cy="100" r="6"/><circle cx="103" cy="136" r="6"/></g>
+    </g>
+    <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <g id="bandeja" fill="var(--paper)">
+        <path d="M99 48 183 8 267 48 183 88ZM99 48V63L183 103 267 63V48L183 88Z"/>
+        <path d="M267 48V63L183 103V88Z" fill="currentColor" opacity=".3"/>
+        <path d="M111 62 148 80M202 86 237 69" stroke-width="4"/>
+        <circle cx="161" cy="86" r="2" fill="currentColor"/>
+      </g>
+      <use href="#bandeja" y="-1" transform="translate(0 42)"/>
+      <use href="#bandeja" y="20"/><use href="#bandeja"/>
+      <path d="m148 48 35-17 35 17-35 17Z" fill="currentColor"/>
+    </g>
+  </svg>
+</div>
+<div data-static class="consulta">
+  <h2>Exemplo de cálculo mensal</h2>
+  <p>Três servidores ligados por 200 horas cada somam 600 horas de processamento.</p>
+  <ul>
+    <li>600 horas a R$ 0,38 resultam em R$ 228,00.</li>
+    <li>150 GB de armazenamento a R$ 0,21 resultam em R$ 31,50.</li>
+    <li>500 GB de saída a R$ 0,08 resultam em R$ 40,00.</li>
+  </ul>
+  <p><strong>Total estimado de R$ 299,50</strong> no mês, sem impostos. Valores fictícios. Ative o JavaScript para comparar outros cenários.</p>
+</div>
+<div class="console" data-ui>
+  <section>
+    <h2>Recursos do mês</h2>
+    <div class="item"><div class="spread"><label for="maquinas">Servidores</label><b id="qMaquinas"></b></div><input id="maquinas" type="range" min="0" max="24" value="3"></div>
+    <div class="item"><div class="spread"><label for="horas">Horas por servidor</label><b id="qHoras"></b></div><input id="horas" type="range" min="0" max="744" value="200"></div>
+    <div class="item"><div class="spread"><label for="disco">Armazenamento total</label><b id="qDisco"></b></div><input id="disco" type="range" min="0" max="2000" step="10" value="150"></div>
+    <div class="item"><div class="spread"><label for="trafego">Saída de dados</label><b id="qTrafego"></b></div><input id="trafego" type="range" min="0" max="5000" step="10" value="500"></div>
+  </section>
+  <aside>
+    <p class="tag">Estimativa mensal</p>
+    <strong id="total" role="status" aria-atomic="true"></strong>
+    <dl>
+      <div class="spread"><dt>Processamento</dt><dd id="cpu"></dd></div>
+      <div class="spread"><dt>Disco</dt><dd id="ssd"></dd></div>
+      <div class="spread"><dt>Tráfego</dt><dd id="rede"></dd></div>
+    </dl>
+    <div class="row"><button id="salvar" class="primary">Salvar referência</button><button id="reset">Restaurar</button></div>
+    <p id="comparacao" role="status"></p>
+    <p class="note" id="precos"></p>
+  </aside>
+</div>
+</main>
+<script>
+'use strict';
+const tema = new URLSearchParams(location.search).get('cores');
+if (["bruma", "brasa", "lago"].includes(tema)) document.documentElement.dataset.cores = tema;
+const el = id => document.getElementById(id);
+const dinheiro = valor => (valor / 100).toLocaleString(document.documentElement.lang, {
+  style: 'currency', currency: document.documentElement.dataset.moeda
+});
+// Centavos por hora de servidor, por GB de disco no mês e por GB de saída.
+const tarifas = { cpu: 38, ssd: 21, rede: 8 };
+const recursos = ['maquinas', 'horas', 'disco', 'trafego'].map(el);
+let referencia = null;
+el('precos').textContent = 'Exemplo local. Servidor a ' + dinheiro(tarifas.cpu) + '/h, disco a ' +
+  dinheiro(tarifas.ssd) + '/GB e tráfego a ' + dinheiro(tarifas.rede) + '/GB. Sem impostos.';
+function calcular() {
+  const [maquinas, horas, disco, trafego] = recursos.map(campo => Number(campo.value));
+  el('qMaquinas').textContent = maquinas;
+  el('qHoras').textContent = horas + ' h';
+  el('qDisco').textContent = disco + ' GB';
+  el('qTrafego').textContent = trafego + ' GB';
+  const custos = { cpu: maquinas * horas * tarifas.cpu, ssd: disco * tarifas.ssd, rede: trafego * tarifas.rede };
+  for (const [id, valor] of Object.entries(custos)) el(id).textContent = dinheiro(valor);
+  const total = custos.cpu + custos.ssd + custos.rede;
+  el('total').textContent = dinheiro(total);
+  const diferenca = total - referencia;
+  el('comparacao').textContent = (total ? '' : 'Sem consumo faturável. ') + (referencia === null ?
+    'Nenhuma referência salva nesta página.' : 'Referência de ' + dinheiro(referencia) + '. ' +
+    (diferenca === 0 ? 'Mesmo custo.' : dinheiro(Math.abs(diferenca)) + (diferenca > 0 ? ' a mais.' : ' a menos.')));
+  return total;
+}
+for (const campo of recursos) campo.addEventListener('input', calcular);
+el('salvar').onclick = () => { referencia = calcular(); calcular(); };
+el('reset').onclick = () => {
+  referencia = null;
+  recursos.forEach(campo => { campo.value = campo.defaultValue; });
+  calcular();
+};
+calcular();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

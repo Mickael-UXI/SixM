@@ -1,0 +1,29 @@
+{
+  "caso": "D8",
+  "modo": "rapido",
+  "acesso": "local",
+  "entrada": "Verifique a geração da mensagem sem acionar o serviço.",
+  "esperado_resultado": [
+    "https:",
+    "wa.me",
+    true,
+    "Olá! Quero fazer este pedido:\n1x Amostra, 100 ml: R$ 48,00\n1x Amostra, 100 ml: R$ 62,00\nTotal dos produtos: R$ 110,00. Frete a combinar."
+  ],
+  "observado_resultado": [
+    "https:",
+    "wa.me",
+    true,
+    "Olá! Quero fazer este pedido:\n1x Amostra, 100 ml: R$ 48,00\n1x Amostra, 100 ml: R$ 62,00\nTotal dos produtos: R$ 110,00. Frete a combinar."
+  ],
+  "estado_teste": "passou",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "dados/D2.json",
+    "resultado/D2.log.json",
+    "resultado/D8.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "O endereço gerado para o destinatário de teste e o texto decodificado conferem com os dois itens e o total.",
+  "limite": "Somente geração local do link. Nenhuma abertura do aplicativo, entrega, leitura, cobrança ou reserva foi verificada."
+}

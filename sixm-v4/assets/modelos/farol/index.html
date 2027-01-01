@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="farol" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estado dos serviços · Sinal Norte</title>
+<meta name="description" content="Pesquisar e filtrar ocorrências por situação e ler atualizações. Sinal Norte em demonstração local.">
+<meta property="og:title" content="Estado dos serviços · Sinal Norte">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-4%20-4%2040%2040%22%3E%3Crect%20x=%22-4%22%20y=%22-4%22%20width=%2240%22%20height=%2240%22%20rx=%228%22%20fill=%22%23006854%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20fill=%22%23ffffff%22%20d=%22M7%2030%2012%2010H20L25%2030ZM10%207%2016%201%2022%207ZM2%209H8V12H2ZM24%209H30V12H24Z%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f1f7f3;--ink:#112f2d;--paper:#ffffff;--accent:#006854;--on:#ffffff;}
+[data-cores="luar"]{--bg:#10182b;--ink:#f3f2ff;--paper:#1b263e;--accent:#bbbcff;--on:#141737;}
+[data-cores="cobalto"]{--bg:#f4f6ff;--ink:#101f48;--paper:#ffffff;--accent:#144bb6;--on:#ffffff;}
+*{box-sizing:border-box;min-width:0}
+html{--line:color-mix(in srgb,var(--ink) 24%,var(--paper));--hint:color-mix(in srgb,var(--ink) 79%,var(--paper));--tint:color-mix(in srgb,var(--accent) 8%,var(--paper));--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;--pad:clamp(1rem,3vw,2.1rem);scroll-padding:1rem}
+body,h1,h2,h3,p,dl,dd,ol,figure{margin:0}
+body{background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden],html:not(.js) [data-ui],html.js [data-static]{display:none!important}
+main{width:min(92%,72rem);margin:auto;padding:clamp(1rem,3vw,2.75rem) 0 3rem}
+header,.row,.spread,.brand{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+.brand{font-size:1.23rem;letter-spacing:-.04em;flex-wrap:nowrap}
+.mark{width:2.1rem;flex:none;color:var(--accent)}
+.art{display:block;width:100%;height:auto;color:var(--accent)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(2rem,4.7vw,3.8rem)}
+h2{font-size:1.35rem}
+small,.note,[data-static]{font-size:.92rem;color:var(--hint)}
+.tag{font:600 .79rem/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+button,input,select,summary,textarea{font:inherit;color:inherit;max-width:100%;min-height:46px;touch-action:manipulation;scroll-margin:1rem;accent-color:var(--accent)}
+button,input,select,textarea{padding:.62rem .85rem;border-radius:.5rem;border:1px solid var(--hint);background:var(--paper);min-width:min(46px,100%)}
+input,select,textarea{width:100%;color:var(--ink)}
+button{cursor:pointer;font-weight:650;border-color:var(--line)}
+button:not(:disabled):hover,summary:hover{text-decoration:underline;text-underline-offset:.18em}
+button:disabled{cursor:default;border-style:dashed;color:var(--hint)}
+.primary,button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:transparent}
+summary{cursor:pointer;padding:.7rem 0}
+label{display:block;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+[data-static]{padding:1rem 0}
+main{max-width:62rem}
+header{padding-bottom:1.2rem;border-bottom:3px double var(--ink)}
+.lead{display:grid;grid-template-columns:1fr 30%;gap:1rem;align-items:end;margin:2.1rem 0 1.5rem}
+h1{font-family:var(--serif);font-weight:500;max-width:15ch;font-size:clamp(2.6rem,6.6vw,5rem)}
+.lead p{margin-top:1rem}
+.filtros{background:var(--paper);border:1px solid var(--line);border-radius:1rem;padding:1rem;display:flex;align-items:end;gap:.65rem;flex-wrap:wrap}
+.filtros label{flex:1 1 13rem}
+input{margin-top:.35rem;font-weight:400}
+button{border-radius:3rem;padding-inline:1.1rem}
+#resumo{padding:1rem 0;color:var(--accent);font-weight:650}
+article{display:grid;grid-template-columns:11rem 1fr;border-top:1px solid var(--line);padding:1.3rem .6rem;gap:.8rem}
+article .tag{color:var(--accent);padding-top:.23rem}
+article .tag:before{content:"";display:inline-block;width:.62rem;height:.62rem;margin-right:.65rem;border-radius:50%;border:2px solid currentColor}
+[data-estado=aberto] .tag:before{background:#ffbc43;border-radius:1px;transform:rotate(45deg)}
+article p{margin-top:.5rem}
+summary{font-weight:600;color:var(--accent)}
+details p{border-left:3px solid var(--accent);padding:.5rem 1rem;margin:0}
+@media(max-width:40rem){article,.lead{grid-template-columns:1fr}.lead{margin-top:1.4rem}.art{max-width:14rem;margin-left:auto}article{padding-inline:0}.filtros>*{flex:1 1 100%}}
+</style>
+</head>
+<body data-demo>
+<main>
+<header><div class="brand"><svg class="mark" aria-hidden="true" viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M7 30 12 10H20L25 30ZM10 7 16 1 22 7ZM2 9H8V12H2ZM24 9H30V12H24Z"/></svg><strong data-marca>Sinal Norte</strong></div><span class="tag">Boletim · 12 mar 2027 · 14h30 BRT</span></header>
+<div class="lead">
+  <div><h1>Estado dos serviços</h1><p>Relatório de demonstração. Os horários seguem o fuso de Brasília e refletem a última edição do boletim.</p></div>
+  <svg class="art" viewBox="0 0 280 172" aria-hidden="true">
+    <circle cx="185" cy="85" r="73" fill="currentColor" opacity=".12"/>
+    <path d="M15 5 170 46 15 75Z" fill="#ffbc43"/>
+    <path d="M225 33q8-11 17 0 7-11 17 0M87 95q7-8 12 0 6-8 12 0" fill="none" stroke="currentColor" stroke-width="3"/>
+    <g fill="currentColor">
+      <path d="M143 40 170 18 197 40H143ZM151 45H189V61H151ZM147 66H193V71H147ZM157 76H183L198 137H142Z"/>
+      <path d="M95 143 128 116 156 129 184 121 201 107 252 143Z"/>
+      <path d="M162 45H178V61H162ZM154 85 186 78 189 91 150 100ZM147 110 192 100 195 113 144 124Z" fill="var(--bg)"/>
+    </g>
+    <path d="M4 143H276M14 153H76M87 153H183M203 153H267M52 163H128M165 163H225" fill="none" stroke="currentColor" stroke-width="3"/>
+  </svg>
+</div>
+<div class="filtros" data-ui>
+  <label for="busca">Buscar no boletim<input type="search" id="busca" placeholder="Serviço ou ocorrência"></label>
+  <button id="abertos" aria-pressed="false">Em aberto</button>
+  <button id="resolvidos" aria-pressed="false">Resolvidos</button>
+  <button id="reset">Limpar filtros</button>
+</div>
+<p data-static>Leia os relatos abaixo. Ative o JavaScript para filtrar o boletim.</p>
+<p data-ui id="resumo" role="status"></p>
+<section aria-label="Ocorrências">
+  <article data-estado="aberto">
+    <span class="tag">Em análise</span>
+    <div><h2>Pagamentos</h2><p>O retorno de algumas confirmações leva até três minutos.</p>
+      <details><summary>Histórico da ocorrência</summary>
+      <p><b>14h12</b> · Identificamos atrasos no processamento dos retornos.</p>
+      <p><b>14h26</b> · A fila está diminuindo após a redistribuição do tráfego.</p></details>
+    </div>
+  </article>
+  <article data-estado="aberto">
+    <span class="tag">Monitorando</span>
+    <div><h2>Notificações</h2><p>Algumas mensagens de e-mail ainda aguardam entrega.</p>
+      <details><summary>Histórico da ocorrência</summary>
+      <p><b>13h40</b> · A fila de saída ultrapassou o tempo habitual de envio.</p>
+      <p><b>14h08</b> · A entrega foi retomada em lotes menores.</p></details>
+    </div>
+  </article>
+  <article data-estado="resolvido">
+    <span class="tag">Resolvido</span>
+    <div><h2>Acesso ao painel</h2><p>O acesso às contas voltou a funcionar normalmente.</p>
+      <details><summary>Histórico da ocorrência</summary>
+      <p><b>10h32</b> · Recebemos relatos de sessão encerrada ao entrar no painel.</p>
+      <p><b>11h05</b> · Concluímos a correção e validamos novos acessos.</p></details>
+    </div>
+  </article>
+</section>
+</main>
+<script>
+'use strict';
+const tema = new URLSearchParams(location.search).get('cores');
+if (["luar", "cobalto"].includes(tema)) document.documentElement.dataset.cores = tema;
+const el = id => document.getElementById(id);
+const relatos = [...document.querySelectorAll('article')];
+const filtros = { abertos: 'aberto', resolvidos: 'resolvido' };
+const normalizar = texto => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+let estado = '';
+function filtrar() {
+  const termo = normalizar(el('busca').value);
+  let total = 0, abertos = 0;
+  for (const artigo of relatos) {
+    const tipo = artigo.dataset.estado;
+    artigo.hidden = Boolean(estado && estado !== tipo) || !normalizar(artigo.textContent).includes(termo);
+    if (!artigo.hidden) {
+      total++;
+      if (tipo === 'aberto') abertos++;
+    }
+  }
+  for (const [id, tipo] of Object.entries(filtros)) el(id).setAttribute('aria-pressed', String(estado === tipo));
+  el('resumo').textContent = total ?
+    total + (total === 1 ? ' ocorrência' : ' ocorrências') + ' · ' + abertos + ' em aberto' :
+    'Nenhuma ocorrência encontrada. Tente outro termo ou limpe os filtros.';
+}
+for (const [id, tipo] of Object.entries(filtros)) {
+  el(id).onclick = () => { estado = estado === tipo ? '' : tipo; filtrar(); };
+}
+el('busca').addEventListener('input', filtrar);
+el('reset').onclick = () => {
+  estado = '';
+  el('busca').value = '';
+  relatos.forEach(artigo => { artigo.querySelector('details').open = false; });
+  filtrar();
+};
+filtrar();
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

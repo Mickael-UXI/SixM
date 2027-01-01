@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="oficio" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficina Oito | Orçamento de impressão</title>
+<meta name="description" content="Escolha o tamanho, as unidades e os acabamentos do cartaz e revise a estimativa de impressão.">
+<meta property="og:title" content="Oficina Oito | Orçamento de impressão">
+<meta property="og:description" content="Escolha o tamanho, as unidades e os acabamentos do cartaz e revise a estimativa de impressão.">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+<script>
+{const t=new URLSearchParams(location.search).get("cores") ?? new URLSearchParams(location.search).get("tema");
+if(["padrao", "gelo", "lima"].includes(t))document.documentElement.dataset.cores=t}
+</script>
+<script defer src="app.js"></script>
+</head>
+<body data-demo id="inicio">
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>OFICINA OITO</strong><span>Impressão de cartazes　/　01</span></header>
+<main id="principal"><div class="left"><p>ORÇAMENTO EXPRESSO</p><h1>Papel,<br>tinta e rua.</h1><svg role="img" aria-label="Bloco de cartazes sobrepostos com tintas azul e laranja" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg"><rect x="96" y="46" width="382" height="303" fill="#191922" transform="rotate(-8 286 197)"/><g transform="rotate(7 285 185)"><path fill="#fff5da" d="M92 34H500V337H92Z"/><rect x="116" y="60" width="358" height="250" fill="#f35b2d"/><circle cx="293" cy="184" r="118" fill="#252997"/><path d="M120 275 320 66 475 272Z" fill="#f2bc44" style="mix-blend-mode:screen"/><path d="M218 306 322 66H180Z" fill="#fbf8de"/><path d="M360 306 315 60h105Z" fill="#161925"/></g></svg><p>Faça uma estimativa de impressão. O acabamento e a entrega serão confirmados pela gráfica.</p></div>
+<div class="quote"><h2>Seu cartaz</h2>
+<p data-static>A3 por <span data-preco-de="a3">R$ 8,00</span> ou A2 por <span data-preco-de="a2">R$ 14,00</span> por unidade. Papel especial acrescenta <span data-preco-de="paper">R$ 2,50</span> por unidade. Prova impressa opcional por <span data-preco-de="proof">R$ 12,00</span>. Sem frete.</p>
+<form data-interactive novalidate>
+<fieldset><legend>01　Formato</legend>
+<label><input name="format" type="radio" id="a3" value="A3" data-centavos="800" checked>A3 <span>29,7 × 42 cm</span></label>
+<label><input name="format" type="radio" id="a2" value="A2" data-centavos="1400">A2 <span>42 × 59,4 cm</span></label></fieldset>
+<fieldset><legend>02　Tiragem</legend><label for="amount">Quantidade de <span data-minimo>1</span> a <span data-maximo>500</span></label><input id="amount" type="number" value="10" min="1" max="500" step="1" required aria-describedby="error"><p id="error" role="alert"></p></fieldset>
+<fieldset><legend>03　Opcionais</legend>
+<label><input type="checkbox" id="paper" data-centavos="250">Papel especial <span data-preco>+ R$ 2,50 / un.</span></label>
+<label><input type="checkbox" id="proof" data-centavos="1200">Prova impressa <span data-preco>+ R$ 12,00</span></label></fieldset>
+<div class="row"><strong>Subtotal sem frete</strong><output id="subtotal" aria-live="polite"></output></div><button class="primary" type="submit">Revisar orçamento →</button></form>
+<section id="review" hidden><h3 tabindex="-1">Confira as escolhas</h3><dl></dl><button id="edit">Alterar</button> <button id="reset">Recomeçar</button><p>Prévia local. Nenhum pedido foi enviado.</p></section></div></main>
+<footer><strong>Oficina Oito</strong><span>Projeto fictício para demonstração</span><a href="#inicio">Voltar ao início ↑</a></footer>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body></html>

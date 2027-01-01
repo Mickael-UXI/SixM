@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- data-palette escolhe as cores: os 12 nomes estão em palettes.css. -->
+<html lang="pt-BR" data-modelo="noite" data-palette="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estúdio Aurora | Sites e identidade visual</title>
+  <meta name="description" content="Sites e identidade visual para pequenos negócios, do primeiro rascunho à publicação.">
+  <meta property="og:title" content="Estúdio Aurora, sites e identidade visual">
+  <meta property="og:description" content="Do primeiro rascunho à publicação, com cada etapa à vista.">
+  <meta name="theme-color" content="#0b0514">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <script>
+/* cabeca.js:inicio */
+/* Guarda o lugar das peças interativas enquanto a página chega: nada pula quando o script inicia. */
+((root) => {
+  const done = () => root.classList.remove('montando');
+  root.classList.add('montando');
+  // Runs after the page script even when it fails, so the static version is never held back.
+  document.addEventListener('DOMContentLoaded', done, { once: true });
+  setTimeout(done, 3000);
+})(document.documentElement);
+/* cabeca.js:fim */
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="palettes.css">
+  <script src="effects.js" defer></script>
+  <script src="sky.js" defer></script>
+  <script src="stack.js" defer></script>
+</head>
+<!-- data-demo marca conteúdo de exemplo. Apague quando todos os textos e links forem reais. -->
+<body data-demo>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header night" data-header>
+    <div class="bar">
+      <a class="brand" href="#inicio" data-marca><span class="brand-mark" aria-hidden="true"></span>Aurora</a>
+      <button type="button" class="menu-button com-js" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" aria-label="Seções">
+        <a href="#como">Como funciona</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#andamento">Andamento</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <!-- Música só quando o projeto pediu: apague este botão e o arquivo music.js se não for o caso. -->
+        <button type="button" class="sound com-js" data-music aria-pressed="false">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="sound-label">Música</span>
+        </button>
+        <a class="btn header-cta" href="#contato">Pedir orçamento</a>
+      </div>
+      <span class="read-progress" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero night" id="inicio">
+      <canvas data-sky aria-hidden="true"></canvas>
+      <div class="horizon" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1 data-focus>Seu negócio com cara de <span data-cover>lançamento</span></h1>
+        <p class="lead">
+          Fazemos
+          <span data-rotate="sites que vendem|lojas virtuais|portfólios|páginas de evento">sites que vendem, lojas virtuais, portfólios e páginas de evento</span>
+        </p>
+        <div class="actions">
+          <a class="btn-launch" href="#contato">Pedir orçamento</a>
+          <a class="btn-ghost" href="#como">Ver como funciona</a>
+        </div>
+      </div>
+
+      <div class="stack" data-stack>
+        <div class="stack-stage">
+          <div class="stack-world" aria-hidden="true">
+            <div class="layer"><div class="face">Marca</div></div>
+            <div class="layer"><div class="face">Conteúdo</div></div>
+            <div class="layer"><div class="face"><span class="emblem"></span>No ar</div></div>
+          </div>
+        </div>
+        <p class="sr-only">Um site em três camadas: marca, conteúdo e publicação.</p>
+      </div>
+      <div class="hero-tools com-js">
+        <button type="button" class="btn-quiet" data-stack-open>Abrir camadas</button>
+        <button type="button" class="btn-quiet" data-pausar>Pausar movimento</button>
+      </div>
+    </section>
+
+    <div class="sheet">
+      <section class="block" id="como">
+        <div class="wrap">
+          <h2 data-reveal>Do rascunho ao ar em três passos</h2>
+          <div class="flight" data-flight aria-hidden="true">
+            <span class="flight-line"></span>
+            <span class="flight-marker"></span>
+          </div>
+          <ol class="grid grid-3">
+            <li data-reveal>
+              <div class="card" data-tilt>
+                <span class="number">1</span>
+                <h3>Conversa</h3>
+                <p>Você conta o que vende, para quem e o que a pessoa deve fazer no site.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <div class="card" data-tilt>
+                <span class="number">2</span>
+                <h3>Desenho</h3>
+                <p>Mostramos a primeira versão navegável e ajustamos com os seus comentários.</p>
+              </div>
+            </li>
+            <li data-reveal>
+              <div class="card" data-tilt>
+                <span class="number">3</span>
+                <h3>Publicação</h3>
+                <p>O site vai ao ar no seu endereço e você recebe o passo a passo para atualizar.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="block" id="servicos">
+        <div class="wrap">
+          <h2 data-reveal>O que dá para pedir</h2>
+          <p class="intro" data-reveal>Cada projeto é orçado pelo tamanho. Comece pelo que precisa hoje.</p>
+          <ul class="grid grid-3">
+            <li data-reveal>
+              <article class="card" data-glow>
+                <h3>Página única</h3>
+                <p>Apresentação do negócio com botão de contato. Boa para começar a divulgar.</p>
+              </article>
+            </li>
+            <li data-reveal>
+              <article class="card featured" data-glow>
+                <h3>Site completo</h3>
+                <p>Várias páginas, textos organizados e formulário para receber pedidos.</p>
+              </article>
+            </li>
+            <li data-reveal>
+              <article class="card" data-glow>
+                <h3>Identidade visual</h3>
+                <p>Logo, cores e letras para o site, as redes e o material impresso.</p>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="block" id="andamento">
+        <div class="wrap grid split">
+          <div data-reveal>
+            <h2>Você vê cada etapa</h2>
+            <p class="intro">Uma lista simples mostra o que já foi feito e o que vem depois, sem precisar perguntar.</p>
+          </div>
+          <div class="console night" data-reveal>
+            <ol data-steps aria-label="Etapas de um projeto">
+              <li><span>Briefing entendido</span></li>
+              <li><span>Primeira versão enviada</span></li>
+              <li><span>Ajustes aprovados</span></li>
+              <li><span>Site publicado</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <div class="wrap" id="contato">
+        <div class="banner night" data-reveal>
+          <h2>Vamos colocar seu site no ar?</h2>
+          <p>Conte o que você precisa. A resposta vem com prazo e preço.</p>
+          <div class="actions">
+            <a class="btn-launch" href="mailto:contato@example.com">Enviar mensagem</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <div class="wrap">Estúdio Aurora, sites e identidade visual.</div>
+      </footer>
+    </div>
+  </main>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

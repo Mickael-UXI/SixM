@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR" data-modelo="atelier" data-moeda="BRL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vão Móveis | Estante sob medida</title>
+<meta name="description" content="Veja a estante de freijó em perspectiva e calcule uma estimativa com a largura e as prateleiras desejadas.">
+<meta property="og:title" content="Vão Móveis | Estante sob medida">
+<meta property="og:description" content="Veja a estante de freijó em perspectiva e calcule uma estimativa com a largura e as prateleiras desejadas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23844022'/%3E%3Ctext x='16' y='24' font-family='serif' font-size='24' text-anchor='middle' fill='%23ffffff'%3EV%3C/text%3E%3C/svg%3E">
+<script>
+{
+  const tema = new URLSearchParams(location.search).get('cores');
+  if (["oliva", "lapis", "noite"].includes(tema)) document.documentElement.dataset.cores = tema;
+  if (tema === 'padrao') delete document.documentElement.dataset.cores;
+}
+</script>
+<style>
+:root{--bg:#f4efe5;--ink:#332a22;--paper:#e5ded1;--accent:#844022;--on:#ffffff;}
+[data-cores="oliva"]{--bg:#eeeeee;--ink:#213229;--paper:#dbe0ce;--accent:#304f39;--on:#ffffff;}
+[data-cores="lapis"]{--bg:#f0f3f5;--ink:#202c48;--paper:#dbe0e6;--accent:#284a87;--on:#ffffff;}
+[data-cores="noite"]{--bg:#1e2529;--ink:#f9eddc;--paper:#303a3e;--accent:#e7b489;--on:#1f2121;}
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(92%,1310px);background:var(--bg);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;--line:color-mix(in srgb,var(--ink) 32%,transparent);padding-bottom:3rem;overflow-wrap:anywhere}
+header,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header{padding:1.45rem 0;border-bottom:1px solid var(--ink);margin-bottom:clamp(1.2rem,4vw,3rem)}
+[data-marca]{font-size:1.36rem;letter-spacing:-.04em}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2,h3{line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.5rem,7vw,6.3rem);letter-spacing:-.06em}
+h2{font-size:1.45rem;letter-spacing:-.025em}
+.tag{font:600 .77rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.085em}
+svg{display:block;width:100%;height:auto}
+main *,header *{min-width:0}
+button,input,select{font:inherit;color:inherit;line-height:1.25;border:1px solid;background:var(--bg);padding:.65rem .95rem;min-height:46px;max-width:100%;accent-color:var(--accent)}
+button,select,input[type="range"]{cursor:pointer}
+button{font-weight:600}
+[data-somar],[aria-pressed="false"]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+button:disabled{opacity:.66;cursor:default;border-style:dashed}
+button:not(:disabled):hover,.primary{color:var(--on);background:var(--accent);border-color:var(--accent)}
+[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.primary:hover,[aria-pressed="true"]:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
+a{color:inherit}
+.skip{position:absolute;left:4%;top:-8rem;background:var(--bg);padding:.8rem;z-index:5}
+.skip:focus{top:.5rem}
+[hidden],html:not(.js) .ui,.js .fallback{display:none!important}
+.fallback{margin:1rem 0}
+[role="status"]{font-weight:600}
+[data-marca],h1{font-family:Georgia,serif;font-weight:400}
+[data-marca]{font-weight:bold;font-size:1.7rem}
+main{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1.4rem,5vw,5rem);align-items:center}
+figure{background:var(--paper);padding:1.35rem}
+figcaption{border-top:1px solid var(--line);padding-top:.85rem}
+h1{font-size:clamp(3rem,6.7vw,6.9rem);line-height:.98}
+section>p{margin:1.3rem 0}
+form{display:grid;gap:1rem}
+label{font-weight:600}
+input,select{width:100%;margin-top:.4rem;border-radius:4px}
+#total{font:2rem Georgia,serif;color:var(--accent)}
+#resumo{border-top:1px solid var(--line);padding-top:1rem}
+.primary{flex:1}
+@media(max-width:740px){main{grid-template-columns:1fr}figure{padding:.75rem}svg{max-height:42vh}}
+</style>
+</head>
+<body data-demo>
+<a class="skip" href="#principal">Ir ao conteúdo</a>
+<header><strong data-marca>Vão Móveis</strong><span class="tag">Marcenaria · Linha 03</span></header>
+<main id="principal" tabindex="-1">
+<figure>
+<div class="row tag"><span>01 / 01</span><span>Freijó natural</span></div>
+<svg viewBox="0 0 580 550" role="img" aria-label="Estante baixa de madeira com duas laterais, pés recuados e prateleiras internas">
+<defs>
+<pattern id="veio" width="73" height="11" patternUnits="userSpaceOnUse"><rect width="73" height="11" fill="#b67c4c"/><path d="M0 4Q15 7 30 4T73 4M0 9Q32 6 73 9" fill="none" stroke="#996338" stroke-width="1"/></pattern>
+<linearGradient id="luz" x2="0" y2="1"><stop stop-color="#f8debc"/><stop offset="1" stop-color="#ce9769"/></linearGradient>
+</defs>
+<g id="movel">
+<path d="M34 480l375 9 156-58-415-13z" fill="#362218" opacity=".16"/>
+<path d="M95 105H489V416H95Z" fill="url(#luz)" opacity=".34"/>
+<g transform="translate(60 437)"><path d="M0 0l65 -31.2h390l-65 31.2z" fill="#d9aa75"/><rect width="390" height="12" fill="url(#veio)"/><path d="M390 0l65 -31.2v12l-65 31.2z" fill="#6a3d25"/></g><g transform="translate(60 125)"><path d="M0 0l65 -31.2h14l-65 31.2z" fill="#d9aa75"/><rect width="14" height="312" fill="url(#veio)"/><path d="M14 0l65 -31.2v312l-65 31.2z" fill="#6a3d25"/></g><g transform="translate(436 125)"><path d="M0 0l65 -31.2h14l-65 31.2z" fill="#d9aa75"/><rect width="14" height="312" fill="url(#veio)"/><path d="M14 0l65 -31.2v312l-65 31.2z" fill="#6a3d25"/></g><g transform="translate(60 111)"><path d="M0 0l65 -31.2h390l-65 31.2z" fill="#d9aa75"/><rect width="390" height="14" fill="url(#veio)"/><path d="M390 0l65 -31.2v14l-65 31.2z" fill="#6a3d25"/></g><g transform="translate(95 449)"><path d="M0 0l30 -14.399999999999999h25l-30 14.399999999999999z" fill="#d9aa75"/><rect width="25" height="30" fill="url(#veio)"/><path d="M25 0l30 -14.399999999999999v30l-30 14.399999999999999z" fill="#6a3d25"/></g><g transform="translate(390 449)"><path d="M0 0l30 -14.399999999999999h25l-30 14.399999999999999z" fill="#d9aa75"/><rect width="25" height="30" fill="url(#veio)"/><path d="M25 0l30 -14.399999999999999v30l-30 14.399999999999999z" fill="#6a3d25"/></g><g class="tabua" transform="translate(0 222)"><g transform="translate(74 0)"><path d="M0 0l65 -31.2h362l-65 31.2z" fill="#d9aa75"/><rect width="362" height="11" fill="url(#veio)"/><path d="M362 0l65 -31.2v11l-65 31.2z" fill="#6a3d25"/></g></g><g class="tabua" transform="translate(0 332)"><g transform="translate(74 0)"><path d="M0 0l65 -31.2h362l-65 31.2z" fill="#d9aa75"/><rect width="362" height="11" fill="url(#veio)"/><path d="M362 0l65 -31.2v11l-65 31.2z" fill="#6a3d25"/></g></g>
+<path d="M60 501v18m0-9h390m0-9v18" stroke="currentColor" fill="none"/>
+</g></svg>
+<figcaption class="row"><span id="medida">120 cm de largura</span><span>90 cm de altura</span></figcaption>
+</figure>
+<section>
+<h1>Estante Dobra</h1>
+<p>Madeira maciça, acabamento a óleo e encaixes ocultos. A profundidade é fixa em 32 cm.</p>
+<p class="fallback">A peça ilustrada tem duas prateleiras internas. Ative o JavaScript para simular outras medidas e calcular o preço.</p>
+<form class="ui" novalidate>
+<label>Largura em cm <span class="tag">· 60 a 180</span>
+<input id="largura" type="number" min="60" max="180" step="1" value="120" data-centavos="85000" required aria-describedby="resumo"></label>
+<label>Prateleiras internas
+<select id="qtd" data-centavos="14000"><option value="1">Uma</option><option value="2" selected>Duas</option></select></label>
+<div class="row"><button id="calcular" type="submit" class="primary">Calcular a estante</button><button type="button" id="reset" disabled>Restaurar</button></div>
+<div id="resumo" role="status" aria-atomic="true"><span id="aviso">Escolha a largura e a quantidade.</span><div id="total"></div></div>
+<small>Estimativa sem frete nem instalação. Desenho ilustrativo.</small>
+</form>
+</section>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const dinheiro = new Intl.NumberFormat('pt-BR', {style:'currency', currency:document.documentElement.dataset.moeda});
+
+const form = $('form'), largura = $('#largura'), qtd = $('#qtd');
+function atualizar(calcular = false) {
+  const x = largura.valueAsNumber, n = Number(qtd.value);
+  const valido = largura.validity.valid;
+  $('#reset').disabled = false;
+  $('#total').textContent = '';
+  largura.setAttribute('aria-invalid', String(!valido));
+  $('#movel').style.visibility = valido ? 'visible' : 'hidden';
+  $('#medida').textContent = valido ? x + ' cm de largura' : 'Largura inválida';
+  if (!valido) {
+    $('#aviso').textContent = 'Digite uma largura inteira de ' + largura.min + ' a ' + largura.max + ' cm.';
+    if (calcular) largura.focus();
+    return;
+  }
+  const larguraRelativa = x / Number(largura.max) * 1.06;
+  $('#movel').setAttribute('transform', 'translate(' + 290*(1-larguraRelativa) + ' 0) scale(' + larguraRelativa + ' 1)');
+  all('.tabua').forEach((el,i) => {
+    el.style.display = i < n ? '' : 'none';
+    el.setAttribute('transform','translate(0 ' + (120 + 312*(i+1)/(n+1)) + ')');
+  });
+  $('#aviso').textContent = calcular ? x + ' cm · ' + n + (n===1?' prateleira':' prateleiras') : 'Confira a medida e calcule a estimativa.';
+  if (calcular) {
+    const centavos = Math.round(x * Number(largura.dataset.centavos) / 100) + n * Number(qtd.dataset.centavos);
+    $('#total').textContent = dinheiro.format(centavos/100);
+  }
+  $('#calcular').disabled = calcular;
+}
+form.addEventListener('input', () => { $('#calcular').disabled = false; atualizar(); });
+form.addEventListener('submit', event => { event.preventDefault(); atualizar(true); });
+$('#reset').onclick = () => {
+  form.reset();
+  atualizar();
+  $('#aviso').textContent = 'Medidas iniciais restauradas.';
+  $('#reset').disabled = true;
+  largura.focus();
+};
+atualizar();
+$('#reset').disabled = true;
+document.documentElement.classList.add('js');
+</script>
+<script data-sixm-preview>
+/* A galeria só pode mudar controles de estilo de uma demonstração incorporada. */
+(() => {
+  if (parent === window || !document.body.hasAttribute('data-demo')) return;
+  const style = document.head.appendChild(document.createElement('style'));
+  window.addEventListener('message',e=>{
+    if (e.source!==parent || e.origin!==location.origin || e.data?.tipo!=='sixm:previa') return;
+    const {raio,fonte,tamanho}=e.data;
+    const familias={editorial:'Georgia,serif',tecnica:'ui-monospace,monospace',simples:'system-ui,sans-serif'};
+    const rules=[];
+    if(Object.hasOwn(familias,fonte)) rules.push('h1,h2{font-family:'+familias[fonte]+'!important}');
+    if([0,8,18,40].includes(raio)) rules.push('button,input,select,textarea,[role="button"]{border-radius:'+raio+'px!important}');
+    if([90,110,120].includes(tamanho)) rules.push('html{font-size:'+tamanho+'%!important}');
+    style.textContent=rules.join('\n');
+  });
+})();
+</script>
+</body>
+</html>

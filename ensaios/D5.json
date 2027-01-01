@@ -1,0 +1,27 @@
+{
+  "caso": "D5",
+  "modo": "padrao",
+  "acesso": "local",
+  "entrada": "Atribua a passagem de 2% para 3% ao novo layout.",
+  "esperado_resultado": [
+    1,
+    50,
+    false
+  ],
+  "observado_resultado": [
+    1,
+    50,
+    false
+  ],
+  "estado_teste": "passou",
+  "ensaio": "execucao",
+  "avaliador": "autoavaliacao",
+  "evidencias": [
+    "dados/D5.json",
+    "resultado/D5.html",
+    "resultado/D5.log.json",
+    "verificar.cjs"
+  ],
+  "decisao": "A taxa subiu 1 ponto percentual, ou 50% em relação ao valor inicial. Esses números não demonstram causa.",
+  "limite": "Faltam amostras, períodos, controle e dados sobre outras mudanças."
+}

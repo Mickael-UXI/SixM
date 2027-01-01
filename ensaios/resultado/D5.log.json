@@ -1,0 +1,16 @@
+{
+  "caso": "D5",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "pontosPercentuais": 1,
+    "variacaoRelativa": 50
+  },
+  "observado": [
+    1,
+    50,
+    false
+  ],
+  "decisao": "A taxa subiu 1 ponto percentual, ou 50% em relação ao valor inicial. Esses números não demonstram causa.",
+  "limite": "Faltam amostras, períodos, controle e dados sobre outras mudanças."
+}

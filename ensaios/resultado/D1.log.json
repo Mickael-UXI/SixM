@@ -1,0 +1,25 @@
+{
+  "caso": "D1",
+  "ambiente": "v24.24.0",
+  "dados_ficticios": true,
+  "detalhes": {
+    "antes": {
+      "cor": "#1b4c91",
+      "contrasteBranco": 8.44,
+      "acionou": true
+    },
+    "depois": {
+      "cor": "#116237",
+      "contrasteBranco": 7.43,
+      "acionou": true
+    }
+  },
+  "observado": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "decisao": "Apenas o valor da cor de fundo mudou. O acionador revela o texto nos dois arquivos.",
+  "limite": "Comparação de bytes, contraste calculado e evento em Node. A visibilidade efetiva e o clique físico no navegador seguem sem teste."
+}
