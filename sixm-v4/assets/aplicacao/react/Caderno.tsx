@@ -90,7 +90,7 @@ export default function Caderno() {
     avisar('Aguarde…')
     try { avisar((await trabalho()) || '') }
     catch (erro) {
-      if (erro instanceof ErroCais && erro.status === 401 && usuario) limpar()
+      if (erro instanceof ErroCais && erro.status === 401) limpar()
       avisar(erro instanceof ErroCais ? erro.message : 'Confira a conexão e tente de novo.')
     } finally { ativo.current = false; bloquear(false) }
   }

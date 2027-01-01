@@ -45,18 +45,19 @@ export async function listFiles(folder, { all = false } = {}) {
 /* ---------- money and time written in the page against their data ---------- */
 /** "R$ 1.234,50" is 123450; "R$ 48" is 4800. */
 export function centsIn(text) {
-  // Exija um único preço. Valide o agrupamento antes de eliminar separadores.
-  const compact = String(text).replace(/\s+/gu, '').replace(/−/g,'-').replace(/\/(?:un\.?|unidade|hora|kg)$/i,'');
-  const match = compact.match(/^([+-]?)(?:R\$|US\$|BRL|EUR|USD|[$€£])?([+-]?)(\d[\d.,]*)(?:BRL|EUR|USD|[$€£])?$/i);
-  if (!match || (match[1] && match[2])) return null;
-  let amount = match[3];
-  const fraction = amount.match(/([.,])(\d{1,2})$/);
-  if (fraction) amount = amount.slice(0, -fraction[0].length);
+  // Preserve espaços entre algarismos até poder validar cada grupo de milhar.
+  const label = String(text).replace(/\s+/gu,' ').trim().replace(/−/g,'-').replace(/ *\/ *(?:un\.?|unidade|hora|kg)$/i,'');
+  const match = label.match(/^([+-]?) *(R\$|US\$|BRL|EUR|USD|[$€£])? *([+-]?) *(\d(?:[\d., ]*\d)?) *(R\$|US\$|BRL|EUR|USD|[$€£])?$/i);
+  if (!match) return null;
+  const [,sign,prefix,innerSign,raw,suffix] = match;
+  if ((sign && innerSign) || (prefix && suffix)) return null;
+  const fraction = raw.match(/([.,])(\d{1,2})$/);
+  const amount = fraction ? raw.slice(0,-fraction[0].length) : raw;
   if (!/^\d+$/.test(amount)) {
-    if (!/^\d{1,3}([.,])\d{3}(?:\1\d{3})*$/.test(amount) || (fraction && amount.includes(fraction[1]))) return null;
+    if (!/^\d{1,3}([., ])\d{3}(?:\1\d{3})*$/.test(amount) || (fraction && amount.includes(fraction[1]))) return null;
   }
-  const total = Number(amount.replace(/[.,]/g,'') + (fraction?.[2] ?? '').padEnd(2,'0'));
-  return Number.isSafeInteger(total) ? (match[1]+match[2] === '-' ? -total : total) : null;
+  const total = Number(amount.replace(/[., ]/g,'') + (fraction?.[2] ?? '').padEnd(2,'0'));
+  return Number.isSafeInteger(total) ? (sign+innerSign === '-' ? -total : total) : null;
 }
 export function durationIn(text) {
   const match = String(text).trim().match(/^(?:(\d+)\s*min(?:utos?)?|(\d+)\s*h(?:\s*([0-5]?\d)(?:\s*min)?)?)$/i);
@@ -68,7 +69,11 @@ const sameList = (a, b) => a.length === b.length && a.every((value, i) => value 
 
 function checkData(page, problems, notes) {
   const { elements } = page;
-  const week = [];
+  const models=(elements.find(n=>n.tag==='html')?.attrs['data-modelo']??'').split(/\s+/);
+  const booking=models.includes('cadeira');
+  // A agenda e os horários de funcionamento usam índices semanais independentes.
+  const calendars = new Map();
+  const holidays = new Set();
   const below = (root, test) => elements.find((node) => node !== root && test(node) && inside(node, (parent) => parent === root));
   const codes = new Map();
   const byId = new Map(elements.filter(n=>n.attrs.id).map(n=>[n.attrs.id,n]));
@@ -103,6 +108,27 @@ function checkData(page, problems, notes) {
       if (!/^\d+$/.test(attrs['data-answer']) || Number(attrs['data-answer'])>=count || count<2) problems.push('linha '+line+': alternativa correta inválida');
     }
     for (const chave of ['data-min','data-minutes','data-length']) if(chave in attrs && (!/^\d+$/.test(attrs[chave]) || Number(attrs[chave])<1)) problems.push('linha '+line+': valor inválido em '+chave);
+    if (booking && attrs.id==='marcar') {
+      // Os valores ausentes têm padrões no modelo. Valide o valor explícito antes da coerção.
+      for (const [key,min] of [['data-grade',5],['data-antecedencia',0],['data-horizonte',0],['data-dias',1]]) {
+        const value=attrs[key];
+        if (value!==undefined && (!/^\d+$/.test(value) || !Number.isSafeInteger(Number(value)) || Number(value)<min))
+          problems.push('linha '+line+': configuração da agenda inválida em '+key);
+      }
+    }
+    if (booking && node.tag==='tr' && inside(node,n=>n.tag==='table' && n.attrs.class?.split(/\s+/).includes('hours'))) {
+      if (!('data-dia' in attrs) && 'data-turnos' in attrs) problems.push('linha '+line+': linha da agenda sem data-dia');
+      if ('data-dia' in attrs && !('data-turnos' in attrs)) problems.push('linha '+line+': linha da agenda sem data-turnos');
+    }
+    if (booking && 'data-servico' in attrs) {
+      const code=attrs['data-servico'].trim();
+      if (!code || codes.has('data-servico='+code)) problems.push('linha '+line+': código de serviço vazio ou repetido');
+      if (!('data-min' in attrs)) problems.push('linha '+line+': serviço sem data-min');
+      if (!('data-centavos' in attrs)) problems.push('linha '+line+': serviço sem data-centavos');
+      if (!below(node,child=>'data-preco' in child.attrs)) problems.push('linha '+line+': serviço sem preço visível');
+      const name=below(node,child=>'data-nome' in child.attrs);
+      if (!name || !textOf(page,name)) problems.push('linha '+line+': serviço sem nome');
+    }
     if ('data-min' in attrs) {
       const label = below(node, child => 'data-duracao' in child.attrs);
       if ((label || 'data-servico' in attrs) && (!label || durationIn(textOf(page,label)) !== Number(attrs['data-min'])))
@@ -135,6 +161,16 @@ function checkData(page, problems, notes) {
         problems.push({ causa: `linha ${line}: o preço escrito não bate com data-centavos`, esperado: `${attrs['data-centavos']} centavos`, observado: `${written} centavos` });
       }
     }
+    if ('data-excecao' in attrs) {
+      const date=attrs['data-excecao'];
+      // O ano 2000 aceita 29 de fevereiro para uma exceção anual recorrente.
+      const iso=date.length===5 ? '2000-'+date : date;
+      const parsed=new Date(iso+'T00:00:00Z');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0,10)!==iso)
+        problems.push('linha '+line+': data de exceção inválida');
+      if (holidays.has(date)) problems.push('linha '+line+': exceção repetida');
+      holidays.add(date);
+    }
     if ('data-turnos' in attrs || 'data-periods' in attrs) {
       const periodos = attrs['data-turnos'] ?? attrs['data-periods'].replaceAll(',', ' ');
       const antes = problems.length;
@@ -153,14 +189,27 @@ function checkData(page, problems, notes) {
       }
       const days = attrs['data-dia'] ?? attrs['data-dias'];
       if (days !== undefined) {
-        for (const value of days.trim().split(/\s+/)) {
-          if (!/^[0-6]$/.test(value)) { problems.push('linha '+line+': dia da semana inválido'); continue; }
-          const offset = Number(value)*1440;
+        const single='data-dia' in attrs;
+        const key=single?'data-dia':'data-dias';
+        if (!calendars.has(key)) calendars.set(key,{assigned:new Set(),week:[]});
+        const {assigned,week}=calendars.get(key);
+        // O código do site usa Map.set por dia. Uma linha repetida substitui a anterior,
+        // inclusive se os intervalos forem disjuntos ou a segunda linha vier fechada.
+        if (!(single ? /^[0-6]$/ : /^[0-6](?: [0-6])*$/).test(days))
+          problems.push('linha '+line+': dia da semana inválido');
+        else for (const day of days.split(' ')) {
+          if (assigned.has(day)) {
+            problems.push('linha '+line+': dia da semana repetido');
+            continue;
+          }
+          assigned.add(day);
+          const offset = Number(day)*1440;
           for (const [a,b] of parsed) {
             const start = offset+a, end = offset+b;
-            if (week.some(([x,y,n]) => n!==node && [-10080,0,10080].some(k=>x+k<end && start<y+k)))
+            // Também há conflito entre dias diferentes da mesma linha agrupada.
+            if (week.some(([x,y,d]) => d!==day && [-10080,0,10080].some(k=>x+k<end && start<y+k)))
               problems.push('linha '+line+': turnos sobrepostos na semana');
-            week.push([start,end,node]);
+            week.push([start,end,day]);
           }
         }
       }
@@ -168,6 +217,8 @@ function checkData(page, problems, notes) {
       const written = timesIn(textOf(page, node));
       if (antes === problems.length && !sameList(expected, written) && (written.length || expected.length)) problems.push({ causa: `linha ${line}: o horário escrito não bate com data-turnos`, esperado: periodos || 'fechado', observado: textOf(page, node) });
     }
+    if (models.includes('programa') && 'data-sessao' in attrs && (!('data-inicio' in attrs) || !('data-fim' in attrs)))
+      problems.push('linha '+line+': horário de sessão incompleto');
     if ('data-inicio' in attrs && 'data-fim' in attrs) {
       const times = [attrs['data-inicio'], attrs['data-fim']];
       if (times.some(v => !/^(?:[01]?\d|2[0-3]):[0-5]\d$/.test(v)) || minutesOf(times[0]) === minutesOf(times[1])) problems.push('linha '+line+': horário de sessão inválido');
@@ -176,7 +227,7 @@ function checkData(page, problems, notes) {
     }
     for (const name of ['data-item', 'data-servico', 'data-projeto', 'data-sessao', 'data-pedido', 'data-passo']) {
       if (!(name in attrs) || (name === 'data-passo' && !('data-proximo' in attrs || node.tag === 'li'))) continue;
-      const key = `${name}=${attrs[name]}`;
+      const key = name+'='+attrs[name].trim();
       if (codes.has(key)) notes.push(`${key} aparece nas linhas ${codes.get(key)} e ${line}: use um código para cada um`);
       else codes.set(key, line);
     }

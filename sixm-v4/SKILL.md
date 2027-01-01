@@ -5,13 +5,13 @@ description: >-
   portfólios, vitrines, cardápios, agendamento, painéis, simulações de automação,
   eventos, imóveis, viagens, cursos, revistas, orçamentos e mapas de assentos.
   Inclui 30 modelos locais em HTML, CSS e JavaScript, o visual OxCloud, animação,
-  3D, criação autoral, análise de referências, API com SQLite e testes para computador e celular. Use também para ajustar um componente
+  3D, criação autoral, análise de referências, auditoria de interface, estilos JMApp, Null Store e Drav, API com SQLite e testes para computador e celular. Use também para ajustar um componente
   em React ou Next, corrigir um fluxo ou investigar uma falha visual com DeepWork.
   Preserve o escopo em sites existentes e em pedidos de análise sem edição.
   Não use para texto isolado, imagem avulsa ou manutenção exclusiva de servidor.
 ---
 
-# SixM V4 · Ultimate Studio
+# SixM V4.1 · Ultimate Studio
 
 30 modelos em HTML, CSS e JavaScript puros, com 99 paletas de interface e o visual fixo de `palco`. Cada pasta funciona sozinha: abre com dois cliques, sem instalar nada e sem internet.
 
@@ -30,6 +30,11 @@ Faça o que foi pedido e só isso. Trocar uma cor não autoriza mexer em preço,
 Descubra quem visita, o que essa pessoa quer resolver, do que precisa para decidir, para onde a ação leva e o que a marca já tem. Procure primeiro no pedido e nos arquivos. Pergunte só o que muda o resultado; no resto, escolha algo fácil de desfazer e diga o que assumiu. Telefone, endereço, preço, horário e destinatário nunca se adivinham.
 
 ## 2. Decidir a direção
+
+Para criar ou revisar uma interface, leia [Direção e revisão](references/direcao.md). Comece pela evidência fornecida e pela ação que precisa funcionar. Use `scripts/revisar.mjs` para obter achados com prioridade e comparar versões de HTML. Em tarefas de análise sem edição, não grave relatórios sem autorização. Ao comparar taxas de dois períodos, use `scripts/taxas.mjs` para separar volume, proporção e pontos percentuais.
+
+Quando a pessoa pedir o visual dos projetos JMApp, Null Store ou Drav, use [Assinaturas](references/assinaturas.md) e a prévia em `assets/estudio/assinaturas.html`. O quarto argumento de `scripts/original.mjs` seleciona a assinatura. A direção define a estrutura e a assinatura altera a aparência. Mantenha os temas opcionais em projetos novos e preserve a identidade em alterações delimitadas.
+
 
 Quando houver pedido autoral, parta do conteúdo e de um esboço próprio. Comece por [Estúdio](references/estudio.md). Use as doze direções como vocabulário de projeto e componha uma estrutura adequada à decisão do visitante. Com referências, separe observação visual de inferência. Com projeto existente, preserve escolhas e contratos fora do pedido.
 

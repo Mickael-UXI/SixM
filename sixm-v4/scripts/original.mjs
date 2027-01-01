@@ -20,7 +20,7 @@ const directions = {
   dados:      ['Dashboard empresarial','tabela','f1f7f7','102832','005563','sans',6,'trilha'],
   cinema:     ['Portfólio cinematográfico','filme','141416','faf7ef','ffab7b','serif',0,'onda']
 };
-const [input, dest, style, ...rest] = process.argv.slice(2);
+const [input, dest, style, signature, ...rest] = process.argv.slice(2);
 if (input === '--listar') {
   for (const [key,[name,layout]] of Object.entries(directions)) console.log(key, '·', name, '·', layout);
   process.exit(0);
@@ -44,10 +44,12 @@ function art(kind,steps) {
   return `<figure class="arte" aria-hidden="true"><svg viewBox="0 0 576 360" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">${Array.from({length:steps},(_,i)=>stroke(i)).join('')}</svg></figure>`;
 }
 async function run(){
-  must(input && dest && !rest.length,'Uso: node scripts/original.mjs brief.json pasta-nova [direcao] ou --listar');
+  must(input && dest && !rest.length,'Uso: node scripts/original.mjs brief.json pasta-nova [direcao] [jmapp|nullstore|drav] ou --listar');
   const b=JSON.parse(await readFile(input,'utf8'));
   for(const key of ['marca','titulo','descricao','acao','secao']) must(clean(b?.[key]),'Revise o campo '+key);
   must(Array.isArray(b.itens) && b.itens.length>=1 && b.itens.length<=24 && b.itens.every(row=>Array.isArray(row)&&row.length===2&&row.every(clean)),'itens precisa conter de 1 a 24 pares de textos');
+  const skin=signature??b.assinatura??'';
+  must(['','jmapp','nullstore','drav'].includes(skin),'Assinatura inválida. Use jmapp, nullstore ou drav.');
   const id=style??b.direcao;
   must(Object.hasOwn(directions,id),'Direção inválida. Veja --listar.');
   const [,layout,bg,ink,action,type,radius,drawing]=directions[id];
@@ -69,8 +71,8 @@ ${b.itens.map(([key,value])=>'<details><summary>'+esc(key)+'</summary><p>'+esc(v
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${brand} · ${title}</title>
 <meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
-<link rel="icon" href="marca.svg"><link rel="stylesheet" href="tema.css"><link rel="stylesheet" href="sistema.css"></head>
-<body class="sx" data-demo>
+<link rel="icon" href="marca.svg"><link rel="stylesheet" href="tema.css"><link rel="stylesheet" href="sistema.css">${skin?'<link rel="stylesheet" href="assinaturas.css">':''}</head>
+<body class="sx" data-demo${skin?' data-assinatura="'+skin+'"':''}>
 <a class="pular" href="#principal">Pular para o conteúdo</a>
 <header class="quadro linha" id="inicio"><strong>${brand}</strong><a href="#guia">${section}</a></header>
 <main id="principal" class="quadro"><div class="abertura ${layout}">${feature}${layout==='tabela'?'':mark}${combined?summary:''}</div>${combined?'':summary}</main>
@@ -90,6 +92,7 @@ ${b.itens.map(([key,value])=>'<details><summary>'+esc(key)+'</summary><p>'+esc(v
     await writeFile(join(out,'index.html'),body);
     await writeFile(join(out,'tema.css'),css);
     await writeFile(join(out,'marca.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#${action}" d="M0 0h40v40H0z"/><path d="M7 29L20 9l13 20H7Z" stroke="${tokens.sobre}" stroke-width="3" fill="none"/></svg>`);
+    if(skin) await copyFile(join(SKILL,'assets/estudio/assinaturas.css'),join(out,'assinaturas.css'));
     await copyFile(join(SKILL,'assets/estudio/sistema.css'),join(out,'sistema.css'));
   } catch(e){await rm(out,{recursive:true,force:true});throw e;}
   console.log('Protótipo autoral em',out,'·',directions[id][0],'· confira o conteúdo e os links antes de retirar data-demo.');

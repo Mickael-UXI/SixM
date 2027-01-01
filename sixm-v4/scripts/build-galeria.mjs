@@ -175,7 +175,7 @@ html:not(.js):not(.montando) .tool{display:none}
 @media (min-width:900px){.views{grid-template-columns:minmax(0,1fr) minmax(0,15.8rem);align-items:start}}
 `)}<script>
 ${ARRIVAL}</script>
-<header class="top"><h1>SixM V4 · 30 modelos</h1><nav aria-label="Páginas"><a href="paletas.html">Todas as cores</a><a href="estilos.html">Lado a lado</a><a href="exemplos.html">Animações e 3D</a></nav></header>
+<header class="top"><h1>SixM V4 · 30 modelos</h1><nav aria-label="Páginas"><a href="paletas.html">Todas as cores</a><a href="estilos.html">Lado a lado</a><a href="exemplos.html">Animações e 3D</a><a href="estudio/assinaturas.html">Assinaturas</a></nav></header>
 <main>
 <section class="tool" aria-label="Prévia">
 <fieldset class="pick"><legend>Modelo</legend>${models.map(([name], index) => `<button type="button" data-modelo="${name}" aria-pressed="${index === 0}">${name}</button>`).join('')}</fieldset>

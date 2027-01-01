@@ -86,3 +86,47 @@ test('um preço dentro de uma mensagem é lido no campo certo',()=>{
   assert.equal(serviceInMessage('Corte (1h10, R$ 70), segunda, às 13h.'),7000);
   assert.equal(serviceInMessage('Barba (30 min, 35 €), dia 17.'),3500);
 });
+
+import { calcular } from './taxas.mjs';
+import { revisar } from './revisar.mjs';
+const dataset=async()=>JSON.parse(await read(join(SKILL,'assets/estudio/taxas.json')));
+test('taxas agregadas ponderam a base e distinguem volume de conversão',async()=>{
+  const data=await dataset(),r=calcular(data).consolidado;
+  assert.equal(r.diferencaContagem,10);
+  assert.equal(r.pontos,'−5,0 pp');
+  assert.equal(r.variacaoRelativa,'−33,3%');
+  assert.ok(r.sentidosOpostos);
+  data.rows=[['A',1,1,1,10],['B',1,9,1,10]];
+  assert.deepEqual(calcular(data).consolidado.taxas,['20,0%','10,0%']);
+});
+test('taxas sem base, dados incoerentes e grupos repetidos',async()=>{
+  const data=await dataset();
+  data.lang='pt-PT';
+  data.rows=[['A',0,0,1,2],['B',0,1,2,2]];
+  assert.equal(calcular(data).grupos[0].pontos,null);
+  assert.equal(calcular(data).consolidado.variacaoRelativa,null);
+  data.rows[1][0]='a';assert.throws(()=>calcular(data));
+  data.rows[1]=['B',1,0,2,2];assert.throws(()=>calcular(data));
+});
+test('o revisor aponta o controle sem nome e reconhece o reparo em outra versão',async t=>{
+  const dir=await work(t),a=join(dir,'a'),b=join(dir,'b');
+  for(const folder of [a,b])await cli('original',brief,folder);
+  const index=join(a,'index.html');
+  await writeFile(index,(await read(index)).replace('</main>','<button></button><span role="button">Ativar</span></main>'));
+  const r=await revisar(b,a);
+  assert.ok(r.variacaoPorPrioridade.alta<=-2);
+  assert.ok(r.naoDetectadosAgora.some(x=>x.area==='teclado'&&x.linha>0));
+  assert.equal(r.novos.length,0);
+});
+test('a geração aplica somente as três assinaturas cadastradas',async t=>{
+  const dir=await work(t);
+  for(const skin of ['jmapp','nullstore','drav']){
+    const folder=join(dir,skin);
+    await cli('original',brief,folder,'editorial',skin);
+    assert.ok((await read(join(folder,'index.html'))).includes('data-assinatura="'+skin+'"'));
+    assert.ok((await read(join(folder,'assinaturas.css'))).includes('data-assinatura="'+skin+'"'));
+    const {report}=await checkSite(folder,{parts:['estatico']});
+    assert.deepEqual(report.results.filter(r=>r.estado==='reprovado'),[]);
+  }
+  await assert.rejects(cli('original',brief,join(dir,'x'),'loja','invalida'));
+});

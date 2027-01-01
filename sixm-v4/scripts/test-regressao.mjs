@@ -18,6 +18,24 @@ const teste = async (pasta,final=false) => (await checkSite(pasta,{final,parts:[
 const inserir = fragmento => ['</body>',fragmento+'</body>'];
 const alteracoes = {
   cadeira:[
+    ['grade de minutos truncada', ['data-grade="60"','data-grade="2"'], /configuração da agenda inválida/],
+    ['antecedência negativa', ['data-antecedencia="30"','data-antecedencia="-1"'], /configuração da agenda inválida/],
+    ['horizonte não numérico', ['data-horizonte="60"','data-horizonte="sempre"'], /configuração da agenda inválida/],
+    ['quantidade de dias visíveis inválida', ['data-dias="6"','data-dias="0"'], /configuração da agenda inválida/],
+    ['turno ausente em dia aberto', ['data-dia="1" data-turnos="09:00-12:00 13:00-19:00"','data-dia="1"'], /linha da agenda sem data-turnos/],
+    ['dia ausente em turno', ['data-dia="1" data-turnos=','data-turnos='], /linha da agenda sem data-dia/],
+    ['preço com duas moedas', ['R$ 45','R$ 45 €'], /preço escrito/],
+    ['preço com dígitos separados', ['R$ 45','R$ 4 5'], /preço escrito/],
+    ['preço sem campo visível', ['<b data-preco>R$ 45</b>',''], /serviço sem preço/],
+    ['preço sem cadastro', ['data-centavos="4500" data-online','data-online'], /serviço sem data-centavos/],
+    ['serviço sem duração cadastrada', ['data-min="40" data-centavos="4500"','data-centavos="4500"'], /serviço sem data-min/],
+    ['serviço sem nome', ['<span data-nome>Corte</span>',''], /serviço sem nome/],
+    ['código duplicado de serviço', ['data-servico="barba"','data-servico="corte"'], /código de serviço/],
+    ['horário de segunda sobrescrito pelo domingo fechado', ['data-dia="0" data-turnos=""','data-dia="1" data-turnos=""'], /dia da semana repetido/],
+    ['data-dia deve ser um dia só', ['data-dia="0" data-turnos=""','data-dia="0 6" data-turnos=""'], /dia da semana inválido/],
+    ['feriado impossível', ['data-excecao="12-25"','data-excecao="02-30"'], /data de exceção inválida/],
+    ['ano comum', ['data-excecao="12-25"','data-excecao="2027-02-29"'], /data de exceção inválida/],
+    ['feriado repetido', ['data-excecao="12-25"','data-excecao="01-01"'], /exceção repetida/],
     ['imagem remota',inserir('<img src="https://invalid.invalid/banner.jpg" alt="Visão geral da escala">'),/abre sem internet/],
     ['duração presencial', ['data-duracao>15 min','data-duracao>90 min'], /duração escrita/],
     ['hora escrita inválida',['9h às 12h','33h às 12h'], /horário escrito/],
@@ -47,6 +65,14 @@ const alteracoes = {
     ['turnos em página V2', inserir('<div data-periods="10:00-17:00">9h às 17h</div>'), /horário escrito/],
     ['fuso', ['America/Sao_Paulo','Fuso/Inexistente'], /fuso inválido/],
     ['turno inválido', ['09:00-12:00','29:00-12:00'], /intervalo de atendimento/]
+  ],
+  programa:[
+    ['sessão sem fim', ['data-inicio="17:00" data-fim="18:00"','data-inicio="17:00"'], /horário de sessão incompleto/],
+  ],
+  grito:[
+    ['sobreposição em linha de dias consecutivos', ['14:00-22:00"><dt>Segunda a quinta</dt><dd>14h às 22h','00:30-01:30 23:00-01:00"><dt>Segunda a quinta</dt><dd>0h30 às 1h30, 23h às 1h'], /turnos sobrepostos na semana/],
+    ['sobreposição de sábado para domingo', ['14:00-23:00"><dt>Sexta e sábado</dt><dd>14h às 23h','18:00-16:00"><dt>Sexta e sábado</dt><dd>18h às 16h'], /turnos sobrepostos na semana/],
+    ['dia repetido no grupo', ['data-dias="5 6"','data-dias="5 5"'], /dia da semana repetido/],
   ],
   oficio:[
     ['preço A3 sem script',['data-centavos="800"','data-centavos="990"'],/preço sem JavaScript/],
@@ -131,6 +157,17 @@ export async function regressoes(report) {
     });
     await caso('preço com sinal e uma casa decimal',async()=>{
       assert.deepEqual(['R$ 4,5','R$ -45','-R$ 1.230,45','€ 1,000.2','2.1,34','10,2,2','4,','1.2.3','R$ --1'].map(centsIn),[450,-4500,-123045,100020,null,null,null,null,null]);
+    });
+    await caso('moedas, frações e agrupamentos de milhar',async()=>{
+      assert.deepEqual(['1 299,95 €','€ 1\u202f299,9','-1.200,00 BRL','+ R$ 2,50 / un.','R$ 45 €','R$ 45 R$','4 5','4, 5','1 234.500,00','R$ 4 5','1 23 456','1.000,01 €'].map(centsIn),
+                       [129995,129990,-120000,250,null,null,null,null,null,null,null,100001]);
+    });
+    await caso('agenda · ano bissexto e exceção recorrente coexistem',async()=>{
+      const file=join(tmp,'cadeira','index.html');
+      const html=await readFile(file,'utf8');
+      await writeFile(file,html.replace('data-excecao="12-25"','data-excecao="02-29"').replace('data-excecao="01-01"','data-excecao="2028-02-29"'));
+      assert.deepEqual(await teste(join(tmp,'cadeira')),[]);
+      await writeFile(file,html);
     });
     await caso('durações em texto',async()=>{
       assert.deepEqual(['40 min','1h10','1h 10 min','1h','1h80','2 minutos','1d'].map(durationIn),[40,70,70,60,null,2,null]);

@@ -1,0 +1,11 @@
+{
+  "title": "Reservas do estúdio",
+  "lang": "pt-BR",
+  "source": "Contagens fictícias de demonstração",
+  "periods": ["Maio", "Junho"],
+  "part": "Reservas concluídas",
+  "whole": "Visitas",
+  "group": "Dispositivo",
+  "rate": "Conversão",
+  "rows": [["Celular", 20, 100, 25, 200], ["Computador", 10, 100, 15, 200]]
+}
