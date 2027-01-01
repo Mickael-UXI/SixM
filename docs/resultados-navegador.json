@@ -1,6 +1,6 @@
 {
-  "execucao": "https://github.com/Mickael-UXI/SixM/actions/runs/53104320922",
-  "pacote_sha256": "dfec7b25c71b25ee69586f7afa07f1245cfd69093ebee33cc2e84f28cbdfd775",
+  "execucao": "https://github.com/Mickael-UXI/SixM/actions/runs/53106193669",
+  "pacote_sha256": "784647d325abd55e9f0b15cee14710fb918959073f42318d7470c82b0276cf25",
   "caso_D10": {
     "caso": "D10",
     "ambiente": "v24.22.3",
@@ -25,32 +25,32 @@
     "noite": [
       {
         "cenario": "ao abrir: título inteiro",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "ao abrir: título cabe na tela",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "ao abrir: botão principal à vista",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "nenhum som nem arquivo de som sem pedido",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "ao abrir: título inteiro",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "ao abrir: título cabe na tela",
         "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: título cabe na tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: botão principal à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum som nem arquivo de som sem pedido",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -65,12 +65,12 @@
       },
       {
         "cenario": "nada fica escondido na rolagem",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "nada fica escondido na rolagem",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -104,17 +104,27 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "escolher um link fecha o menu",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
         "cenario": "arrastar gira",
         "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "arrastar não conta como clique",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "escolher um link fecha o menu",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada continua desenhando",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o botão diz como voltar",
         "viewport": "computador grande",
         "estado": "aprovado"
       },
@@ -124,6 +134,11 @@
         "estado": "aprovado"
       },
       {
+        "cenario": "retomar volta a mover",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
         "cenario": "arrastar gira",
         "viewport": "celular",
         "estado": "aprovado"
@@ -134,38 +149,8 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "nada continua desenhando",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "o botão diz como voltar",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "retomar volta a mover",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "nada continua desenhando",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "o botão diz como voltar",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
         "cenario": "começa desligada",
         "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "retomar volta a mover",
-        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -174,13 +159,28 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "começa desligada",
+        "cenario": "desliga",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada continua desenhando",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
-        "cenario": "desliga",
-        "viewport": "computador grande",
+        "cenario": "o botão diz como voltar",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retomar volta a mover",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "começa desligada",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -201,11 +201,6 @@
       {
         "cenario": "desligada, a página fica como no HTML",
         "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "sem som, o botão some em vez de ficar mudo",
-        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -244,13 +239,18 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "desligada, a página fica como no HTML",
+        "cenario": "nada se move sozinho",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem som, o botão some em vez de ficar mudo",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
-        "cenario": "nada se move sozinho",
-        "viewport": "computador grande",
+        "cenario": "desligada, a página fica como no HTML",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -778,11 +778,6 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "botão 1 fecha",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
         "cenario": "botão 1 abre o pedido",
         "viewport": "celular",
         "estado": "aprovado"
@@ -790,6 +785,11 @@
       {
         "cenario": "botão 1 mostra produto e cor",
         "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 1 fecha",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -1222,11 +1222,6 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "500 ml com 0: preço",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
         "cenario": "500 ml com 0: endereço da conversa",
         "viewport": "celular",
         "estado": "aprovado"
@@ -1244,6 +1239,11 @@
       {
         "cenario": "500 ml com 0: desenho com as mesmas camadas",
         "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: preço",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -2294,22 +2294,32 @@
     "fluxo": [
       {
         "cenario": "99,00: passos feitos",
-        "viewport": "celular",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: o resto diz que não passou",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: uma linha no histórico",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: o resultado diz o caminho",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "99,00: passos feitos",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "99,00: o resto diz que não passou",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "99,00: o resto diz que não passou",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -2318,18 +2328,8 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "99,00: uma linha no histórico",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
         "cenario": "99,00: o resultado diz o caminho",
         "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "99,00: o resultado diz o caminho",
-        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -2565,6 +2565,11 @@
         "estado": "aprovado"
       },
       {
+        "cenario": "próxima obra: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
         "cenario": "abre a sala",
         "viewport": "celular",
         "estado": "aprovado"
@@ -2572,11 +2577,6 @@
       {
         "cenario": "obra certa",
         "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "próxima obra: avisa o leitor de tela",
-        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -2750,6 +2750,11 @@
         "estado": "aprovado"
       },
       {
+        "cenario": "Enter abre",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
         "cenario": "todas: obras",
         "viewport": "celular",
         "estado": "aprovado"
@@ -2757,11 +2762,6 @@
       {
         "cenario": "todas: número no botão",
         "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "Enter abre",
-        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -2780,13 +2780,13 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "todas: a sala anda só pela coleção",
-        "viewport": "celular",
+        "cenario": "Escape fecha e devolve o foco",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
-        "cenario": "Escape fecha e devolve o foco",
-        "viewport": "computador grande",
+        "cenario": "todas: a sala anda só pela coleção",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -2902,6 +2902,11 @@
         "estado": "aprovado"
       },
       {
+        "cenario": "guardar pelos detalhes",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
         "cenario": "fecha e o foco volta à sessão",
         "viewport": "computador grande",
         "estado": "aprovado"
@@ -2909,11 +2914,6 @@
       {
         "cenario": "estrela marcada",
         "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "guardar pelos detalhes",
-        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3198,33 +3198,33 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "fim visível",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
         "cenario": "progresso da atividade 3",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "fim visível",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fim visível",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "revisão sem perda",
         "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "revisão sem perda",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "reinício",
         "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "revisão sem perda",
-        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3236,22 +3236,22 @@
     "caderno": [
       {
         "cenario": "busca sem acentos",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "busca sem acentos",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "nenhum resultado",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "nenhum resultado",
         "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum resultado",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3278,22 +3278,22 @@
     "oficio": [
       {
         "cenario": "limite de tiragem",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "limite de tiragem",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "custo unitário e taxa fixa",
         "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "custo unitário e taxa fixa",
         "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "custo unitário e taxa fixa",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -3354,13 +3354,13 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "resumo do valor",
-        "viewport": "computador grande",
+        "cenario": "limite explicado",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
-        "cenario": "limite explicado",
-        "viewport": "celular",
+        "cenario": "resumo do valor",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -3370,6 +3370,11 @@
       },
       {
         "cenario": "resumo do valor",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fecha com Escape",
         "viewport": "celular",
         "estado": "aprovado"
       },
@@ -3381,11 +3386,6 @@
       {
         "cenario": "ocupação da sala",
         "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "fecha com Escape",
-        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3452,12 +3452,12 @@
     "atelier": [
       {
         "cenario": "recusa largura excessiva",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "recusa largura excessiva",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3472,12 +3472,12 @@
       },
       {
         "cenario": "não mostra valor antigo",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "não mostra valor antigo",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3704,12 +3704,12 @@
     "trama": [
       {
         "cenario": "nenhuma sala comporta o grupo",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "nenhuma sala comporta o grupo",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -3724,12 +3724,12 @@
       },
       {
         "cenario": "destaca a sala na planta",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "destaca a sala na planta",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3746,12 +3746,12 @@
     "nuvem": [
       {
         "cenario": "soma das parcelas",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "soma das parcelas",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3760,23 +3760,23 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "sem horas, só disco e saída",
-        "viewport": "celular",
-        "estado": "aprovado"
-      },
-      {
         "cenario": "compara com a referência",
         "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "compara com a referência",
-        "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "sem consumo",
         "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem horas, só disco e saída",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "compara com a referência",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -3952,17 +3952,12 @@
     "trilho": [
       {
         "cenario": "inclui saída no minuto escolhido",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "ordem de preço",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "inclui saída no minuto escolhido",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
@@ -3971,6 +3966,11 @@
         "estado": "aprovado"
       },
       {
+        "cenario": "ordem de preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
         "cenario": "inverte as estações",
         "viewport": "computador grande",
         "estado": "aprovado"
@@ -3982,22 +3982,22 @@
       },
       {
         "cenario": "após a última saída",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "após a última saída",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "explica ausência de partidas",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "explica ausência de partidas",
         "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "explica ausência de partidas",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -4014,36 +4014,31 @@
     "turno": [
       {
         "cenario": "evita segundo turno no mesmo dia",
-        "viewport": "celular",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "informa conflito",
-        "viewport": "celular",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a carga diminui",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
         "cenario": "evita segundo turno no mesmo dia",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "a carga diminui",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "informa conflito",
-        "viewport": "computador grande",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "a carga diminui",
-        "viewport": "computador grande",
-        "estado": "aprovado"
-      },
-      {
-        "cenario": "filtra horários livres",
         "viewport": "celular",
         "estado": "aprovado"
       },
@@ -4053,13 +4048,18 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "horas recompostas",
+        "cenario": "filtra horários livres",
         "viewport": "celular",
         "estado": "aprovado"
       },
       {
         "cenario": "horas recompostas",
         "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horas recompostas",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {
@@ -4152,13 +4152,13 @@
         "estado": "aprovado"
       },
       {
-        "cenario": "preço inicial",
-        "viewport": "celular",
+        "cenario": "detecta os dois conflitos",
+        "viewport": "computador grande",
         "estado": "aprovado"
       },
       {
-        "cenario": "detecta os dois conflitos",
-        "viewport": "computador grande",
+        "cenario": "preço inicial",
+        "viewport": "celular",
         "estado": "aprovado"
       },
       {

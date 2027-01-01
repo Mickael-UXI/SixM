@@ -1,0 +1,39 @@
+{
+  "protocolo": "SixM V4 / Sete aros / 1",
+  "data": "2027-01-01T07:18:52.391Z",
+  "ambienteDeclarado": "emulado",
+  "modeloDeclarado": "Chromium CI · SwiftShader · toque emulado",
+  "navegador": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/145.0.7632.6 Safari/537.36",
+  "automacaoInformadaPeloNavegador": true,
+  "telaInicial": {
+    "largura": 390,
+    "altura": 844,
+    "densidade": 2
+  },
+  "entrada": "touch",
+  "movimentoReduzidoInicial": true,
+  "three": "180",
+  "gsap": "3.13.0",
+  "amostras": [],
+  "transicoes": [
+    {
+      "estado": "reduzido",
+      "data": "2027-01-01T07:18:52.391Z"
+    }
+  ],
+  "webgl": null,
+  "pixelsComArte": null,
+  "perdaSolicitada": false,
+  "perdaObservada": false,
+  "limite": "Amostras em ms após o início. FPS de chamadas de desenho, sujeito a pausas e custo da instrumentação. Ambiente autodeclarado. Sem comprovação física.",
+  "estado": "reduzido",
+  "telaFinal": {
+    "largura": 390,
+    "altura": 844,
+    "densidade": 2
+  },
+  "movimentoReduzidoFinal": true,
+  "arteEstaticaVisivel": true,
+  "canvasAtivo": false,
+  "fpsDesenho": null
+}

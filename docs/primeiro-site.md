@@ -9,6 +9,15 @@ Vamos criar uma loja de cerâmica para testar uma sacola, sem enviar pedidos. Vo
 3. Escolha **botica** e a paleta **Argila**. Compare o topo da página no computador e no celular. Troque a letra dos títulos ou os cantos dos controles. O campo de CSS informa quais regras reproduzem o ajuste.
 4. Abra a página em tamanho natural. Coloque um produto na sacola, aumente a quantidade e retire o item. A prévia pequena na galeria serve para comparar a aparência. A aba aberta é onde você testa os controles.
 
+<details>
+<summary>Veja a galeria e uma sacola com uma unidade de R$ 48</summary>
+
+![Galeria em Chromium com prévias da composição](galeria.png)
+
+![Sacola com um produto e total de R$ 48](botica.png)
+
+</details>
+
 Se uma prévia ficar vazia por restrição do navegador ao abrir arquivos locais, execute na raiz do repositório o comando abaixo. Abra [a galeria local](http://127.0.0.1:8000/galeria.html). Pare com Ctrl+C.
 
 ```sh

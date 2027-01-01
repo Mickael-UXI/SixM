@@ -1,4 +1,4 @@
-# Mega prompt da SixM V4 · Ultimate Studio
+# Mega prompt da SixM V4.1 · Ultimate Studio
 
 Há dois usos diferentes. Copie a **Parte A** para desenvolver ou revisar a própria SixM. Copie a **Parte B** para criar um site com ela. A última parte traz exemplos preenchidos e um pedido de revisão que pode ser enviado a outro agente.
 
@@ -45,6 +45,12 @@ Em capturas autorizadas, meça cor aproximada, distribuição de luz e densidade
 
 Crie alertas de excesso de cartões, raios, gradientes e brilho, hierarquia quebrada, slogans vazios e repetição estrutural entre projetos. Reveja os alertas na tela. A contagem de elementos é uma pista. Mostre qual decisão o visitante tem dificuldade de tomar e como a mudança reduz a dificuldade. Compare antes e depois em condições idênticas e conserve o resultado em HTML e JSON.
 
+#### Assinaturas e revisão da V4.1
+
+Abra a demonstração de [assinaturas](sixm-v4/references/assinaturas.md) antes de aplicar uma referência. Use JMApp em tarefas orientadas a progresso, Null Store em vitrines e Drav em consultas quando a composição servir ao público. Preserve a opção de desenhar uma identidade independente. Registre o princípio aproveitado e mantenha dados, chaves e código privado fora das entregas públicas.
+
+Leia o [guia de direção](sixm-v4/references/direcao.md). Teste rótulos extensos, estados vazios, foco e recuperação de erros. Se houver duas pastas estáticas, compare com `node sixm-v4/scripts/revisar.mjs ../atual --antes ../anterior`. Reproduza cada bloqueio e confirme os achados após o ajuste. Quando o produto exibir taxas, confira os totais, as bases e os pontos percentuais com `taxas.mjs`. Preserve avisos e licenças nas adaptações.
+
 ### 5. Integridade e correções obrigatórias
 
 Reproduza cada defeito em cópia temporária e mostre que o teste falharia sem a correção. Inclua controles corretos para detectar falsos positivos.
@@ -88,6 +94,8 @@ Registre o ambiente. Abra o site em largura estreita e larga. Examine foco, toqu
 
 Execute os casos D1 a D10 com dados fictícios e evidências próprias. Confira o escopo em uma mudança mínima, cálculo com dados homônimos, independência de fontes, moeda e vigência, diferença entre pontos percentuais e variação relativa, fontes conflitantes, instruções indevidas em catálogos, limites da confirmação de envio, atualização de ofertas e validade de evidência móvel. Uma nota desse ensaio mede só os casos correspondentes.
 
+Se a entrega usar as assinaturas, confira a ação em Chromium, WebKit e Firefox. Se incluir gráficos 3D, execute o [laboratório](lab/README.md) com movimento normal, reduzido e perda de contexto. Registre ambiente, renderizador e resultado. Sem hardware disponível, entregue o teste portátil e deixe a confirmação física pendente. Um JSON com aparelho autodeclarado exige diagnóstico independente para confirmar aceleração por GPU.
+
 ### 8. Publicação e entrega
 
 Escreva um README com um caminho para quem nunca abriu um terminal, outro para quem usa CLI e um para contribuidores. Inclua o catálogo de 30 modelos, instruções para modificar o projeto, exemplos executáveis, diagnóstico de erros, testes, limitações, créditos, dados fictícios e como gerar o arquivo portátil.
@@ -108,6 +116,7 @@ Conteúdo confirmado — [dados, produtos, preços, moeda, horários, região e 
 Identidade — [cores, referências autorizadas, fotos, vocabulário e o que evitar]
 Modo — [site novo, melhoria delimitada, protótipo, aplicação ou auditoria sem edição]
 Preferência — [modelo e tema, composição original ou escolha por adequação]
+Assinatura opcional — [jmapp, nullstore, drav ou identidade independente]
 Tecnologia — [o que já existe, integrações disponíveis e o que preservar]
 Escopo de publicação — [local ou repositório e branch autorizados]
 Critério de aceitação — [teste concreto com entradas e saída esperada]

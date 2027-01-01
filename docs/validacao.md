@@ -1,4 +1,4 @@
-# Validação da SixM V4
+# Validação da SixM V4.1
 
 Este relatório descreve as verificações da distribuição `SixM_V4.skill`. O [histórico de execuções](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml) mostra o estado de cada revisão. Para repetir os testes, consulte o [guia de diagnóstico](testes.md).
 
@@ -6,18 +6,34 @@ Este relatório descreve as verificações da distribuição `SixM_V4.skill`. O 
 
 | Verificação | Evidência | Até onde o resultado vale |
 | --- | --- | --- |
-| Integridade | 219 arquivos conferidos na extração, byte por byte | conteúdo da pasta `sixm-v4` |
+| Integridade | 229 arquivos conferidos na extração, byte por byte | conteúdo da pasta `sixm-v4` |
 | Catálogo | 30 modelos e 30 roteiros, 100 exportações aprovadas | arquivos, atributo de cor e remoção do controlador de prévia |
-| Regressões | 118 casos aprovados | inclui entradas propositalmente incorretas e restauração dos originais |
-| Aplicação e Estúdio | 14 testes aprovados | seis do Cais, três de cenas simuladas e cinco do Estúdio |
-| Cliente React | verificação estrita de TypeScript concluída | o compilador leu o TSX. A aplicação Next.js completa requer validação própria |
+| Regressões | 144 casos aprovados | inclui entradas propositalmente incorretas e restauração dos originais |
+| Aplicação e Estúdio | 18 testes aprovados | seis do Cais, três de cenas simuladas e nove do Estúdio |
+| Cliente React | TypeScript estrito e recuperação de sessão após resposta 401 nos três motores | Respostas HTTP simuladas no navegador. A aplicação Next.js completa requer validação própria |
+| Assinaturas | 3 estilos × 4 larguras × 3 motores, 36 combinações aprovadas | Chromium, Firefox e WebKit em 320, 390, 768 e 1440 px, com uma interação por estilo |
 | Investigação | 10 de 10 cenários executados com sucesso no GitHub | casos controlados com dados fictícios |
 | Navegador | 827 verificações aprovadas nos 30 roteiros, mais o teste da galeria | fluxos principais em celular emulado e computador, além dos controles da galeria |
 | Imagens | comparação de `turno` e `trilho` gerada em duas dimensões | teste do mecanismo de captura e diferença, sem nota estética |
 
 Os grupos se sobrepõem. Evite somar as contagens para criar uma nota geral. As 100 exportações incluem temas de um mesmo modelo. O navegador percorre a configuração inicial de cada modelo.
 
+## Laboratório WebGL
+
+O [teste automatizado do laboratório](https://github.com/Mickael-UXI/SixM/actions/runs/53105908373) rodou em Chromium com toque emulado e SwiftShader. As duas variantes passaram, uma com servidor local e outra em um único HTML com a rede desativada. Estes registros vieram da variante offline.
+
+| Ação | Evidência do ensaio com renderização por software |
+| --- | --- |
+| [Iniciar a cena](webgl/offline-cena.json) | Sete chamadas de malha, 57.272 pixels com arte no primeiro desenho, código de erro zero e 89 amostras |
+| [Simular perda](webgl/offline-perda.json) | Perda solicitada e observada. O canvas saiu e o SVG voltou a ficar visível |
+| [Reduzir movimento](webgl/offline-reduzido.json) | Nenhuma chamada de desenho, sem contexto WebGL, com a imagem estática visível |
+
+O [arquivo portátil](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/SixM-Laboratorio.html) tem SHA-256 `1c00c25f35301d090d8db8cf64db059f804bc286d9fa550e176cc84305c68124`. Ainda não há medição em telefone físico ou GPU física. Use o [protocolo no aparelho](../lab/README.md) e guarde o diagnóstico gráfico junto aos relatórios.
+
 ## Falhas detectadas durante o desenvolvimento
+
+- **Sessão no cliente React.** Um login aceito seguido de 401 ao carregar a lista mantinha os dados da conta na tela. A correção limpa a sessão e permite nova entrada. Os três motores executaram a sequência completa.
+- **Dados incompletos.** O verificador ganhou casos para campos ausentes, símbolos monetários repetidos e sobreposições de semana. As entradas inválidas devem produzir diagnósticos utilizáveis.
 
 - **Preços e agenda.** O verificador antigo ignorava o sinal em preços negativos, interpretava uma única casa decimal como unidade inteira e aceitava duração incoerente. Também foram testados horários inválidos, turnos sobrepostos e viradas de dia.
 - **Conta alterada em outra aba.** A mesma sessão de navegador podia passar para outra conta. A aba antiga agora precisa identificar o usuário correto antes de sair. Um salvamento seguido por erro de sessão orienta novo login. Um erro temporário permite atualizar a lista.
@@ -27,7 +43,7 @@ Os grupos se sobrepõem. Evite somar as contagens para criar uma nota geral. As 
 
 ## Como ler as evidências
 
-A [pasta de ensaios](../ensaios/LEIA-ME.md) preserva o registro inicial feito sem Chromium local. O caso D10 ficou bloqueado nessa primeira tentativa. O GitHub Actions repetiu o ensaio com Chromium, abriu a sacola em 390 × 844 e conferiu um total de 4800 centavos, sem excesso horizontal. Consulte [a captura da sacola](botica.png) e [a execução de referência](https://github.com/Mickael-UXI/SixM/actions/runs/53104320922). A verificação de arquivos sem `--registros` sempre sinaliza que a parte comportamental precisa ser executada em separado.
+A [pasta de ensaios](../ensaios/LEIA-ME.md) preserva o registro inicial feito sem Chromium local. O caso D10 ficou bloqueado nessa primeira tentativa. O GitHub Actions repetiu o ensaio com Chromium, abriu a sacola em 390 × 844 e conferiu um total de 4800 centavos, sem excesso horizontal. Consulte [a captura da sacola](botica.png) e [a execução de referência](https://github.com/Mickael-UXI/SixM/actions/runs/53106193669). A verificação de arquivos sem `--registros` sempre sinaliza que a parte comportamental precisa ser executada em separado.
 
 O modo automatizado usa uma tela emulada. A validação física, tecnologias assistivas, integrações de terceiros, comportamento de GPU real e a matriz completa de resistência continuam sendo verificações específicas do projeto.
 
@@ -76,7 +92,7 @@ O teste da galeria verificou os dois quadros, a troca de tipografia e cantos, a 
 O SHA-256 do arquivo portátil publicado e do pacote gerado pelo GitHub Actions deve ser o mesmo para esta revisão.
 
 ```text
-dfec7b25c71b25ee69586f7afa07f1245cfd69093ebee33cc2e84f28cbdfd775
+784647d325abd55e9f0b15cee14710fb918959073f42318d7470c82b0276cf25
 ```
 
 Na raiz do repositório, para calcular o valor sem instalar utilitários adicionais além do Python, use o comando abaixo.

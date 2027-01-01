@@ -1,10 +1,48 @@
-# SixM V4 · Ultimate Studio
+# SixM V4.1 · Ultimate Studio
 
-[![Testes da SixM](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml/badge.svg?branch=main)](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml)
+[![Qualidade SixM](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml/badge.svg?branch=main)](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml)
+[![Laboratório WebGL](https://github.com/Mickael-UXI/SixM/actions/workflows/laboratorio.yml/badge.svg?branch=main)](https://github.com/Mickael-UXI/SixM/actions/workflows/laboratorio.yml)
+[![Catálogo](https://img.shields.io/badge/30_modelos-100_visuais-5638bb)](docs/catalogo.md)
 
-Crie um site a partir de uma tarefa real. Escolha um dos **30 modelos** para testar uma sacola, uma agenda, um simulador ou outro fluxo. Compare **100 visuais** na galeria, personalize a cópia e use os testes para conferir se o que aparece na tela corresponde aos dados.
+**Crie um site e teste o que o visitante veio fazer.** Monte uma sacola, reserve um horário de demonstração ou organize uma escala. A SixM reúne uma skill para assistentes de IA, modelos que abrem direto no navegador e ferramentas para descobrir onde um fluxo falhou.
 
-**[Baixar SixM_V4.skill](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/SixM_V4.skill)** · **[Baixar o projeto em ZIP](https://github.com/Mickael-UXI/SixM/archive/refs/heads/main.zip)** · **[Mega prompt](MEGA-PROMPT.md)** · **[Catálogo](docs/catalogo.md)** · **[Primeiro site](docs/primeiro-site.md)**
+[**Baixar SixM_V4.skill**](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/SixM_V4.skill) · [**Projeto completo em ZIP**](https://github.com/Mickael-UXI/SixM/archive/refs/heads/main.zip) · [**Teste no celular**](#teste-no-celular) · [Mega prompt](MEGA-PROMPT.md) · [Catálogo](docs/catalogo.md) · [Resultados](docs/validacao.md)
+
+## Três maneiras de começar
+
+| Se você quer… | Faça isto | Como saber se funcionou |
+| --- | --- | --- |
+| Experimentar sem instalar | Extraia o ZIP. Abra `sixm-v4/assets/galeria.html` e escolha `botica`. Abra o modelo em uma aba própria. | Adicione uma unidade e confira o total na sacola. [Tutorial ilustrado](docs/primeiro-site.md) |
+| Criar com um assistente | Importe o `.skill` ou forneça a pasta `sixm-v4` inteira. Copie o [pedido de exemplo](#como-usar-com-ia). | Confira o total antes e depois de retirar um item. |
+| Desenvolver com o terminal | Use Node.js 24 e siga os [comandos da primeira loja](#do-download-ao-primeiro-site-pelo-terminal). | Abra a cópia e leia o resultado dos testes estáticos. |
+
+## Assinaturas visuais
+
+Abra `sixm-v4/assets/estudio/assinaturas.html` no ZIP extraído. Alterne entre as três opções e experimente cada controle. Clique em uma captura para ver a mesma tela em 1440 px.
+
+| JMApp · planejamento | Null Store · vitrine | Drav · consulta |
+|:---:|:---:|:---:|
+| [![Painel claro com duas de três tarefas concluídas](docs/jmapp-390.png)](docs/jmapp-1440.png) | [![Kit em pixels e pacote de equipe de R$ 46 na sacola](docs/nullstore-390.png)](docs/nullstore-1440.png) | [![Consulta em preto e âmbar com recomendação de navegação por teclado](docs/drav-390.png)](docs/drav-1440.png) |
+| Marque uma tarefa e confira a próxima etapa. | Troque o pacote e confira o subtotal. | Escolha uma prioridade e leia a orientação. |
+| `jmapp` | `nullstore` | `drav` |
+
+As capturas mostram o Chromium com largura emulada de 390 px. As [assinaturas](sixm-v4/references/assinaturas.md) adaptam cores, tipografia e composição de três projetos. A demonstração usa dados fictícios e volta ao estado inicial quando você recarrega a página.
+
+## Teste no celular
+
+[**Baixar SixM-Laboratorio.html**](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/SixM-Laboratorio.html) · [Guia de teste físico e alternativa por Wi-Fi](lab/README.md) · [Relatório de exemplo](docs/webgl/offline-cena.json)
+
+1. Salve o HTML e abra no navegador do aparelho. As bibliotecas já estão no arquivo. Se o visualizador exibir o código ou o botão ficar desativado, use a alternativa por Wi-Fi do guia.
+2. Escolha **Aparelho físico em mãos**. Digite somente o modelo e a versão do sistema.
+3. Toque em **Iniciar cena**. Com animações permitidas, observe a rotação e a parada dos sete aros. Use **Baixar JSON** para salvar a medição.
+4. Se disponível, toque em **Simular perda**. Confira se a versão estática aparece e baixe outro JSON. Com redução de movimento ativa, espere uma figura estática desde o início.
+
+O relatório fica com você. Revise as informações de aparelho e navegador antes de compartilhar. O ensaio mede chamadas de desenho e verifica pixels. Para confirmar aceleração por GPU física, registre também o diagnóstico gráfico do aparelho. [Entenda os campos e os limites](lab/README.md#como-ler-o-resultado).
+
+## Por dentro do catálogo
+
+<details>
+<summary>Ver três fluxos dos 30 modelos e os caminhos para personalização</summary>
 
 | Viagens · `trilho` | Escalas · `turno` | Sacola · `botica` |
 |:---:|:---:|:---:|
@@ -12,7 +50,7 @@ Crie um site a partir de uma tarefa real. Escolha um dos **30 modelos** para tes
 
 *Capturas reais em Chromium com tela de 390 × 844 emulada. Os nomes, preços e trajetos são exemplos.*
 
-## Comece pelo seu objetivo
+### Outros recursos
 
 | Quero… | Caminho mais curto |
 | --- | --- |
@@ -23,6 +61,8 @@ Crie um site a partir de uma tarefa real. Escolha um dos **30 modelos** para tes
 | Trabalhar com contas e dados reais | Execute o [Cais](sixm-v4/references/aplicacao.md) com Node.js 24 e SQLite local. |
 | Revisar um projeto | Veja [testes e diagnóstico](docs/testes.md) e o [pedido de revisão independente](MEGA-PROMPT.md#exemplos-prontos). |
 | Melhorar a própria SixM | Consulte a [estrutura do código e o fluxo de contribuição](CONTRIBUTING.md). |
+
+</details>
 
 ## Como usar com IA
 
@@ -65,6 +105,14 @@ node sixm-v4/scripts/auditar.mjs ../oficina --readme ../oficina/README.md
 
 Abra `../oficina/index.html`. O gerador monta um guia interativo com ilustração, links internos, tópicos expansíveis e tema próprio. Personalize o CSS e implemente o fluxo específico do projeto. Use [o guia do Estúdio](sixm-v4/references/estudio.md) para ler uma referência em PNG ou comparar duas versões.
 
+### Aplicar uma assinatura ao seu briefing
+
+```sh
+node sixm-v4/scripts/original.mjs sixm-v4/assets/estudio/brief.json ../meu-guia editorial drav
+```
+
+`editorial` escolhe a composição entre [12 direções](sixm-v4/references/estudio.md). `drav` seleciona a aparência. Troque o último argumento por `jmapp` ou `nullstore` e escolha uma pasta nova para cada versão. Também é possível incluir `"assinatura": "drav"` no briefing. A assinatura altera o estilo do guia. Para reproduzir as interações de uma das três demonstrações, consulte [o exemplo em HTML](sixm-v4/assets/estudio/assinaturas.html).
+
 ### Testar login, sessão e persistência
 
 ```sh
@@ -72,6 +120,21 @@ node sixm-v4/assets/aplicacao/servidor.mjs
 ```
 
 Abra [127.0.0.1:4177](http://127.0.0.1:4177), crie uma conta de teste e cadastre um briefing. Recarregue a página. O Cais grava os dados em `~/.sixm-cais/cais.sqlite`. Use Ctrl+C para parar. O [guia da aplicação](sixm-v4/references/aplicacao.md) explica rotas, configuração, cliente TypeScript, React, Next.js e limites de produção. O exemplo funciona localmente. Os 30 modelos continuam independentes dele.
+
+## Revisar um projeto existente
+
+Para investigar uma falha sem editar o projeto, peça ao assistente que reproduza o problema e indique o arquivo, o controle, a consequência para o visitante e o menor teste capaz de confirmar uma correção.
+
+> Use a SixM V4 para revisar a finalização da compra em 320 px e 1440 px. Compare as pastas antes e depois. Teste o teclado, o erro de quantidade e a recuperação da sacola. Separe falhas reproduzidas de hipóteses. Preserve os arquivos.
+
+Para um site estático com `index.html`, execute os comandos na raiz do repositório. Troque os nomes das pastas pelas suas cópias. Omita `--antes ../anterior` se houver uma versão só.
+
+```sh
+node sixm-v4/scripts/revisar.mjs ../atual --antes ../anterior
+node sixm-v4/scripts/taxas.mjs sixm-v4/assets/estudio/taxas.json
+```
+
+O primeiro comando agrupa bloqueios, riscos e pontos para revisão e mostra o que apareceu ou deixou de ser detectado. O segundo confere os números de um painel. No exemplo, as reservas sobem de 30 para 40 e as visitas dobram. A conversão cai de 15% para 10%. A queda é de 5 pontos percentuais, equivalente a 33,3% da taxa inicial. Veja [como interpretar essas medidas](sixm-v4/references/direcao.md).
 
 ## O que mudou desde a V3
 
@@ -82,7 +145,14 @@ Abra [127.0.0.1:4177](http://127.0.0.1:4177), crie uma conta de teste e cadastre
 
 ## Testar e distribuir
 
-A [execução da V4](https://github.com/Mickael-UXI/SixM/actions/runs/53104320922) concluiu os 30 roteiros no Chromium com **827 verificações aprovadas**. O catálogo teve 100 exportações verificadas. Essas duas contagens cobrem operações diferentes.
+| Verificação | Resultado registrado |
+| --- | --- |
+| [Catálogo e pacote](https://github.com/Mickael-UXI/SixM/actions/runs/53106193669) | 100 exportações, 144 testes de regressão e comparação do pacote com o código |
+| [Navegação](docs/resultados-navegador.json) | 827 verificações nos 30 roteiros em Chromium, com duas larguras |
+| [Assinaturas e login](tools/assinaturas.mjs) | 36 combinações de estilo, largura e motor. Chromium, Firefox e WebKit também reproduziram uma sessão expirada com respostas simuladas |
+| [Cena interativa](https://github.com/Mickael-UXI/SixM/actions/runs/53105908373) | WebGL por software no Chromium, com servidor e em arquivo offline. Aparelhos e GPUs físicas aguardam teste |
+
+Para repetir as verificações locais e reconstruir o arquivo, use Node.js 24 e Python 3.
 
 ```sh
 node tools/testar.mjs
@@ -94,7 +164,15 @@ O empacotador recria `SixM_V4.skill` a partir da pasta fonte e confere cada arqu
 
 Antes de publicar um site, substitua todos os dados fictícios, valide o destino das ações e retire `data-demo` apenas depois da revisão. Uma conversa preparada, uma simulação de custo e uma solicitação de horário só confirmam a ação que o visitante executou. Pagamentos, reservas e notificações exigem integrações próprias.
 
-## Autoria e recursos
+## Créditos e licenças
+
+| Projeto | O que foi adaptado | Referência |
+| --- | --- | --- |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) · Leonxlnx | Direção visual, escrita para interfaces e cálculo de taxas com saída em português | [MIT](sixm-v4/references/licencas/Taste-MIT.txt) |
+| [Impeccable](https://github.com/pbakaus/impeccable) · Paul Bakaus | Revisão de hierarquia, clareza, casos extremos, adaptação e acabamento | [Apache 2.0](sixm-v4/references/licencas/Impeccable-Apache-2.0.txt) · [NOTICE](sixm-v4/references/licencas/Impeccable-NOTICE.txt) |
+| [Three.js](https://github.com/mrdoob/three.js) e [GSAP](https://gsap.com/standard-license/) | Cena do laboratório portátil | Créditos dentro do HTML e [gerador do arquivo](lab/portatil.mjs) |
+
+O [registro de adaptações](sixm-v4/references/direcao.md#fontes-e-modificações) aponta para as revisões usadas e detalha o que cada projeto forneceu.
 
 A SixM V4 reúne a base visual preservada na V3 e as ferramentas de validação desenvolvidas nas versões anteriores. A adaptação de [DeepWork](sixm-v4/references/deepwork.md) mantém o crédito a @lksaura. As licenças de fontes acompanham os arquivos nos diretórios dos modelos. Preserve os créditos e confira as condições de uso antes de redistribuir recursos de terceiros.
 

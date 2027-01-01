@@ -41,6 +41,26 @@ O segundo acrescenta a conferência de arquivos e variações do modelo. Para a 
 node sixm-v4/scripts/test-all.mjs --matriz --registros ensaios --out ../matriz-sixm
 ```
 
+## Verificar as assinaturas e a sessão do React
+
+Rode em uma cópia de desenvolvimento, na raiz. O navegador usa versões locais de React e respostas HTTP simuladas para reproduzir o login. Em uma instalação Linux nova, pode ser necessário instalar as bibliotecas do sistema para os três navegadores.
+
+```sh
+npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2 react@19 react-dom@19 esbuild@0.25.12
+npx --no-install playwright install chromium firefox webkit
+node tools/assinaturas.mjs chromium
+node tools/assinaturas.mjs firefox
+node tools/assinaturas.mjs webkit
+```
+
+Cada comando percorre os três estilos em 320, 390, 768 e 1440 px, confere uma interação de cada tela, registra exceções e rejeita excesso horizontal acima de 1 px. As capturas ficam em `provas-assinaturas`. Renomeie essa pasta antes da próxima execução para preservar a comparação. No GitHub Actions cada motor tem um arquivo separado.
+
+O teste do React aceita o login e devolve 401 ao tentar obter a lista. A tela deve remover o título da conta anterior e permitir entrar novamente. O teste segue até a lista aparecer. Para validar o servidor real, use os testes do Cais em `node tools/testar.mjs` e siga o [guia da aplicação](../sixm-v4/references/aplicacao.md).
+
+## Verificar gráficos e toque
+
+O [laboratório](../lab/README.md) inclui um HTML pronto para abrir, um servidor opcional e automação para a cena de sete aros. Faça primeiro a leitura do [resultado automatizado](validacao.md#laboratório-webgl). Em uma verificação física, registre modelo, sistema, navegador, orientação, preferência de movimento e o resultado de cada ação. Retire dados pessoais antes de anexar um JSON. O laboratório testa a cena. Para validar a experiência completa, repita a tarefa do modelo no aparelho, abra o teclado e verifique se a ação principal continua acessível.
+
 ## Reproduzir os dez ensaios de investigação
 
 A pasta [ensaios](../ensaios/LEIA-ME.md) registra uma execução com dados fictícios. D1 limita o escopo. D2 confere a sacola. D3 a D7 verificam fontes, cálculos, situações ambíguas e instruções indevidas. D8 examina o endereço de envio. D9 trata vigência. D10 verifica o limite de uma afirmação sobre celular.
