@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sete aros · Laboratório SixM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#091622;color:#eaf1f5;font:1rem/1.5 system-ui,sans-serif}
+main{width:min(72rem,94%);margin:0 auto;padding-block:2rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:1px solid #405460;padding-bottom:1.5rem;gap:.5rem}
+h1,p,figure,dl{margin:0}
+h1{font-size:clamp(2rem,4vw,4rem);line-height:1.1;letter-spacing:-.05em}
+small,dt,header span{font:600 .85rem/1.5 ui-monospace,monospace;color:#8ee4df;text-transform:uppercase;letter-spacing:.07em}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(1rem,3vw,3rem);margin-block:1.5rem}
+.grid>*{min-width:0}
+#palco{position:relative;aspect-ratio:4/3;width:100%;margin-bottom:.75rem;pointer-events:none;background:radial-gradient(ellipse at 48% 45%,#1d4152,#102537 70%)}
+#palco>*{position:absolute;inset:0;display:block;width:100%;height:100%}
+#palco[data-cinema-ativo]>svg{visibility:hidden}
+p{max-width:65ch;color:#cadeec;margin-block:.6rem}
+label{display:block;font-weight:600;margin-bottom:1rem}
+input,select,button{display:block;max-width:100%;font:inherit;min-height:46px;color:inherit;padding:.6rem .85rem;border-radius:.45rem;background:#122536;border:1px solid #728795}
+input,select{margin-top:.25rem;width:100%}
+button{cursor:pointer;font-weight:650}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{border-color:white}
+#iniciar{color:#082328;background:#8ee4df}
+.acoes{display:flex;gap:.65rem;flex-wrap:wrap}
+:focus-visible{outline:3px solid #ffb789;outline-offset:3px}
+dl{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));border-block:1px solid #405460;padding-block:1rem}
+dd{font-size:1.1rem;margin:0;overflow-wrap:anywhere}
+#estado{color:#ffc39d;font-weight:600}
+@media(max-width:48rem){.grid{grid-template-columns:1fr}main{padding-block:1rem}}
+</style>
+<script src="/gsap.min.js" defer></script>
+<script type="module" src="/laboratorio.mjs"></script>
+</head>
+<body>
+<main>
+<header><div><small>SixM V4 / Laboratório</small><h1>Sete aros</h1></div><span>WebGL 2 · Three.js · GSAP</span></header>
+<div class="grid">
+  <div>
+    <figure id="palco" aria-hidden="true">
+      <svg viewBox="0 0 480 360" fill="none" stroke="#259caa" stroke-width="8">
+        <g transform="translate(240 180) rotate(-23)">
+          <ellipse rx="146" ry="115" stroke="#ff9563"/><ellipse rx="126" ry="104"/><ellipse rx="106" ry="91"/>
+          <ellipse rx="86" ry="77"/><ellipse rx="66" ry="60" stroke="#ff9563"/><ellipse rx="46" ry="43"/><ellipse rx="26" ry="25"/>
+        </g>
+      </svg>
+    </figure>
+    <p id="estado" role="status">Identifique o ambiente e inicie a cena.</p>
+    <noscript>Ative o JavaScript para executar o teste.</noscript>
+  </div>
+  <div>
+    <label>Ambiente declarado
+      <select id="ambiente"><option value="desconhecido">Não identificado</option><option value="fisico">Aparelho físico em mãos</option><option value="emulado">Emulador ou automação</option></select>
+    </label>
+    <label>Modelo e sistema do dispositivo
+      <input id="modelo" maxlength="96" placeholder="Modelo, sistema e versão" autocomplete="off">
+    </label>
+    <div class="acoes">
+      <button id="iniciar" disabled>Iniciar cena</button>
+      <button id="perder" disabled>Simular perda</button>
+      <button id="salvar" disabled>Baixar JSON</button>
+    </div>
+    <p>A cena volta à área visível ao iniciar. Com movimento reduzido, os aros permanecem estáticos. Espere o término para simular a perda do contexto.</p>
+  </div>
+</div>
+<dl>
+  <div><dt>Desenhos</dt><dd id="quadros">—</dd></div>
+  <div><dt>Desenhos/s</dt><dd id="taxa">—</dd></div>
+  <div><dt>Renderizador</dt><dd id="renderizador">—</dd></div>
+  <div><dt>Classificação</dt><dd id="classe">—</dd></div>
+</dl>
+<p>O arquivo inclui o que você digitou, o navegador e o renderizador. Evite dados pessoais. O teste não envia o relatório. Revise-o antes de compartilhar.</p>
+<p>A cadência se refere às chamadas de desenho da cena. Um aparelho declarado e um nome de GPU não comprovam, sozinhos, a aceleração física.</p>
+</main>
+</body>
+</html>
