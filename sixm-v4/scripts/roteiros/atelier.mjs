@@ -16,7 +16,7 @@ export default async function (t) {
     await t.keep(s,'estimativa');
     await campo.fill('');
     t.equal('não mostra valor antigo', await s.text('#total'), '');
-    await s.press('#reset');
+    await s.press('#restaurar');
     t.equal('volta à largura inicial', await campo.inputValue(), inicial);
   });
 }

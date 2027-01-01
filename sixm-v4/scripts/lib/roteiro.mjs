@@ -12,6 +12,15 @@ import { openScene } from './navegador.mjs';
 import { serve } from './servidor.mjs';
 
 export { centsIn };
+/** Isole o preço localizado na linha de uma mensagem. A validação de rótulos continua estrita. */
+export function totalInMessage(text) {
+  const match=String(text).match(/(?:^|\n)(?:Total(?: dos produtos)?|Subtotal):[ \t]*([^\n]+?)(?:\.(?:[ \t]+Frete[^\n]*)?)?$/i);
+  return match?centsIn(match[1]):null;
+}
+export function serviceInMessage(text) {
+  const match=String(text).match(/\((?:\d+\s*min|\d+h(?:\d+)?)\s*,\s*([^)\n]+)\)/i);
+  return match?centsIn(match[1]):null;
+}
 /** Both ways a visitor comes: finger on a phone, mouse and keyboard on a computer. */
 export const BOTH = ['celular', 'computador grande'];
 /** Pages answer at once; this only covers a slow machine. */

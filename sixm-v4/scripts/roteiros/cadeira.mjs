@@ -1,5 +1,5 @@
 /** Agendamento: horários oferecidos, troca de serviço, mensagem e datas. */
-import { centsIn, dayAfter, instantAt, shifts, swap, weekdayOf } from '../lib/roteiro.mjs';
+import { centsIn, serviceInMessage, dayAfter, instantAt, shifts, swap, weekdayOf } from '../lib/roteiro.mjs';
 
 const readAgenda = (t) => t.read(() => {
   const box = document.querySelector('#marcar');
@@ -98,7 +98,7 @@ export default async function (t) {
     t.equal('endereço da conversa', problem, null);
     const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${first.date}T12:00:00Z`));
     for (const [what, piece] of [['serviço', longest.name], ['horário', hour(time)], ['dia', String(Number(first.date.slice(8)))], ['nome', 'Pessoa "de" Teste & Cia']]) t.ok(`mensagem com ${what}`, text.includes(piece), { esperado: piece, observado: text });
-    t.equal('preço da mensagem', centsIn(text.slice(text.search(/R\$|€|\bUS/))), longest.cents);
+    t.equal('preço da mensagem', serviceInMessage(text), longest.cents);
     t.ok('tela e mensagem dizem o mesmo', screen.includes(longest.name) && screen.includes(hour(time)) && (await t.read(() => document.documentElement.lang) !== 'pt-BR' || screen.toLowerCase().includes(weekday)), { observado: screen });
     t.equal('o link de repetir leva a mesma mensagem', (await scene.message('#sent-link')).text, text);
   });

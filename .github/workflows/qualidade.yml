@@ -55,4 +55,5 @@ jobs:
             provas-navegador/
             provas-visuais/
             ensaios/resultado/D10.*
+            ensaios/D10.json
           retention-days: 7

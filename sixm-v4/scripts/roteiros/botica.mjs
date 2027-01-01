@@ -1,5 +1,5 @@
 /** Sacola: soma, variações, nomes difíceis, foco e mensagem. */
-import { centsIn, swap } from '../lib/roteiro.mjs';
+import { centsIn, totalInMessage, swap } from '../lib/roteiro.mjs';
 
 const readShelf = (t) => t.read(() => [...document.querySelectorAll('[data-item]')].map((node, index) => ({
   index,
@@ -26,8 +26,8 @@ async function checkBag(t, scene, name, wanted) {
   if (!t.phone) return;
   const { problem, text } = await scene.message('#send');
   t.equal(`${name}: endereço da conversa`, problem, null);
-  t.equal(`${name}: linhas da mensagem`, linesOf(text).map((line) => [line.slice(0, line.lastIndexOf(':')), centsIn(line.slice(line.lastIndexOf(':')))]), wanted.map(({ label, qty, cents }) => [`${qty}x ${label}`, qty * cents]));
-  t.equal(`${name}: total da mensagem`, centsIn(text.slice(text.indexOf('Total'))), total);
+  t.equal(`${name}: linhas da mensagem`, linesOf(text).map((line) => [line.slice(0, line.lastIndexOf(':')), centsIn(line.slice(line.lastIndexOf(':')+1))]), wanted.map(({ label, qty, cents }) => [`${qty}x ${label}`, qty * cents]));
+  t.equal(`${name}: total da mensagem`, totalInMessage(text), total);
 }
 const labelOf = (product, option) => [product.name, product.options[option].variant].filter(Boolean).join(', ');
 

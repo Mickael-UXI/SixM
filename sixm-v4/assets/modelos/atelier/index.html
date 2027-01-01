@@ -91,7 +91,7 @@ input,select{width:100%;margin-top:.4rem;border-radius:4px}
 <input id="largura" type="number" min="60" max="180" step="1" value="120" data-centavos="85000" required aria-describedby="resumo"></label>
 <label>Prateleiras internas
 <select id="qtd" data-centavos="14000"><option value="1">Uma</option><option value="2" selected>Duas</option></select></label>
-<div class="row"><button id="calcular" type="submit" class="primary">Calcular a estante</button><button type="button" id="reset" disabled>Restaurar</button></div>
+<div class="row"><button id="calcular" type="submit" class="primary">Calcular a estante</button><button type="button" id="restaurar" disabled>Restaurar</button></div>
 <div id="resumo" role="status" aria-atomic="true"><span id="aviso">Escolha a largura e a quantidade.</span><div id="total"></div></div>
 <small>Estimativa sem frete nem instalação. Desenho ilustrativo.</small>
 </form>
@@ -107,7 +107,7 @@ const form = $('form'), largura = $('#largura'), qtd = $('#qtd');
 function atualizar(calcular = false) {
   const x = largura.valueAsNumber, n = Number(qtd.value);
   const valido = largura.validity.valid;
-  $('#reset').disabled = false;
+  $('#restaurar').disabled = false;
   $('#total').textContent = '';
   largura.setAttribute('aria-invalid', String(!valido));
   $('#movel').style.visibility = valido ? 'visible' : 'hidden';
@@ -132,15 +132,15 @@ function atualizar(calcular = false) {
 }
 form.addEventListener('input', () => { $('#calcular').disabled = false; atualizar(); });
 form.addEventListener('submit', event => { event.preventDefault(); atualizar(true); });
-$('#reset').onclick = () => {
+$('#restaurar').onclick = () => {
   form.reset();
   atualizar();
   $('#aviso').textContent = 'Medidas iniciais restauradas.';
-  $('#reset').disabled = true;
+  $('#restaurar').disabled = true;
   largura.focus();
 };
 atualizar();
-$('#reset').disabled = true;
+$('#restaurar').disabled = true;
 document.documentElement.classList.add('js');
 </script>
 <script data-sixm-preview>

@@ -1,5 +1,5 @@
 /** Montagem com preço vivo: conta, limite incluído, entrega, mensagem e horário do selo. */
-import { centsIn, instantAt, shifts, swap, weekdayOf } from '../lib/roteiro.mjs';
+import { centsIn, totalInMessage, instantAt, shifts, swap, weekdayOf } from '../lib/roteiro.mjs';
 
 const readForm = (t) => t.read(() => {
   const form = document.querySelector('#build');
@@ -31,7 +31,7 @@ async function checkPrice(t, scene, name, cents) {
   if (!t.phone) return '';
   const { problem, text } = await scene.message('#send');
   t.equal(`${name}: endereço da conversa`, problem, null);
-  t.equal(`${name}: total da mensagem`, centsIn(text.slice(Math.max(text.lastIndexOf('Total'), text.lastIndexOf('Subtotal')))), cents);
+  t.equal(`${name}: total da mensagem`, totalInMessage(text), cents);
   return text;
 }
 

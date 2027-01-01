@@ -75,3 +75,14 @@ test('PNG local, distribuição de cor, um pixel diferente, imagem inválida',as
   assert.deepEqual(diff.retangulo,{x1:1,y1:0,x2:1,y2:0});
   await assert.rejects(cli('visual','referencia',brief));
 });
+
+import { totalInMessage,serviceInMessage } from './lib/roteiro.mjs';
+test('um preço dentro de uma mensagem é lido no campo certo',()=>{
+  assert.equal(totalInMessage('1x café: R$ 4,50\nTotal dos produtos: R$ 4,50. Frete a combinar.'),450);
+  assert.equal(totalInMessage('2 extras: R$ 5\nSubtotal: R$ 19.'),1900);
+  assert.equal(totalInMessage('Total: 1.234,50 €.'),123450);
+  assert.equal(totalInMessage('Total: R$ -45.'),-4500);
+  assert.equal(totalInMessage('Total: R$ 1.2.3.'),null);
+  assert.equal(serviceInMessage('Corte (1h10, R$ 70), segunda, às 13h.'),7000);
+  assert.equal(serviceInMessage('Barba (30 min, 35 €), dia 17.'),3500);
+});
