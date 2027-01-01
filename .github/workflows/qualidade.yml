@@ -1,0 +1,52 @@
+name: Qualidade SixM
+on:
+  push:
+    paths:
+      - 'sixm-v4/**'
+      - 'tools/**'
+      - 'ensaios/**'
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pacote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tools/testar.mjs
+      - run: python3 tools/empacotar.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SixM-V4
+          path: SixM_V4.skill
+  navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node tools/navegador.mjs
+      - run: node scripts/visual.mjs comparar assets/modelos/turno assets/modelos/trilho ../provas-visuais
+        working-directory: sixm-v4
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencias-de-tela
+          path: |
+            provas-navegador/
+            provas-visuais/
+          retention-days: 7
