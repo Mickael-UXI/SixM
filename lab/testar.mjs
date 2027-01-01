@@ -1,4 +1,5 @@
 /** Teste de integração com bibliotecas reais em renderizador de software. */
+import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -7,7 +8,8 @@ import { iniciar } from './servidor.mjs';
 
 const saida = resolve('provas-navegador/webgl');
 await mkdir(saida,{ recursive:true });
-const app = await iniciar();
+const offline = process.argv.includes('--offline');
+const app = offline ? { url:pathToFileURL(join(saida,'SixM-Laboratorio.html')).href, fechar:async()=>{} } : await iniciar();
 let navegador;
 try {
   navegador = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -20,12 +22,13 @@ try {
   pagina.on('console', msg => { if (msg.type() === 'error') console.error(msg.text()); });
   pagina.setDefaultTimeout(20000);
   await pagina.route('**/*', rota => rota.request().url().startsWith(app.url) ? rota.continue() : rota.abort());
+  if(offline)await pagina.context().setOffline(true);
   await pagina.goto(app.url);
   const esperar = estado => pagina.locator('#estado[data-estado="'+estado+'"]').waitFor();
   async function baixar(nome) {
     const pendente = pagina.waitForEvent('download');
     await pagina.locator('#salvar').tap();
-    const arquivo = join(saida,nome+'.json');
+    const arquivo = join(saida,(offline?'offline-':'')+nome+'.json');
     await (await pendente).saveAs(arquivo);
     return JSON.parse(await readFile(arquivo, 'utf8'));
   }

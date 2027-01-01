@@ -23,8 +23,10 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
-      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2 three@0.180.0 gsap@3.13.0
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2 three@0.180.0 gsap@3.13.0 esbuild@0.25.12
       - run: npx --no-install playwright install --with-deps chromium
+      - run: node lab/portatil.mjs
+      - run: node lab/testar.mjs --offline
       - run: node lab/testar.mjs
       - uses: actions/upload-artifact@v5
         if: always()
