@@ -11,42 +11,48 @@ permissions:
   contents: read
 jobs:
   pacote:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - run: node tools/testar.mjs
+      - run: node tools/variantes.mjs
       - run: python3 tools/empacotar.py
-      - uses: actions/upload-artifact@v4
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund typescript@5.9.3 @types/react@19 react@19
+      - run: npx --no-install tsc --strict --noEmit --jsx react-jsx --module ESNext --moduleResolution bundler --target ES2022 sixm-v4/assets/aplicacao/react/Caderno.tsx
+      - uses: actions/upload-artifact@v5
         with:
           name: SixM-V4
           path: SixM_V4.skill
   navegador:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2
       - run: npx --no-install playwright install --with-deps chromium
+      - run: node ensaios/verificar.cjs sixm-v4 && node sixm-v4/scripts/test-deepwork.mjs --registros ensaios --out provas-navegador/ensaios
       - run: node tools/navegador.mjs
+        if: always()
       - run: node scripts/visual.mjs comparar assets/modelos/turno assets/modelos/trilho ../provas-visuais
         working-directory: sixm-v4
         if: always()
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: evidencias-de-tela
           path: |
             provas-navegador/
             provas-visuais/
+            ensaios/resultado/D10.*
           retention-days: 7
