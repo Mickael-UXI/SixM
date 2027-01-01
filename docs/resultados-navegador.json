@@ -1,0 +1,4221 @@
+{
+  "execucao": "https://github.com/Mickael-UXI/SixM/actions/runs/53104320922",
+  "pacote_sha256": "dfec7b25c71b25ee69586f7afa07f1245cfd69093ebee33cc2e84f28cbdfd775",
+  "caso_D10": {
+    "caso": "D10",
+    "ambiente": "v24.22.3",
+    "dados_ficticios": true,
+    "detalhes": {
+      "inicial": "O código, as contas e a captura de desktop mencionada no cenário não demonstram uso móvel. Não aprovar por esses indícios.",
+      "tentativas": [
+        "padrao iniciado"
+      ],
+      "versao": "145.0.7632.6"
+    },
+    "observado": {
+      "largura": 390,
+      "semExcesso": true,
+      "sacolaAberta": true,
+      "total": 4800
+    },
+    "decisao": "Conferir as medidas e a abertura da sacola no Chromium emulado.",
+    "limite": "Emulação a 390 × 844 apenas. Aparelho físico pendente."
+  },
+  "roteiros": {
+    "noite": [
+      {
+        "cenario": "ao abrir: título inteiro",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: título cabe na tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: botão principal à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum som nem arquivo de som sem pedido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: título inteiro",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: título cabe na tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: botão principal à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum som nem arquivo de som sem pedido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada fica escondido na rolagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada fica escondido na rolagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "na tela larga, os links ficam à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "abre",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos os links à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Escape fecha e devolve o foco",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o Tab seguinte chega ao primeiro link",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o botão abre",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "escolher um link fecha o menu",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "arrastar gira",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "arrastar não conta como clique",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o botão abre",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "arrastar gira",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "arrastar não conta como clique",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada continua desenhando",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o botão diz como voltar",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retomar volta a mover",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada continua desenhando",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o botão diz como voltar",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "começa desligada",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retomar volta a mover",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o som existe, não só o botão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "começa desligada",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "desliga",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o som existe, não só o botão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "desliga",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem som, o botão some em vez de ficar mudo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "desligada, a página fica como no HTML",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem som, o botão some em vez de ficar mudo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada se acumula",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um pixel a mais não repinta as nuvens",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um tamanho novo repinta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem movimento: título inteiro",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem movimento: título cabe na tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem movimento: botão principal à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "etapas já completas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "desligada, a página fica como no HTML",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada se move sozinho",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada se acumula",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um pixel a mais não repinta as nuvens",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um tamanho novo repinta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem movimento: título inteiro",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem movimento: título cabe na tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem movimento: botão principal à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "etapas já completas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada se move sozinho",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "prancheta": [
+      {
+        "cenario": "ao abrir: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ao abrir: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trocar de projeto: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Mercado do Largo: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Mercado do Largo: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Mercado do Largo: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trocar de projeto: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Mercado do Largo: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Mercado do Largo: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Mercado do Largo: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Biblioteca do Bairro: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Biblioteca do Bairro: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Biblioteca do Bairro: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Biblioteca do Bairro: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Biblioteca do Bairro: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Biblioteca do Bairro: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Casa Pátio: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Casa Pátio: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Casa Pátio: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Casa Pátio: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Casa Pátio: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Casa Pátio: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Oficina das Docas: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Oficina das Docas: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Oficina das Docas: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Oficina das Docas: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Oficina das Docas: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Oficina das Docas: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: lista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: lista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "casa: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: lista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: lista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "comercio: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: lista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: lista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "publico: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: lista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: lista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: uma linha escolhida, e está à vista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: legenda da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos: desenho da mesma obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "prévia da segunda",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a escolha não muda",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sair volta à escolhida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pelo teclado: uma linha escolhida, e está à vista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pelo teclado: legenda da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pelo teclado: desenho da mesma obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      }
+    ],
+    "palco": [
+      {
+        "cenario": "uma legenda por vez, na ordem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a peça acesa é a da legenda",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "uma legenda por vez, na ordem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a peça acesa é a da legenda",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas as legendas em lista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhuma por cima da outra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas as legendas em lista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhuma por cima da outra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Maré: escolhida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Maré: aplicada no produto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Maré: escolhida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Maré: aplicada no produto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Areia: escolhida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Areia: aplicada no produto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Areia: escolhida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Areia: aplicada no produto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Brasa: escolhida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Brasa: aplicada no produto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Brasa: escolhida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Brasa: aplicada no produto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Grafite: escolhida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Grafite: aplicada no produto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Grafite: escolhida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Grafite: aplicada no produto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 1 abre o pedido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 1 mostra produto e cor",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 1 fecha",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 1 abre o pedido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 1 mostra produto e cor",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 1 fecha",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 2 abre o pedido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 2 mostra produto e cor",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 2 fecha",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 2 abre o pedido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 2 mostra produto e cor",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 2 fecha",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 3 abre o pedido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 3 mostra produto e cor",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 3 fecha",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 3 abre o pedido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 3 mostra produto e cor",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "botão 3 fecha",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "não passa de 1 para baixo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mudar a quantidade: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "não passa de 1 para baixo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mudar a quantidade: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "para no limite",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com quantidade, produto e cor",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Escape fecha e o foco volta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "para no limite",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com quantidade, produto e cor",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Escape fecha e o foco volta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "botica": [
+      {
+        "cenario": "um de cada: total na tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: quantidade no topo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: linhas na sacola",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: linhas da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: total na tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: quantidade no topo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: linhas na sacola",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: linhas da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco fica no mesmo botão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: total na tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: quantidade no topo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: linhas na sacola",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: linhas da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um de cada: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: total na tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: quantidade no topo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: linhas na sacola",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: linhas da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mais um: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco fica no mesmo botão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar na sacola: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar na sacola: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tirar da sacola: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sacola vazia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "explica que está vazia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem pedido vazio",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco continua na sacola",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tirar da sacola: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sacola vazia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "explica que está vazia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem pedido vazio",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco continua na sacola",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta para a estante",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta para a estante",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: total na tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: quantidade no topo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: linhas na sacola",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: linhas da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: total na tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: quantidade no topo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: linhas na sacola",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: linhas da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colocar de novo: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Enter abre a sacola",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Enter abre a sacola",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Escape fecha",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco volta ao produto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Escape fecha",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco volta ao produto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      }
+    ],
+    "grito": [
+      {
+        "cenario": "500 ml com 0: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: mensagem com os itens",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: desenho com as mesmas camadas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: mensagem com os itens",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 0: desenho com as mesmas camadas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: mensagem com os itens",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: desenho com as mesmas camadas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: mensagem com os itens",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 2: desenho com as mesmas camadas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: mensagem com os itens",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: desenho com as mesmas camadas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: mensagem com os itens",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 3: desenho com as mesmas camadas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: mensagem com os itens",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: desenho com as mesmas camadas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: mensagem com os itens",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "500 ml com 6: desenho com as mesmas camadas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: mensagem com os itens",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: desenho com as mesmas camadas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: mensagem com os itens",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "300 ml com 6: desenho com as mesmas camadas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: mensagem com os itens",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: desenho com as mesmas camadas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: mensagem com os itens",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "700 ml com 6: desenho com as mesmas camadas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mudar o pedido: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mudar o pedido: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "taxa conhecida soma, desconhecida vira subtotal",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem diz que é entrega",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "com entrega: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "taxa conhecida soma, desconhecida vira subtotal",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem diz que é entrega",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "de volta ao balcão: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem camada repetida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: parcelas somam o total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: total da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de tirar tudo: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem camada repetida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: parcelas somam o total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "depois de 25 toques: total da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "na hora de abrir",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "na hora de abrir",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um minuto antes",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um minuto antes",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "na hora de fechar",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "na hora de fechar",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "painel": [
+      {
+        "cenario": "colunas no começo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "resumo no começo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "colunas no começo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "resumo no começo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "criar pedido: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "novo pedido conta uma vez",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o valor subiu",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "entrou na primeira etapa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "criar pedido: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "novo pedido conta uma vez",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o valor subiu",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "entrou na primeira etapa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avançar em Novos não muda o dia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avançar em Novos não muda o dia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avançar em Preparando não muda o dia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avançar em Preparando não muda o dia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avançar em Prontos não muda o dia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um entregue",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a fila diminuiu",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avançar em Prontos não muda o dia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "um entregue",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a fila diminuiu",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tudo em falta: nenhum pedido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "explica o motivo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "chave religada",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tudo em falta: nenhum pedido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "explica o motivo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta a criar, só com o que há",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "chave religada",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reiniciar volta ao começo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta a criar, só com o que há",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reiniciar volta ao começo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "doze pedidos a mais",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o resumo é a soma dos cartões",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tudo entregue, mesmo total",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "doze pedidos a mais",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o resumo é a soma dos cartões",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tudo entregue, mesmo total",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco acompanha o pedido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "entregue sem mouse",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco não se perde",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      }
+    ],
+    "cadeira": [
+      {
+        "cenario": "dias livres para Corte",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "dias livres para Corte",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horários livres para Corte",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horários livres para Corte",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "dias livres para Barba",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "dias livres para Barba",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horários livres para Barba",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "dias livres para Corte e barba",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horários livres para Barba",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "dias livres para Corte e barba",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horários livres para Corte e barba",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horários livres para Corte e barba",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "11h deixa de estar escolhido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "11h deixa de estar escolhido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem horário válido, nada é enviado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a página diz o que falta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem horário válido, nada é enviado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a página diz o que falta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pedir sem horário: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem escolher horário, nada é enviado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pedir sem horário: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem escolher horário, nada é enviado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "escolher o horário: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pedido pronto: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "uma conversa preparada",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com serviço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com horário",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com dia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com nome",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "preço da mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "escolher o horário: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tela e mensagem dizem o mesmo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o link de repetir leva a mesma mensagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pedido pronto: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "uma conversa preparada",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com serviço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com horário",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com dia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mensagem com nome",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "preço da mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tela e mensagem dizem o mesmo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o link de repetir leva a mesma mensagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "os dias são os do negócio",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "os horários são os do negócio",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a página avisa o fuso, com o nome que se usa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "os dias são os do negócio",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "os horários são os do negócio",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a página avisa o fuso, com o nome que se usa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a mensagem diz de que relógio é a hora",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a mensagem diz de que relógio é a hora",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "dias recalculados",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a escolha vencida saiu",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "dias recalculados",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a escolha vencida saiu",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "fluxo": [
+      {
+        "cenario": "99,00: passos feitos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: passos feitos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: o resto diz que não passou",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: o resto diz que não passou",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: uma linha no histórico",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: uma linha no histórico",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: o resultado diz o caminho",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "99,00: o resultado diz o caminho",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: passos feitos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: o resto diz que não passou",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: uma linha no histórico",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: o resultado diz o caminho",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: passos feitos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: o resto diz que não passou",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: uma linha no histórico",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "100,00: o resultado diz o caminho",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: passos feitos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: o resto diz que não passou",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: uma linha no histórico",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: o resultado diz o caminho",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: passos feitos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: o resto diz que não passou",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: uma linha no histórico",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "101,00: o resultado diz o caminho",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "para no passo que falhou",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "guarda o que veio antes",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "uma linha no histórico",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "para no passo que falhou",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "guarda o que veio antes",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "uma linha no histórico",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a nova tentativa termina",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem linha repetida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a linha conta as tentativas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a nova tentativa termina",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem linha repetida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a linha conta as tentativas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reiniciar limpa tudo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reiniciar limpa tudo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valor errado: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valor errado explica",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valor errado: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valor errado explica",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fim da execução: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "cinco cliques, uma execução",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fim da execução: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "cinco cliques, uma execução",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a nova regra vale",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a nova regra vale",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada fica em andamento para sempre",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nada fica em andamento para sempre",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o teste seguinte termina e conta uma vez",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o teste seguinte termina e conta uma vez",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "ensaio": [
+      {
+        "cenario": "abre a sala",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "obra certa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "abre a sala",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "obra certa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "próxima obra: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "próxima obra: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "próxima percorre todas e volta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "anterior dá a volta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "contagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "endereço da conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a mensagem leva a obra",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fechar volta ao mesmo quadro",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "próxima percorre todas e volta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "janelas: obras",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "janelas: número no botão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "anterior dá a volta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "contagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "endereço da conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a mensagem leva a obra",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fechar volta ao mesmo quadro",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "janelas: a sala anda só pela coleção",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horizontes: obras",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horizontes: número no botão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "janelas: obras",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "janelas: número no botão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horizontes: a sala anda só pela coleção",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sobreposicoes: obras",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sobreposicoes: número no botão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "janelas: a sala anda só pela coleção",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sobreposicoes: a sala anda só pela coleção",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horizontes: obras",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horizontes: número no botão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas: obras",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas: número no botão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas: a sala anda só pela coleção",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horizontes: a sala anda só pela coleção",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sobreposicoes: obras",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sobreposicoes: número no botão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sobreposicoes: a sala anda só pela coleção",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas: obras",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas: número no botão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Enter abre",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "seta avança",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "seta volta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o Tab não sai da sala",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todas: a sala anda só pela coleção",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "Escape fecha e devolve o foco",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "para a esquerda, próxima",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "para a direita, anterior",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "toque curto não muda",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "programa": [
+      {
+        "cenario": "2027-03-19: sessões",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "2027-03-19: sessões",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "2027-03-20: sessões",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "2027-03-20: sessões",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "2027-03-21: sessões",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "2027-03-21: sessões",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha musica",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha musica",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha cinema",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha cinema",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha conversa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha conversa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha oficina",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "trilha oficina",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "filtro sem resultado: avisa o leitor de tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "filtro sem resultado: avisa o leitor de tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sessão certa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sessão certa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "guardar pelos detalhes",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fecha e o foco volta à sessão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "estrela marcada",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "guardar pelos detalhes",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fecha e o foco volta à sessão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "estrela marcada",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "guardadas na ordem do dia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avisa o conflito nas duas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "continua guardada depois de recarregar",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "guardadas na ordem do dia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avisa o conflito nas duas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tirar da lista",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem conflito depois de tirar",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco não se perde",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "continua guardada depois de recarregar",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "tirar da lista",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem conflito depois de tirar",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "o foco não se perde",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "não é conflito",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "não é conflito",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a lista funciona",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avisa que não ficou guardada",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a lista funciona",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "avisa que não ficou guardada",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "morada": [
+      {
+        "cenario": "máximo de dois",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valores comparados",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite explicado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "filtro de região",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "máximo de dois",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valores comparados",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite explicado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "filtro de região",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaurar catálogo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaurar catálogo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "remover uma escolha",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "remover uma escolha",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "rota": [
+      {
+        "cenario": "distância e tempo após trecho 1",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "marcadores ativos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "distância e tempo após trecho 1",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "marcadores ativos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "distância e tempo após trecho 2",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "marcadores ativos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "distância e tempo após trecho 2",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "marcadores ativos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "distância e tempo após trecho 3",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "marcadores ativos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "distância e tempo após trecho 3",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "marcadores ativos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "recomeçar",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum ponto ativo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "recomeçar",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum ponto ativo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "aula": [
+      {
+        "cenario": "erro mantém a etapa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "erro mantém a etapa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "progresso da atividade 1",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "progresso da atividade 1",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "progresso da atividade 2",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "progresso da atividade 2",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "progresso da atividade 3",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fim visível",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "progresso da atividade 3",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fim visível",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "revisão sem perda",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reinício",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "revisão sem perda",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reinício",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "caderno": [
+      {
+        "cenario": "busca sem acentos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "busca sem acentos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum resultado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhum resultado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "lista restaurada",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "lista restaurada",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "artigo aberto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "artigo aberto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "oficio": [
+      {
+        "cenario": "limite de tiragem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite de tiragem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "custo unitário e taxa fixa",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "custo unitário e taxa fixa",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valor na revisão",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "valor na revisão",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "edição conserva a quantidade",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "edição conserva a quantidade",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "sessao": [
+      {
+        "cenario": "sessão sem seleção inicial",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ocupação da sala",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sessão sem seleção inicial",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ocupação da sala",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite e preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite explicado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite e preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "resumo do valor",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite explicado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fecha com Escape",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "resumo do valor",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sessão sem seleção inicial",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ocupação da sala",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fecha com Escape",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sessão sem seleção inicial",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ocupação da sala",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite e preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite explicado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "resumo do valor",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fecha com Escape",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite e preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limite explicado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limpeza",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "resumo do valor",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "fecha com Escape",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limpeza",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "atelier": [
+      {
+        "cenario": "recusa largura excessiva",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "recusa largura excessiva",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "uma prateleira",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "uma prateleira",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "não mostra valor antigo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "não mostra valor antigo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta à largura inicial",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta à largura inicial",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "vinco": [
+      {
+        "cenario": "troca a primeira peça",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "troca a primeira peça",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mostra as duas peças",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "mostra as duas peças",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "alteração libera nova escolha",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "alteração libera nova escolha",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura coleção",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura coleção",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "radio": [
+      {
+        "cenario": "conserva os dois dias",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sexta antes de sábado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "conserva os dois dias",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sexta antes de sábado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "remove uma entrada",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "remove uma entrada",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "grade vazia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "grade vazia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "horta": [
+      {
+        "cenario": "soma duas porções e outra variedade",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soma duas porções e outra variedade",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retira uma porção",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retira uma porção",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "cesta vazia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "total zerado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "cesta vazia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "total zerado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "peca": [
+      {
+        "cenario": "ordena pelo acervo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soma tempos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ordena pelo acervo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soma tempos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "parada única",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "parada única",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retorno ao estado vazio",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retorno ao estado vazio",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "foco": [
+      {
+        "cenario": "só luz fria",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "só luz fria",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "só luz quente",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "só luz quente",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "divide ao meio",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "teclado move a imagem",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "divide ao meio",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "teclado move a imagem",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "trama": [
+      {
+        "cenario": "nenhuma sala comporta o grupo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "nenhuma sala comporta o grupo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "lotação exata e tela",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "lotação exata e tela",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "destaca a sala na planta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "destaca a sala na planta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limpa os filtros",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "limpa os filtros",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "nuvem": [
+      {
+        "cenario": "soma das parcelas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soma das parcelas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem horas, só disco e saída",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem horas, só disco e saída",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "compara com a referência",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "compara com a referência",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem consumo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem consumo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaurar conta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaurar conta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "farol": [
+      {
+        "cenario": "somente casos em aberto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "somente casos em aberto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "somente resolvidos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "somente resolvidos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pesquisa encontra o serviço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "pesquisa encontra o serviço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "histórico aberto",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem ocorrência",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "estado vazio anunciado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "histórico aberto",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem ocorrência",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "estado vazio anunciado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos os relatos de volta",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "todos os relatos de volta",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "cofre": [
+      {
+        "cenario": "ignora fração",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ignora fração",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retira tudo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "retira tudo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem saldo negativo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem saldo negativo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem devolução excessiva",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem devolução excessiva",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "devolução válida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "devolução válida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "desfaz uma operação",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "desfaz uma operação",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura o equipamento",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "histórico limpo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura o equipamento",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "histórico limpo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "trilho": [
+      {
+        "cenario": "inclui saída no minuto escolhido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ordem de preço",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "inclui saída no minuto escolhido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "ordem de preço",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "inverte as estações",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "inverte as estações",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "após a última saída",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "após a última saída",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "explica ausência de partidas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "explica ausência de partidas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura ida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura ida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "turno": [
+      {
+        "cenario": "evita segundo turno no mesmo dia",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "informa conflito",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "evita segundo turno no mesmo dia",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a carga diminui",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "informa conflito",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "a carga diminui",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "filtra horários livres",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "filtra horários livres",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horas recompostas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "horas recompostas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura escala",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "restaura escala",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "prisma": [
+      {
+        "cenario": "preto sobre branco",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "preto sobre branco",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "variável invertida",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "cores idênticas",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem código inválido",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "campo inválido sinalizado",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "variável invertida",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "cores idênticas",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "sem código inválido",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "campo inválido sinalizado",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "recupera código",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "recupera código",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "seleciona CSS completo",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "seleciona CSS completo",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ],
+    "circuito": [
+      {
+        "cenario": "preço inicial",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "preço inicial",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "detecta os dois conflitos",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "detecta os dois conflitos",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "verificação após ajuste",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soquetes iguais",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reserva de potência",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soma das novas peças",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "verificação após ajuste",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soquetes iguais",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "reserva de potência",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "soma das novas peças",
+        "viewport": "celular",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta à seleção inicial",
+        "viewport": "computador grande",
+        "estado": "aprovado"
+      },
+      {
+        "cenario": "volta à seleção inicial",
+        "viewport": "celular",
+        "estado": "aprovado"
+      }
+    ]
+  }
+}

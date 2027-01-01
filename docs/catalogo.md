@@ -4,6 +4,10 @@ Os nomes da primeira coluna abrem as instruções de personalização. Cada past
 
 Use `node sixm-v4/scripts/criar.mjs MODELO ../pasta-nova TEMA`. Troque MODELO e TEMA pelos identificadores da tabela. Para usar a versão inicial, omita o último argumento ou escreva `padrao`.
 
+[![Tela de viagens em computador, com ilustração da ferrovia, filtro de horário e quatro opções](trilho-desktop.png)](trilho-desktop.png)
+
+O exemplo acima mostra `trilho` em 1440 × 900. Compare com a [versão em 390 × 844](trilho.png) ou abra a [galeria com duas prévias simultâneas](galeria.png).
+
 ## Os 16 modelos da V3
 
 | Modelo | Público | Ação principal | Opções | Temas pelo terminal |
