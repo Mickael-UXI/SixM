@@ -35,7 +35,13 @@ try{
    const item={id,tipo,...info};
    report.paginas.push(item);
    if(tipo==='catalogo')item.falhas=info.falhas.filter(x=>x.regra===13);
-   if(item.falhas.length)report.erros.push([id,width,item.falhas]);
+   if(item.falhas.length){
+    report.erros.push([id,width,item.falhas]);
+    item.detalhes=await p.evaluate(()=>[...document.querySelectorAll('body *')].map(n=>{
+     const r=n.getBoundingClientRect();
+     return [n.id||String(n.className),r.left,r.right,n.scrollWidth,n.clientWidth];
+    }).filter(a=>a[2]>innerWidth+1||a[1]<-1||a[3]>a[4]+1&&a[4]>0).slice(0,40));
+   }
    const og=await p.evaluate(async()=>{
     const get=k=>document.querySelector('meta[property="og:'+k+'"]')?.content;
     const im=new Image();im.src=get('image');await im.decode();

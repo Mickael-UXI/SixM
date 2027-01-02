@@ -35,6 +35,8 @@ Ao construir ou revisar interfaces, aplique [os 16 critérios](references/acabam
 
 ## 2. Decidir a direção
 
+Quando a pessoa pedir design, inspiração, redesign ou uma aparência menos genérica, consulte o [repertório de nove fontes e o prompt pronto](references/repertorio.md). Escolha exemplos pela tarefa e use somente referências relevantes. Para pedidos de prompt, entregue o bloco adaptado ao projeto. Para implementação, transforme os princípios em decisões próprias e mostre quais fontes consultou. Não alegue ter visitado uma página indisponível.
+
 Para criar ou revisar uma interface, leia [Direção e revisão](references/direcao.md). Comece pela evidência fornecida e pela ação que precisa funcionar. Use `scripts/revisar.mjs` para obter achados com prioridade e comparar versões de HTML. Em tarefas de análise sem edição, não grave relatórios sem autorização. Ao comparar taxas de dois períodos, use `scripts/taxas.mjs` para separar volume, proporção e pontos percentuais.
 
 Quando a pessoa pedir o visual dos projetos JMApp, Null Store ou Drav, use [Assinaturas](references/assinaturas.md) e a prévia em `assets/estudio/assinaturas.html`. O quarto argumento de `scripts/original.mjs` seleciona a assinatura. A direção define a estrutura e a assinatura altera a aparência. Mantenha os temas opcionais em projetos novos e preserve a identidade em alterações delimitadas.
