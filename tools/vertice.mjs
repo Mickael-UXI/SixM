@@ -27,29 +27,37 @@ try{
   assert.ok(start.length>15000);
   await p.waitForTimeout(170);
   assert.ok(start===await signature(),'A cena se move com preferência por movimento reduzido.');
-  const scene=p.locator('#scene');
-  await scene.scrollIntoViewIfNeeded();
-  await scene.evaluate(n=>{
-    window.trace=[];
-    for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
-      n.addEventListener(type,e=>window.trace.push([type,e.pointerType,e.pointerId,e.clientX,e.isPrimary]));
-    }
-  });
-  const rect=await scene.boundingBox();
-  const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
-  await p.mouse.move(x,y);
-  await p.mouse.down();
+  // O Firefox com emulação de toque pode suprimir completamente eventos de mouse.
+  // Valide o mouse em um contexto independente, com a mesma largura e sem emulação.
+  const mousePage=await browser.newPage({viewport:p.viewportSize(),hasTouch:false,reducedMotion:'reduce'});
+  mousePage.on('pageerror',e=>errors.push(e.message));
+  await mousePage.goto(server.url+'vertice.html');
+  const target=mousePage.locator('#scene');
+  await target.scrollIntoViewIfNeeded();
+  await target.hover();
+  const mouseSignature=()=>mousePage.locator('#art').evaluate(c=>c.toDataURL());
+  const initial=await mouseSignature();
+  const box=await target.boundingBox();
+  await mousePage.mouse.down();
   for(let i=1;i<=5;i++){
-    await p.mouse.move(x+i*rect.width*.04,y);
-    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
+    await mousePage.mouse.move(box.x+box.width*(.5+i*.04),box.y+box.height/2);
+    await mousePage.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
   }
-  await p.mouse.up();
-  assert.ok(start!==await signature(),'Arrasto: '+JSON.stringify(await p.evaluate(()=>window.trace))+' '+errors.join('; '));
-  await scene.press('Home');assert.ok(start===await signature());
+  await mousePage.mouse.up();
+  assert.ok(initial!==await mouseSignature(),'Arrasto de mouse em '+width+' px');
+  await target.press('Home');assert.ok(initial===await mouseSignature());
+  await mousePage.close();
+  await p.bringToFront();
+  const scene=p.locator('#scene');
+  const {x,y}=await scene.boundingBox();
   if(width<600){
     const touch={pointerType:'touch',pointerId:8,isPrimary:true,clientX:x,clientY:y,button:0};
     await scene.dispatchEvent('pointerdown',touch);
-    await scene.dispatchEvent('pointerup',{...touch,clientX:x-50});
+    await scene.dispatchEvent('pointermove',{...touch,clientX:x+25});
+    const moved=await signature();
+    assert.ok(start!==moved,'Movimento de toque simulado');
+    await scene.dispatchEvent('pointerup',{...touch,clientX:x+50});
+    assert.ok(moved!==await signature(),'A última posição deve ser aplicada');
     assert.ok(start!==await signature(),'Deslocamento final no toque simulado');
     await scene.press('Home');assert.ok(start===await signature());
   }
