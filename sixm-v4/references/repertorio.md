@@ -2,6 +2,8 @@
 
 Use este guia quando a pessoa pedir inspiração, citar um dos sites abaixo, solicitar um visual original ou quiser reduzir a aparência genérica de uma interface. Para um ajuste isolado em projeto existente, preserve o sistema de design local.
 
+Para a estética do catálogo de nextz0123, comece pelo [prompt de catálogo 3D](catalogo-3d.md). As nove fontes abaixo servem de apoio.
+
 ## Prompt para copiar
 
 ```text

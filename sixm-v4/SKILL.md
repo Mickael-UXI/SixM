@@ -5,7 +5,7 @@ description: >-
   portfólios, vitrines, cardápios, agendamento, painéis, simulações de automação,
   eventos, imóveis, viagens, cursos, revistas, orçamentos e mapas de assentos.
   Inclui 30 modelos locais em HTML, CSS e JavaScript, o visual OxCloud, animação,
-  3D, criação autoral, análise de referências, auditoria de interface, estilos JMApp, Null Store e Drav, API com SQLite e testes para computador e celular. Use também para ajustar um componente
+  3D, catálogo 3D inspirado na Kim Library, criação autoral, análise de referências, auditoria de interface, estilos JMApp, Null Store e Drav, API com SQLite e testes para computador e celular. Use também para ajustar um componente
   em React ou Next, corrigir um fluxo ou investigar uma falha visual com DeepWork.
   Preserve o escopo em sites existentes e em pedidos de análise sem edição.
   Não use para texto isolado, imagem avulsa ou manutenção exclusiva de servidor.
@@ -34,6 +34,8 @@ Descubra quem visita, o que essa pessoa quer resolver, do que precisa para decid
 Ao construir ou revisar interfaces, aplique [os 16 critérios](references/acabamento.md). Em site existente, **antes da primeira edição**, mostre os problemas confirmados em uma mensagem com regra, arquivo, linha original e efeito. Separe hipóteses e lacunas de teste. Se o pedido for só análise, pare no diagnóstico. Se incluir correção, preserve conteúdo e conceito, resolva uma causa por vez e teste novamente.
 
 ## 2. Decidir a direção
+
+Para acervos 3D ou pedidos que mencionem Kim Library, nextz0123 ou o endereço do catálogo, leia [Catálogo 3D e prompt](references/catalogo-3d.md) e use [Vértice](assets/estudio/vertice.html) como exemplo. Priorize a referência que a pessoa indicar. Se pedir um prompt, adapte o bloco pronto sem exigir que ela repita o briefing. Preserve as demais direções nos outros projetos.
 
 Quando a pessoa pedir design, inspiração, redesign ou uma aparência menos genérica, consulte o [repertório de nove fontes e o prompt pronto](references/repertorio.md). Escolha exemplos pela tarefa e use somente referências relevantes. Para pedidos de prompt, entregue o bloco adaptado ao projeto. Para implementação, transforme os princípios em decisões próprias e mostre quais fontes consultou. Não alegue ter visitado uma página indisponível.
 
