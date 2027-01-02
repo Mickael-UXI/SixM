@@ -20,9 +20,9 @@ if(new URLSearchParams(location.search).get('produto')==='burger') document.docu
 @font-face{font-family:Brasa;src:url(../modelos/rota/fonts/big-shoulders-display-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--base:#080f08;--glow:#283d1c;--text:#f7fae9;--muted:#c1cab3;--accent:#d9ee90;--line:#c4de9f44;--paper:#121d0e;--shadow:#030802;--radius:100px;--gutter:clamp(20px,5.1vw,90px)}
-[data-produto=burger]{--base:#110d0b;--glow:#44210f;--text:#fff8ef;--muted:#d9c8b9;--accent:#ff8f3d;--line:#edd8c244;--paper:#24170f;--shadow:#0c0501;--radius:8px}
+[data-produto=burger]{--base:#110d0b;--glow:#25160e;--text:#fff8ef;--muted:#d9c8b9;--accent:#ff8f3d;--line:#edd8c244;--paper:#24170f;--shadow:#0c0501;--radius:8px}
 body{margin:0;min-height:100svh;display:flex;flex-direction:column;font:450 16px/1.5 Figtree,system-ui,sans-serif;background:var(--base);color:var(--text);isolation:isolate}
-body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 52% 72% at 50% 46% in oklch,var(--glow),var(--base))}
+body:before{content:'';position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse 52% 72% at 50% 46% in oklch,var(--glow),var(--base))}
 [data-produto=burger] body:before{background:radial-gradient(ellipse 54% 76% at 75% 48% in oklch,var(--glow),var(--base))}
 h1,h2,p,figure,fieldset,legend{margin:0;padding:0;border:0}
 button,a{color:inherit;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;cursor:pointer;text-decoration:none}
@@ -41,11 +41,11 @@ nav button[aria-pressed=true]{color:var(--text)}
 nav button[aria-pressed=true]:after{content:'';position:absolute;bottom:1px;width:18px;border-bottom:2px solid var(--accent)}
 #abrir{justify-self:end;padding:0 12px 0 18px;font-size:15px;border:1px solid var(--line);border-radius:var(--radius)}
 #numero{display:grid;place-items:center;min-width:24px;height:24px;border-radius:20px;background:var(--accent);color:var(--base);font:700 13px/1 Figtree,system-ui,sans-serif}
-main{width:min(100%,1650px);margin:auto;position:relative;display:grid;grid-template-columns:31% 42% 27%;grid-template-areas:'texto arte montar';align-items:center;min-height:clamp(600px,51vw,850px);padding:56px var(--gutter) 26px;isolation:isolate}
+main{width:min(100%,1650px);margin:auto;position:relative;display:grid;grid-template-columns:31% 42% 27%;grid-template-areas:'texto arte montar';align-items:center;min-height:clamp(600px,51vw,850px);padding:56px var(--gutter) 26px}
 .watermark{position:absolute;inset:0;overflow:clip;pointer-events:none;z-index:-2}
 .watermark span{display:block;width:100%;text-align:center;position:absolute;top:3%;font:400 min(19.2vw,317px)/1.1 News,Georgia,serif;letter-spacing:-.075em;color:var(--accent);opacity:.085}
 figure{grid-area:arte;position:absolute;inset:-8% -10% -3%;z-index:-1;pointer-events:none;mix-blend-mode:lighten}
-figure img{display:block;width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse 66% 71% at 50% 50% in oklch,var(--base) 73%,transparent 100%)}
+figure img{display:block;width:100%;height:100%;object-fit:contain;mask-image:radial-gradient(ellipse 47% 65% at 50% 50% in oklch,var(--base) 71%,transparent 100%)}
 .texto{grid-area:texto}
 .ficha{grid-area:montar}
 .legenda{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--accent);font-weight:650;letter-spacing:.15em;text-transform:uppercase;line-height:1.4}
@@ -71,7 +71,7 @@ footer svg{width:17px}
 footer span{font-size:13px;text-align:right}
 [data-produto=burger] main{grid-template-columns:44% 56%;grid-template-rows:auto auto;grid-template-areas:'texto arte' 'montar arte';align-content:center;row-gap:24px;padding-top:38px;padding-bottom:38px}
 [data-produto=burger] .watermark,[data-produto=burger] .ficha h2{display:none}
-[data-produto=burger] figure{inset:-5% -5% -5% -6%}
+[data-produto=burger] figure{inset:-12% 0 -12% -6%}
 [data-produto=burger] h1{font:900 clamp(80px,9.7vw,160px)/.88 Brasa,Impact,sans-serif;letter-spacing:-.036em;text-transform:uppercase;margin:16px 0 24px}
 [data-produto=burger] h1 span{font:inherit;letter-spacing:inherit}
 [data-produto=burger] .desc{max-width:42ch}
@@ -107,7 +107,7 @@ dialog h2{font-size:26px;letter-spacing:-.045em}
  .desc,[data-produto=burger] .desc{font-size:15px;max-width:42ch;line-height:1.4}
  figure,[data-produto=burger] figure{position:relative;inset:auto;width:100%;height:clamp(250px,33svh,380px);margin:4px auto;min-width:0}
  figure img{position:absolute;inset:0}
- [data-produto=burger] figure img{height:120%;top:-9%}
+ [data-produto=burger] figure img{height:110%;top:-5%}
  .watermark span{top:29%;font-size:21vw}
  .ficha h2{display:none}
  .ficha,[data-produto=burger] .ficha{max-width:440px}
@@ -121,6 +121,7 @@ dialog h2{font-size:26px;letter-spacing:-.045em}
  .brand{font-size:24px}.brand svg{display:none}
  nav{gap:0}
 }
+[data-produto=burger] figure img{mask-image:none}
 @media(prefers-reduced-motion:no-preference){
  .acao{transition:transform .18s ease-out}
  .entrada{animation:subir .3s ease-out both}

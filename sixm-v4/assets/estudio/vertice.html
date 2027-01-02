@@ -12,7 +12,7 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23acd8ff' d='M1 4h8l7 14L23 4h8L16 31Z'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--base:#080e16;--ice:#b3dafe;--text:#eff6ff;--muted:#a9bdd1;--edge:#293949;--panel:#0e1925;--deep:#030811;--ease:180ms;scroll-padding-top:22px}
+:root{color-scheme:dark;--base:#0a0b0f;--ice:#d4deff;--text:#f7f8ff;--muted:#b4bacc;--edge:#323745;--panel:#191b24;--deep:#05060a;--ease:180ms;scroll-padding-top:22px}
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;background:var(--base);color:var(--text);font:500 16px/1.5 Manrope,"Segoe UI",system-ui,sans-serif}
 .wrap{width:min(1360px,89%);margin:auto}
@@ -30,8 +30,8 @@ nav a:hover,.text:hover,footer a:hover{text-decoration:underline;text-underline-
 .brand{display:inline-flex;align-items:center;gap:9px;font-size:23px;font-weight:750;letter-spacing:-.05em}
 .brand svg{height:31px;width:32px;fill:var(--ice)}
 nav{gap:4px;color:var(--muted)}
-nav a:first-child,button[aria-pressed=true]{color:var(--ice);background:#142538}
-.outline,.controls button{border:1px solid var(--edge);background:#101d2dcc;box-shadow:0 5px 18px -10px var(--deep)}
+nav a:first-child,button[aria-pressed=true]{color:var(--ice);background:#1b202e}
+.outline,.controls button{border:1px solid var(--edge);background:#191c26db;box-shadow:0 5px 18px -10px var(--deep)}
 button svg,form svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 #saved[aria-pressed=true] svg,#star[aria-pressed=true] svg{fill:currentColor}
 .hero{display:grid;grid-template-columns: minmax(0, .94fr) minmax(0,1.06fr);align-items:center;gap:3%;padding:48px 0 35px}
@@ -40,10 +40,13 @@ small,.serial{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.11em;text
 small{display:flex;align-items:center;gap:12px}
 small::before{content:"";width:32px;border-top:1px solid}
 h1,h2,p{margin:0}
-h1{font-size:clamp(54px,6.45vw,103px);font-weight:650;letter-spacing:-.076em;line-height:1.08;margin:16px 0 18px}
-h1 span{color:var(--ice)}
+h1{font-size:clamp(54px,6.45vw,103px);font-weight:560;letter-spacing:-.076em;line-height:1.08;margin:16px 0 18px}
+h1 span{color:var(--ice);font-weight:400}
+@supports(-webkit-text-stroke:1px currentColor){h1 span{-webkit-text-stroke:1.5px var(--ice);color:transparent}}
+.viewer::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(#879dcc7a .7px, transparent .95px) 0 0/24px 24px;mask-image:radial-gradient(ellipse,#151721 32%,transparent 73%)}
+.scene{user-select:none}
 p{font-size:clamp(17px,1.4vw,21px);line-height:1.5;letter-spacing:-.018em;color:var(--muted);max-width:37ch}
-form{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 17px;border-radius:18px;border:1px solid #395269;background:linear-gradient(115deg in oklch,#192b3c,#101b29);margin:29px 0 15px}
+form{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 17px;border-radius:18px;border:1px solid #424757;background:linear-gradient(115deg in oklch,#202431,#11141c);margin:29px 0 15px}
 form>svg{color:var(--muted);flex:none}
 input{width:100%;min-width:0;background:transparent;border:0;padding:7px 0;font-weight:450}
 input::placeholder{color:var(--muted)}
@@ -51,10 +54,10 @@ input:focus-visible{outline-offset:2px}
 .primary{color:#0a1a2a;background:var(--ice);padding-inline:19px}
 .primaryLink{display:inline-flex;min-height:44px;align-items:center;font-size:15px;font-weight:650}.text{padding-inline:0;color:var(--ice)}
 .viewer{grid-template-columns:minmax(0,1fr);isolation:isolate;position:relative;min-width:0;display:grid;justify-items:center;align-content:center}
-.scene{position:relative;width:100%;height:clamp(360px,32vw,495px);display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse closest-side in oklch,#2c5174aa,transparent);border-radius:20px;touch-action:pan-y;cursor:grab}
+.scene{position:relative;width:100%;height:clamp(360px,32vw,495px);display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse closest-side in oklch,#40476188,transparent);border-radius:20px;touch-action:pan-y;cursor:grab}
 .scene:active{cursor:grabbing}
 .orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-.orbits ellipse{fill:none;stroke:#a8d7ff70;vector-effect:non-scaling-stroke}
+.orbits ellipse{fill:none;stroke:#bdcaff70;vector-effect:non-scaling-stroke}
 .scene canvas,.poster{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .poster{max-width:90%}
 .scene[data-static]{cursor:auto}
@@ -69,7 +72,7 @@ button:disabled{opacity:.45;cursor:default}
 h2{font-size:clamp(23px,2.1vw,36px);line-height:1.2;letter-spacing:-.045em;font-weight:610;overflow-wrap:anywhere}
 .line{margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.tile{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-content:stretch;align-items:center;border:1px solid var(--edge);border-radius:19px;min-height:258px;background:radial-gradient(ellipse at 50% 20% in oklch,#1d3249,#101c2a 66%,#0d1620);padding:19px;white-space:normal;text-align:left;gap:5px}
+.tile{position:relative;display:grid;grid-template-rows:auto 1fr auto;justify-content:stretch;align-items:center;border:1px solid var(--edge);border-radius:4px;min-height:258px;background:radial-gradient(ellipse at 50% 20% in oklch,#242938,#11131b 66%,#0d0f15);padding:19px;white-space:normal;text-align:left;gap:5px}
 .tile:hover{border-color:var(--ice);transform:translateY(-4px)}
 .tile .line{margin:0;font:500 13px/1.3 ui-monospace,monospace;color:var(--muted);font-variant-numeric:slashed-zero}
 .tile canvas{width:100%;height:145px;object-fit:contain}
@@ -107,7 +110,7 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
 <ellipse cx="200" cy="150" rx="191" ry="59" transform="rotate(-23 200 150)"/>
 <ellipse cx="200" cy="150" rx="180" ry="45" transform="rotate(-37 200 150)" opacity=".55"/>
 </svg>
-<svg class="poster" id="poster" viewBox="0 0 300 240" aria-hidden="true"><g fill="none" stroke="#abd3fa" stroke-width="16"><ellipse cx="150" cy="120" rx="118" ry="48" transform="rotate(-34 150 120)"/><ellipse cx="150" cy="120" rx="118" ry="48" transform="rotate(34 150 120)"/></g></svg>
+<svg class="poster" id="poster" viewBox="0 0 300 240" aria-hidden="true"><g fill="none" stroke="#c9d4fb" stroke-width="16"><ellipse cx="150" cy="120" rx="118" ry="48" transform="rotate(-34 150 120)"/><ellipse cx="150" cy="120" rx="118" ry="48" transform="rotate(34 150 120)"/></g></svg>
 <canvas id="art" width="880" height="760" aria-hidden="true"></canvas></div>
 <div id="label" aria-live="polite"><span id="serial" class="serial">001</span><span id="name">Trama lunar</span></div>
 <div class="controls">
@@ -161,7 +164,7 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
  const ink=context(stamp);
  if(ink){
   const g=ink.createRadialGradient(54,39,2,70,71,77);
-  for(const [k,col] of [[0,'#f5fbff'],[.11,'#ebf8ff'],[.25,'#98d1ff'],[.45,'#4e8cc5'],[.58,'#27537d'],[.73,'#112c48'],[.86,'#325d88'],[.94,'#afdfff'],[1,'#33597d']])g.addColorStop(k,col);
+  for(const [k,col] of [[0,'#e1e4f0'],[.14,'#f5f8ff'],[.25,'#868c9d'],[.42,'#4d5161'],[.52,'#202330'],[.73,'#141622'],[.82,'#45495a'],[.89,'#a8b2cd'],[.92,'#fafaff'],[.96,'#3b3e50'],[1,'#0e1019']])g.addColorStop(k,col);
   ink.fillStyle=g;ink.beginPath();ink.arc(72,72,71,0,PI*2);ink.fill();
  }
  function draw(c,i,a){
@@ -172,18 +175,28 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
   const pts=meshes[i].map(([x,y,z])=>{
    const u=x*ca+z*sa,v=z*ca-x*sa,p=v*cb+y*sb;
    return [u,y*cb-v*sb,p];
+  });
+  // Lâminas inclinadas conforme a curva, com profundidade preservada ao girar.
+  const plates=pts.map(([x,y,z],j)=>{
+   const [x0,y0,z0]=pts[Math.max(0,j-1)],[x1,y1,z1]=pts[Math.min(pts.length-1,j+1)];
+   const dx=x1-x0,dy=y1-y0,dz=z1-z0;
+   const f=s*13/(13-z);
+   const length=Math.hypot(dx,dy,dz)||1;
+   return [w*.5+x*f,h*.5+y*f,z,Math.atan2(dy,dx),r*f,.16+.84*Math.abs(dz)/length];
   }).sort((l,r)=>l[2]-r[2]);
-  for(const [x,y,z] of pts){
-   const f=s*13/(13-z),rr=r*f;
-   ctx.drawImage(stamp,w*.5+x*f-rr,h*.5+y*f-rr,2*rr,2*rr);
+  for(const [x,y,z,t,rr,tilt] of plates){
+   const u=cos(t),v=sin(t);
+   ctx.setTransform(u*tilt,v*tilt,-v,u,x,y);
+   ctx.drawImage(stamp,-rr,-rr,2*rr,2*rr);
   }
+  ctx.resetTransform();
   return true;
  }
  // SVG não herda a propriedade HTML hidden. Use o atributo e a geometria da peça ativa.
  function still(svg,i){
   const line=document.createElementNS(svg.namespaceURI,'polyline');
   line.setAttribute('points',meshes[i].map(([x,y,z])=>[150+32*x,120+30*y-8*z].join(',')).join(' '));
-  line.setAttribute('fill','none');line.setAttribute('stroke','#abd3fa');
+  line.setAttribute('fill','none');line.setAttribute('stroke','#c9d4fb');
   line.setAttribute('stroke-width','12');line.setAttribute('stroke-linejoin','round');
   svg.replaceChildren(line);
  }
