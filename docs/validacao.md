@@ -1,4 +1,4 @@
-# Validação da SixM V4.1
+# Validação da SixM V4.2
 
 Este relatório descreve as verificações da distribuição `SixM_V4.skill`. O [histórico de execuções](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml) mostra o estado de cada revisão. Para repetir os testes, consulte o [guia de diagnóstico](testes.md).
 
@@ -6,12 +6,13 @@ Este relatório descreve as verificações da distribuição `SixM_V4.skill`. O 
 
 | Verificação | Evidência | Até onde o resultado vale |
 | --- | --- | --- |
-| Integridade | 229 arquivos conferidos na extração, byte por byte | conteúdo da pasta `sixm-v4` |
+| Integridade | 264 arquivos conferidos na extração, byte por byte | conteúdo da pasta `sixm-v4` |
 | Catálogo | 30 modelos e 30 roteiros, 100 exportações aprovadas | arquivos, atributo de cor e remoção do controlador de prévia |
 | Regressões | 144 casos aprovados | inclui entradas propositalmente incorretas e restauração dos originais |
-| Aplicação e Estúdio | 18 testes aprovados | seis do Cais, três de cenas simuladas e nove do Estúdio |
+| Aplicação e Estúdio | 20 testes aprovados | seis do Cais, três de cenas simuladas e onze do Estúdio |
 | Cliente React | TypeScript estrito e recuperação de sessão após resposta 401 nos três motores | Respostas HTTP simuladas no navegador. A aplicação Next.js completa requer validação própria |
-| Assinaturas | 3 estilos × 4 larguras × 3 motores, 36 combinações aprovadas | Chromium, Firefox e WebKit em 320, 390, 768 e 1440 px, com uma interação por estilo |
+| Assinaturas | 3 estilos × 5 larguras × 3 motores, 45 combinações aprovadas | Chromium, Firefox e WebKit em 320, 360, 390, 768 e 1440 px, com uma interação por estilo |
+| [Acabamento](acabamento.md) | 135 combinações de página e tamanho, 932 seções e contêineres, 297 paradas de teclado | Três larguras emuladas. A cadência foi medida na transição do exemplo editorial |
 | Investigação | 10 de 10 cenários executados com sucesso no GitHub | casos controlados com dados fictícios |
 | Navegador | 827 verificações aprovadas nos 30 roteiros, mais o teste da galeria | fluxos principais em celular emulado e computador, além dos controles da galeria |
 | Imagens | comparação de `turno` e `trilho` gerada em duas dimensões | teste do mecanismo de captura e diferença, sem nota estética |
@@ -43,7 +44,7 @@ O [arquivo portátil](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/Si
 
 ## Como ler as evidências
 
-A [pasta de ensaios](../ensaios/LEIA-ME.md) preserva o registro inicial feito sem Chromium local. O caso D10 ficou bloqueado nessa primeira tentativa. O GitHub Actions repetiu o ensaio com Chromium, abriu a sacola em 390 × 844 e conferiu um total de 4800 centavos, sem excesso horizontal. Consulte [a captura da sacola](botica.png) e [a execução de referência](https://github.com/Mickael-UXI/SixM/actions/runs/53106193669). A verificação de arquivos sem `--registros` sempre sinaliza que a parte comportamental precisa ser executada em separado.
+A [pasta de ensaios](../ensaios/LEIA-ME.md) preserva o registro inicial feito sem Chromium local. O caso D10 ficou bloqueado nessa primeira tentativa. O GitHub Actions repetiu o ensaio com Chromium, abriu a sacola em 390 × 844 e conferiu um total de 4800 centavos, sem excesso horizontal. Consulte [a captura da sacola](botica.png) e [a execução de referência](https://github.com/Mickael-UXI/SixM/actions/runs/53255510112). A verificação de arquivos sem `--registros` sempre sinaliza que a parte comportamental precisa ser executada em separado.
 
 O modo automatizado usa uma tela emulada. A validação física, tecnologias assistivas, integrações de terceiros, comportamento de GPU real e a matriz completa de resistência continuam sendo verificações específicas do projeto.
 
@@ -92,7 +93,7 @@ O teste da galeria verificou os dois quadros, a troca de tipografia e cantos, a 
 O SHA-256 do arquivo portátil publicado e do pacote gerado pelo GitHub Actions deve ser o mesmo para esta revisão.
 
 ```text
-784647d325abd55e9f0b15cee14710fb918959073f42318d7470c82b0276cf25
+a31600800ef6479677e1461c330cd5ea022442271de3b4fe46ebf43e808fa5d9
 ```
 
 Na raiz do repositório, para calcular o valor sem instalar utilitários adicionais além do Python, use o comando abaixo.

@@ -1,4 +1,4 @@
-# SixM V4.1 · Ultimate Studio
+# SixM V4.2 · Ultimate Studio
 
 [![Qualidade SixM](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml/badge.svg?branch=main)](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml)
 [![Laboratório WebGL](https://github.com/Mickael-UXI/SixM/actions/workflows/laboratorio.yml/badge.svg?branch=main)](https://github.com/Mickael-UXI/SixM/actions/workflows/laboratorio.yml)
@@ -7,6 +7,14 @@
 **Crie um site e teste o que o visitante veio fazer.** Monte uma sacola, reserve um horário de demonstração ou organize uma escala. A SixM reúne uma skill para assistentes de IA, modelos que abrem direto no navegador e ferramentas para descobrir onde um fluxo falhou.
 
 [**Baixar SixM_V4.skill**](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/SixM_V4.skill) · [**Projeto completo em ZIP**](https://github.com/Mickael-UXI/SixM/archive/refs/heads/main.zip) · [**Teste no celular**](#teste-no-celular) · [Mega prompt](MEGA-PROMPT.md) · [Catálogo](docs/catalogo.md) · [Resultados](docs/validacao.md)
+
+## Criar com referências de design
+
+[**Copiar o prompt com nove fontes**](sixm-v4/references/repertorio.md#prompt-para-copiar) · [16 critérios de acabamento](sixm-v4/references/acabamento.md) · [Diagnóstico e testes](docs/acabamento.md)
+
+> Use a SixM V4 para melhorar meu painel de automações. Preserve filtros, textos e integrações. Consulte o repertório de design e selecione referências para a lista de execuções, a recuperação de erros e a transição para detalhes. Mostre os problemas por arquivo e linha antes de editar. Aplique os 16 critérios e teste em 360, 390 e 1440 px.
+
+Escolha as fontes pela tarefa. Para uma página de produto, explore Inspora, HorizonX, Land-book e SaaSpo. Para navegação e interação, experimente BoardUI, affectUI e Bencho. Consulte 60fps para movimento e Footer Design para o fim da página. O [guia de referências](sixm-v4/references/repertorio.md) traz os nove endereços, critérios de escolha e exemplos. A skill inclui o roteiro de pesquisa e criação. A consulta a exemplos atuais precisa de acesso à internet.
 
 ## Três maneiras de começar
 
@@ -105,6 +113,8 @@ node sixm-v4/scripts/auditar.mjs ../oficina --readme ../oficina/README.md
 
 Abra `../oficina/index.html`. O gerador monta um guia interativo com ilustração, links internos, tópicos expansíveis e tema próprio. Personalize o CSS e implemente o fluxo específico do projeto. Use [o guia do Estúdio](sixm-v4/references/estudio.md) para ler uma referência em PNG ou comparar duas versões.
 
+O gerador inclui uma capa local de 1200 × 630. No JSON, use `acaoCurta` para personalizar o rótulo compacto e `urlPublica` para apontar a imagem à pasta HTTPS definitiva. Sem domínio, a prévia referencia `capa.png` na própria pasta. Confirme a marca e teste a URL antes de publicar.
+
 ### Aplicar uma assinatura ao seu briefing
 
 ```sh
@@ -147,9 +157,10 @@ O primeiro comando agrupa bloqueios, riscos e pontos para revisão e mostra o qu
 
 | Verificação | Resultado registrado |
 | --- | --- |
-| [Catálogo e pacote](https://github.com/Mickael-UXI/SixM/actions/runs/53106193669) | 100 exportações, 144 testes de regressão e comparação do pacote com o código |
+| [Catálogo e pacote](https://github.com/Mickael-UXI/SixM/actions/runs/53255510112) | 100 exportações, 144 testes de regressão e comparação do pacote com o código |
+| [Acabamento](docs/acabamento.md) | 45 páginas em três larguras com verificação de seções e metadados. O Estúdio e as três assinaturas também passam por teclado e leitura de estilos |
 | [Navegação](docs/resultados-navegador.json) | 827 verificações nos 30 roteiros em Chromium, com duas larguras |
-| [Assinaturas e login](tools/assinaturas.mjs) | 36 combinações de estilo, largura e motor. Chromium, Firefox e WebKit também reproduziram uma sessão expirada com respostas simuladas |
+| [Assinaturas e login](tools/assinaturas.mjs) | 45 combinações de estilo, largura e motor. Chromium, Firefox e WebKit também reproduziram uma sessão expirada com respostas simuladas |
 | [Cena interativa](https://github.com/Mickael-UXI/SixM/actions/runs/53105908373) | WebGL por software no Chromium, com servidor e em arquivo offline. Aparelhos e GPUs físicas aguardam teste |
 
 Para repetir as verificações locais e reconstruir o arquivo, use Node.js 24 e Python 3.

@@ -1,0 +1,5941 @@
+{
+  "paginas": [
+    {
+      "id": "minimal",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.central",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "saas",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.dupla",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "cyber",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.faixa",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "brutal",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.bruto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "editorial",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.invertida",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "orbital",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.central",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "bento",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.mosaico",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "vidro",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.vidro",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "industrial",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.tecnico",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "loja",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.dupla",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "dados",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.tabela",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "cinema",
+      "tipo": "estudio",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.filme",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "jmapp",
+      "tipo": "assinatura",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-jmapp",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 6
+    },
+    {
+      "id": "nullstore",
+      "tipo": "assinatura",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-nullstore",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 5
+    },
+    {
+      "id": "drav",
+      "tipo": "assinatura",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-drav",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 4
+    },
+    {
+      "id": "noite",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#conteudo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#como",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#servicos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.featured",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#andamento",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.site-footer",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "prancheta",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.intro.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#projetos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#stage",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#metodo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "palco",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#conteudo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#dentro",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#cores",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#ficha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.buy",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "botica",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#produtos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#rail",
+          "excesso": 0,
+          "rolagemInterna": 824
+        },
+        {
+          "elemento": "#uso",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#loja",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "ultimoProdutoVisivel": true
+    },
+    {
+      "id": "grito",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#monte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#onde",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "painel",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.wrap.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#recursos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.wide",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.narrow",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.half",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.half",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#planos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#duvidas",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comecar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.wrap.copy",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "cadeira",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#marcar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#precos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#onde",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "fluxo",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.lede.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#teste",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#panel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#regras",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comeco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "ensaio",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#obras",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#estudio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "programa",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.poster",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#programa",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#dia-19",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#lista",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#ingressos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "morada",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comparar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "rota",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.atlas",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "aula",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.exercise",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "caderno",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "oficio",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "sessao",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#lugares",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "atelier",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "vinco",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#cima",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#baixo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "radio",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "horta",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.row.abertura",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#banca",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.ui",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "peca",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#acervo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.ui",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "foco",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "trama",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "nuvem",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "farol",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "cofre",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.spread",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "trilho",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#bilhetes",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.spread",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "turno",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "prisma",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#preview",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "circuito",
+      "tipo": "catalogo",
+      "largura": 360,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.note",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "minimal",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.central",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "saas",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.dupla",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "cyber",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.faixa",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "brutal",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.bruto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "editorial",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.invertida",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "orbital",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.central",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "bento",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.mosaico",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "vidro",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.vidro",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "industrial",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.tecnico",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "loja",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.dupla",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "dados",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.tabela",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "cinema",
+      "tipo": "estudio",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.filme",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "jmapp",
+      "tipo": "assinatura",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-jmapp",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 6
+    },
+    {
+      "id": "nullstore",
+      "tipo": "assinatura",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-nullstore",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 5
+    },
+    {
+      "id": "drav",
+      "tipo": "assinatura",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-drav",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 4
+    },
+    {
+      "id": "noite",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#conteudo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#como",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#servicos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.featured",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#andamento",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.site-footer",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "prancheta",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.intro.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#projetos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#stage",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#metodo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "palco",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#conteudo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#dentro",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#cores",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#ficha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.buy",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "botica",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#produtos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#rail",
+          "excesso": 0,
+          "rolagemInterna": 892
+        },
+        {
+          "elemento": "#uso",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#loja",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "ultimoProdutoVisivel": true
+    },
+    {
+      "id": "grito",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#monte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#onde",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "painel",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.wrap.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#recursos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.wide",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.narrow",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.half",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.half",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#planos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#duvidas",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comecar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.wrap.copy",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "cadeira",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#marcar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#precos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#onde",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "fluxo",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.lede.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#teste",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#panel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#regras",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comeco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "ensaio",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#obras",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#estudio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "programa",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.poster",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#programa",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#dia-19",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#lista",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#ingressos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "morada",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comparar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "rota",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.atlas",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "aula",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.exercise",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "caderno",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "oficio",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "sessao",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#lugares",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "atelier",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "vinco",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#cima",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#baixo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "radio",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "horta",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.row.abertura",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#banca",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.ui",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "peca",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#acervo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.ui",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "foco",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "trama",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "nuvem",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "farol",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "cofre",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.spread",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "trilho",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#bilhetes",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.spread",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "turno",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "prisma",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#preview",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "circuito",
+      "tipo": "catalogo",
+      "largura": 390,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.note",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "minimal",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.central",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "saas",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.dupla",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "cyber",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.faixa",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "brutal",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.bruto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "editorial",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.invertida",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "orbital",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.central",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "bento",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.mosaico",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "vidro",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.vidro",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "industrial",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.tecnico",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "loja",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.dupla",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "dados",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.tabela",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "cinema",
+      "tipo": "estudio",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.abertura.filme",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.arte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#guia",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 7
+    },
+    {
+      "id": "jmapp",
+      "tipo": "assinatura",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-jmapp",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 6
+    },
+    {
+      "id": "nullstore",
+      "tipo": "assinatura",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-nullstore",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.texto",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 5
+    },
+    {
+      "id": "drav",
+      "tipo": "assinatura",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#palco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo-drav",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.sx-painel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.quadro.linha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": [],
+      "tab": 4
+    },
+    {
+      "id": "noite",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#site-nav",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#conteudo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#como",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#servicos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.featured",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card",
+          "excesso": 1,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#andamento",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.site-footer",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "prancheta",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.intro.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#projetos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#stage",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#metodo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.step",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.grid",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "palco",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#conteudo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#dentro",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#cores",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#ficha",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.buy",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "botica",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#produtos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#rail",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#uso",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#loja",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "grito",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#monte",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#onde",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "painel",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.wrap.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#demo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#recursos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.wide",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.narrow",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.half",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.card.half",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#planos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#duvidas",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comecar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.wrap.copy",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "cadeira",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.hero",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#marcar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#precos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#onde",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "fluxo",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.lede.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#teste",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#panel",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#regras",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comeco",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "ensaio",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#obras",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#estudio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "programa",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "#inicio",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.poster",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "nav.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#programa",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#dia-19",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#lista",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#ingressos",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#contato",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.edge",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "morada",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#comparar",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "rota",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.atlas",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "aula",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.exercise",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "caderno",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "oficio",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "sessao",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#lugares",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "atelier",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "vinco",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#cima",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#baixo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "radio",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "horta",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "div.row.abertura",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#banca",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.ui",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "peca",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#acervo",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.ui",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "foco",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "trama",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#principal",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "figure.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "nuvem",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "farol",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "cofre",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.spread",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "trilho",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#bilhetes",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "article.viagem",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.spread",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "turno",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "prisma",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "#preview",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "aside.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    },
+    {
+      "id": "circuito",
+      "tipo": "catalogo",
+      "largura": 1440,
+      "secoes": [
+        {
+          "elemento": "main.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "header.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "section.",
+          "excesso": 0,
+          "rolagemInterna": 0
+        },
+        {
+          "elemento": "footer.note",
+          "excesso": 0,
+          "rolagemInterna": 0
+        }
+      ],
+      "falhas": []
+    }
+  ],
+  "movimento": [
+    {
+      "width": 360,
+      "states": [
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ]
+      ],
+      "amostras": 40,
+      "fps": 60.01500375093774,
+      "maiorIntervalo": 16.799999999999955,
+      "stopped": true
+    },
+    {
+      "width": 390,
+      "states": [
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ]
+      ],
+      "amostras": 40,
+      "fps": 60.006000600060005,
+      "maiorIntervalo": 16.800000000000068,
+      "stopped": true
+    },
+    {
+      "width": 1440,
+      "states": [
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ],
+        [
+          [
+            "opacity",
+            180
+          ],
+          [
+            "transform",
+            180
+          ]
+        ]
+      ],
+      "amostras": 40,
+      "fps": 60.006000600060005,
+      "maiorIntervalo": 16.80000000000001,
+      "stopped": true
+    }
+  ],
+  "erros": []
+}

@@ -49,11 +49,14 @@ Rode em uma cópia de desenvolvimento, na raiz. O navegador usa versões locais 
 npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2 react@19 react-dom@19 esbuild@0.25.12
 npx --no-install playwright install chromium firefox webkit
 node tools/assinaturas.mjs chromium
+node tools/acabamento.mjs
 node tools/assinaturas.mjs firefox
 node tools/assinaturas.mjs webkit
 ```
 
-Cada comando percorre os três estilos em 320, 390, 768 e 1440 px, confere uma interação de cada tela, registra exceções e rejeita excesso horizontal acima de 1 px. As capturas ficam em `provas-assinaturas`. Renomeie essa pasta antes da próxima execução para preservar a comparação. No GitHub Actions cada motor tem um arquivo separado.
+Cada execução de `assinaturas.mjs` percorre os três estilos em 320, 360, 390, 768 e 1440 px, confere uma interação de cada tela, registra exceções e rejeita excesso horizontal acima de 1 px. As capturas ficam em `provas-assinaturas`. Renomeie essa pasta antes da próxima execução para preservar a comparação. No GitHub Actions cada motor tem um arquivo separado.
+
+O comando `node tools/acabamento.mjs` roda no Chromium. Seu [relatório](acabamento.md) inclui 30 modelos, 12 direções do Estúdio e três assinaturas. Salva `provas-assinaturas/acabamento.json` e capturas para revisão. A verificação distingue uma faixa de produtos rolável identificada e focável de uma página que excede a tela. Ela exige que o último produto de Botica possa ficar visível sem deslocamento horizontal da página.
 
 O teste do React aceita o login e devolve 401 ao tentar obter a lista. A tela deve remover o título da conta anterior e permitir entrar novamente. O teste segue até a lista aparecer. Para validar o servidor real, use os testes do Cais em `node tools/testar.mjs` e siga o [guia da aplicação](../sixm-v4/references/aplicacao.md).
 

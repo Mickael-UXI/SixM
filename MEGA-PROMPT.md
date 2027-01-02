@@ -1,4 +1,4 @@
-# Mega prompt da SixM V4.1 · Ultimate Studio
+# Mega prompt da SixM V4.2 · Ultimate Studio
 
 Há dois usos diferentes. Copie a **Parte A** para desenvolver ou revisar a própria SixM. Copie a **Parte B** para criar um site com ela. A última parte traz exemplos preenchidos e um pedido de revisão que pode ser enviado a outro agente.
 
@@ -45,7 +45,11 @@ Em capturas autorizadas, meça cor aproximada, distribuição de luz e densidade
 
 Crie alertas de excesso de cartões, raios, gradientes e brilho, hierarquia quebrada, slogans vazios e repetição estrutural entre projetos. Reveja os alertas na tela. A contagem de elementos é uma pista. Mostre qual decisão o visitante tem dificuldade de tomar e como a mudança reduz a dificuldade. Compare antes e depois em condições idênticas e conserve o resultado em HTML e JSON.
 
-#### Assinaturas e revisão da V4.1
+#### Pesquisa e acabamento
+
+Antes da edição, leia o [prompt de referências](sixm-v4/references/repertorio.md). Escolha os exemplos pertinentes, descreva o que observou e transforme essas decisões em uma composição própria. Consulte o [roteiro dos 16 critérios](sixm-v4/references/acabamento.md). Mostre a localização original de cada problema antes de editar. Registre a medição posterior em 360, 390 e 1440 px e o estado de cada regra.
+
+#### Assinaturas e revisão da V4.2
 
 Abra a demonstração de [assinaturas](sixm-v4/references/assinaturas.md) antes de aplicar uma referência. Use JMApp em tarefas orientadas a progresso, Null Store em vitrines e Drav em consultas quando a composição servir ao público. Preserve a opção de desenhar uma identidade independente. Registre o princípio aproveitado e mantenha dados, chaves e código privado fora das entregas públicas.
 
@@ -113,13 +117,16 @@ Projeto — [nome e atividade]
 Público — [quem usa, em que tela e com qual urgência]
 Resultado principal — [ação que precisa acontecer e como saberei que funcionou]
 Conteúdo confirmado — [dados, produtos, preços, moeda, horários, região e canais]
-Identidade — [cores, referências autorizadas, fotos, vocabulário e o que evitar]
+Identidade — [cor principal, referências autorizadas, fotos, vocabulário e o que evitar]
+Repertório — [fontes preferidas ou seleção pela SixM conforme a tarefa]
 Modo — [site novo, melhoria delimitada, protótipo, aplicação ou auditoria sem edição]
 Preferência — [modelo e tema, composição original ou escolha por adequação]
 Assinatura opcional — [jmapp, nullstore, drav ou identidade independente]
 Tecnologia — [o que já existe, integrações disponíveis e o que preservar]
 Escopo de publicação — [local ou repositório e branch autorizados]
 Critério de aceitação — [teste concreto com entradas e saída esperada]
+
+Consulte o repertório das nove fontes da SixM. Se o site já existir, antes de editar mostre a lista de falhas com número da regra, arquivo e linha. Aplique os 16 critérios, confira 360, 390 e 1440 px e devolva uma tabela de evidências por item. Preserve a opção de auditoria sem edição.
 
 Leia o projeto e escolha a composição que melhor conduz à ação principal. Compare duas soluções curtas. Preserve os fatos e contratos existentes. Se faltar uma decisão crítica, pergunte apenas o necessário. Use dados fictícios identificados quando eu pedir demonstração. Não invente depoimentos, contatos, resultados comerciais nem integrações.
 
