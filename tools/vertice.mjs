@@ -105,3 +105,5 @@ try{
  await writeFile(out+'/vertice.json',JSON.stringify(runs,null,2));
  await browser.close();await server.close();
 }
+
+await import('./materia.mjs');

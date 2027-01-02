@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mila Reis · Direção de arte e design</title>
+<meta name="description" content="Três projetos de Mila Reis em identidade visual, design editorial e embalagem. Conheça o processo e monte um briefing.">
+<meta property="og:title" content="Mila Reis · Direção de arte e design">
+<meta property="og:description" content="De um festival de som a um frasco de perfume, três estudos em forma, matéria e luz.">
+<meta property="og:image" content="capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23f8e9d1' d='M16 0q1 15 16 16Q17 17 16 32Q15 17 0 16Q15 15 16 0'/%3E%3C/svg%3E">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="../modelos/rota/fonts/big-shoulders-display-latin-wght-normal.woff2">
+<style>
+@font-face{font-family:Ombro;src:url(../modelos/rota/fonts/big-shoulders-display-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Figo;src:url(../modelos/rota/fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--base:#141310;--panel:#1f1d19;--ink:#f4e7d0;--quiet:#c3b9a7;--line:#4e4941;--shadow:#0a0805;--ease:220ms cubic-bezier(.2,.7,.3,1)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,dl,dd,figure{margin:0}
+body{background:var(--base);color:var(--ink);font:450 16px/1.48 Figo,system-ui,sans-serif}
+a,button,input,textarea,select{font:inherit;color:inherit}
+a{text-decoration:none}
+button{border:0;background:none;cursor:pointer;padding:0;white-space:nowrap}
+a,button{min-height:44px;display:inline-flex;align-items:center;gap:12px}
+a:hover{text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+svg{display:block}
+[hidden]{display:none!important}
+.sheet{max-width:1640px;width:89%;margin-inline:auto}
+.row,nav,.byline,.stamp,.headline,.meta,.closebar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:clamp(74px,6.6vw,104px);border-bottom:1px solid var(--line);font-size:15px}
+nav{gap:clamp(24px,3vw,54px)}
+.brand{font:850 36px/.95 Ombro,Impact,sans-serif;letter-spacing:-.05em;gap:6px}
+.brand svg{height:15px;width:15px;align-self:flex-start;margin-top:8px}
+.pill{border:1px solid var(--line);border-radius:100px;padding:0 20px;font-size:15px;font-weight:550;justify-content:center;transition:transform var(--ease)}
+.pill svg,.round svg,.up svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.55}
+.pill:hover,.open:hover{transform:translateY(-3px)}
+.inverse{background:var(--ink);color:var(--base);border-color:var(--ink)}
+.stage{isolation:isolate;position:relative;min-height:min(46vw,815px);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(36px,4vw,82px) 0}
+.portrait{position:absolute;inset:0;z-index:-1;display:grid;place-items:center}
+.portrait img{height:100%;width:100%;object-fit:contain;position:absolute;mask-image:linear-gradient(to bottom in oklch,transparent 0%,#180f04 6%,#180f04 92%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom in oklch,transparent 0%,#180f04 6%,#180f04 92%,transparent 100%)}
+.portrait{mask-image:linear-gradient(to right in oklch,transparent 29%,#180f04 42%,#180f04 58%,transparent 71%)}
+.micro{font-size:12px;line-height:1.4;text-transform:uppercase;letter-spacing:.11em;font-weight:600;font-variant-numeric:slashed-zero}
+.stamp{color:var(--quiet)}
+.stamp span:last-child{text-align:right}
+.stamp i{font-style:normal;color:var(--ink);font-size:1.2em;margin-right:.45em}
+h1{font-family:Ombro,Impact,sans-serif;font-size:min(25.1vw,462px);letter-spacing:-.013em;font-weight:850;font-kerning:none;line-height:1;text-align:center;margin:0;white-space:nowrap;transform:translateY(.03em)}
+@supports(-webkit-text-stroke:1px currentColor){
+ .traced{color:transparent;-webkit-text-stroke:clamp(1.25px,.14vw,2.4px) var(--ink)}
+}
+.byline{align-items:flex-end}
+.byline p{font-size:clamp(16px,1.35vw,22px);max-width:29%;line-height:1.28;letter-spacing:-.015em}
+.down{gap:16px;font-weight:550}
+.round{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:transform var(--ease)}
+.down:hover .round{transform:translateY(4px)}
+.down svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.5}
+section{border-top:1px solid var(--line);padding-block:clamp(32px,3.8vw,72px) clamp(55px,6vw,100px)}
+h2{font-size:clamp(36px,4.2vw,72px);line-height:1.03;font-weight:510;letter-spacing:-.055em;text-wrap:balance}
+.headline{margin-bottom:clamp(26px,3vw,48px)}
+.headline small{color:var(--quiet);flex:none}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,32px)}
+.open{display:block;position:relative;width:100%;text-align:left;transition:transform var(--ease)}
+.art{display:block;width:100%;height:auto;aspect-ratio:6/5;border-radius:4px}
+.meta{margin-top:19px;gap:12px}
+.meta strong{font-weight:550;letter-spacing:-.035em;font-size:clamp(22px,2.05vw,38px);line-height:1.1}
+.meta small{font-size:15px;color:var(--quiet);display:block;margin-top:4px}
+.meta .round{width:42px;height:42px}
+.open:hover .round{background:var(--ink);color:var(--base)}
+.profile{display:grid;grid-template-columns:1fr 2fr;gap:28px}
+.profile h2{font-size:clamp(27px,3.25vw,52px);line-height:1.12;letter-spacing:-.035em;font-weight:480}
+.profile p{max-width:60ch;color:var(--quiet);margin:20px 0 26px}
+footer{padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--quiet);flex-wrap:wrap}
+footer a{color:var(--ink)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:clamp(19px,2.8vw,42px);width:min(92%,930px);max-height:90svh;max-height:90dvh;overflow:auto;box-shadow:0 22px 100px var(--shadow);border-radius:8px}
+dialog::backdrop{background:#0d0b08de}
+body:has(dialog[open]){overflow:hidden}
+.closebar{margin-bottom:22px}
+.closebar .micro{color:var(--quiet)}
+.closebar button{font-size:14px;padding:0 15px}
+.case{display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:clamp(24px,3vw,52px)}
+.case h2{font-size:clamp(36px,3.8vw,60px)}
+.case p{margin-block:14px 26px;color:var(--quiet)}
+#brief{width:min(92%,540px)}
+#brief h2{font-size:clamp(30px,3vw,47px)}
+#brief p{color:var(--quiet);margin-block:12px 24px}
+label{display:grid;gap:8px;margin-bottom:18px}
+select,textarea{width:100%;min-width:0;background:var(--base);padding:11px 12px;border:1px solid #827a6a;border-radius:6px}
+textarea{resize:vertical;min-height:125px}
+#download{align-self:flex-start}
+#notice{font-size:14px}
+@media(max-width:900px){
+ .sheet{width:90%}
+ .stage{min-height:52vw}
+ .meta{gap:6px}
+ .meta .round{width:34px;height:34px}
+ .meta small{font-size:14px}
+}
+@media(max-width:720px){
+ .stage{min-height:0;padding:24px 0 30px}
+ .portrait{height:clamp(345px,106vw,540px);mask-image:linear-gradient(to right in oklch,transparent 3%,#180f04 26%,#180f04 74%,transparent 97%)}
+ h1{height:clamp(345px,106vw,540px);display:flex;justify-content:center;align-items:center;position:absolute;inset:0 0 auto;z-index:-1;padding-top:12%}
+ .stamp{margin-bottom:calc(clamp(345px,106vw,540px) - 26px);font-size:10px;letter-spacing:.065em;align-items:start}
+ .stamp span{max-width:9ch}
+ .stamp i{display:none}
+ .byline{align-items:center;gap:14px}
+ .byline p{max-width:60%;text-wrap:balance}
+ .down{flex-direction:column-reverse;font-size:14px;gap:6px}
+ .down .round{width:41px;height:41px}
+ header{height:72px}
+ nav{gap:15px;font-size:14px}
+ .brand{font-size:30px}
+ .brand svg{margin-top:10px;width:12px;height:12px}
+ header .pill{padding-inline:13px;font-size:14px;gap:6px}
+ .row{gap:10px}
+ .headline{align-items:start}
+ .headline h2{font-size:clamp(30px,7vw,39px)}
+ .headline small{font-size:11px}
+ .works,.profile,.case{grid-template-columns:minmax(0,1fr)}
+ .works{gap:36px}
+ .meta{margin-top:14px}
+ .meta strong{font-size:25px}
+ .meta .round{width:42px;height:42px}
+ footer p{order:3;flex-basis:100%}
+}
+@media(max-width:450px){
+ header .pill svg{display:none}
+ .brand{gap:3px}
+ nav{gap:12px}
+ .headline small{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body id="inicio" data-demo>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="arrow" d="M5 19 19 5M5 5h14v14"/>
+  <path id="spark" d="M12 0Q13 11 24 12Q13 13 12 24Q11 13 0 12Q11 11 12 0" fill="currentColor"/>
+  <linearGradient id="foil" x1="0" y1="0" x2="1" y2=".6">
+   <stop stop-color="#f6eee1"/><stop offset=".18" stop-color="#897d69"/><stop offset=".37" stop-color="#eee1cc"/><stop offset=".57" stop-color="#5a5144"/><stop offset=".8" stop-color="#f9f4e6"/><stop offset="1" stop-color="#453c30"/>
+  </linearGradient>
+  <radialGradient id="orbe-bg" cx=".62" cy=".4" r=".67">
+   <stop stop-color="#514c45"/><stop offset="1" stop-color="#1b1917"/>
+  </radialGradient>
+  <symbol id="orbe" viewBox="0 0 600 500">
+   <rect width="600" height="500" fill="url(#orbe-bg)"/>
+   <g transform="translate(300 218)" stroke="url(#foil)" stroke-width="3.7" fill="none" id="loops"></g>
+   <g fill="#f3ebdc" font-family="Figo,sans-serif" text-anchor="middle">
+    <text x="300" y="426" font-size="63" letter-spacing="15" font-weight="570">ORBE</text>
+    <text x="300" y="456" font-size="13" letter-spacing="4">SOM EM TRÂNSITO</text>
+   </g>
+  </symbol>
+  <symbol id="serie" viewBox="0 0 600 500">
+   <rect width="600" height="500" fill="#c0ac91"/>
+   <g transform="translate(300 250) rotate(-13) translate(-149 -204)">
+    <path d="M6 410h303V8h-8L13 24Z" fill="#514132"/>
+    <rect x="0" y="0" width="300" height="406" fill="#22201d"/>
+    <path d="M8 0v406" stroke="#ada089" opacity=".8"/>
+    <g fill="#e1cfb5" font-family="Ombro,sans-serif" font-weight="750">
+     <text x="21" y="113" font-size="138" letter-spacing="-5">SÉRIE</text>
+     <text x="226" y="51" font-size="40">Nº 7</text>
+    </g>
+    <g fill="#e2cbaa" id="steps"></g>
+    <path d="M22 354H282" stroke="#e1cfb5"/>
+    <g fill="#e1cfb5" font-family="Figo,sans-serif" font-size="12">
+     <text x="22" y="377">Estudos de ritmo</text>
+     <text x="282" y="377" text-anchor="end">Edição de inverno</text>
+    </g>
+   </g>
+  </symbol>
+  <linearGradient id="mist" x1="0" y1="0" x2=".8" y2=".95">
+   <stop stop-color="#666053"/><stop offset=".4" stop-color="#efe4d1"/><stop offset=".6" stop-color="#c5b7a0"/><stop offset="1" stop-color="#60533e"/>
+  </linearGradient>
+  <linearGradient id="glass">
+   <stop stop-color="#443422"/><stop offset=".035" stop-color="#e4cd9d"/><stop offset=".09" stop-color="#976d44"/><stop offset=".2" stop-color="#593419"/><stop offset=".48" stop-color="#aa7143"/><stop offset=".84" stop-color="#543219"/><stop offset=".965" stop-color="#eabf85"/><stop offset="1" stop-color="#25170c"/>
+  </linearGradient>
+  <symbol id="nevoa" viewBox="0 0 600 500">
+   <rect width="600" height="500" fill="url(#mist)"/>
+   <path d="M0 362H600V500H0" fill="#5b4b37" opacity=".4"/>
+   <path d="M230 424 395 428 600 395V366L275 380Z" fill="#312519" opacity=".56"/>
+   <rect x="267" y="127" width="66" height="50" rx="8" fill="url(#glass)"/>
+   <path d="M226 81q0-34 74-34t74 34v35q0 26-74 26t-74-26Z" fill="#27231d"/>
+   <ellipse cx="300" cy="82" rx="74" ry="33" fill="#443d31"/>
+   <path d="M187 208Q187 158 300 158T413 208V403Q413 432 300 432T187 403Z" fill="url(#glass)" stroke="#443420" stroke-width="2"/>
+   <path d="M197 218V400Q197 423 300 423T403 400V218Q300 239 197 218" fill="#9c5e2a" opacity=".33"/>
+   <path d="M188 226Q300 243 412 226V376Q300 395 188 376Z" fill="#eadfc7"/>
+   <g font-family="Georgia,serif" text-anchor="middle" fill="#352a1e">
+    <text x="300" y="265" font-size="12" letter-spacing="4">CASA</text>
+    <text x="300" y="312" font-size="48" letter-spacing="-2">Névoa</text>
+    <text x="300" y="355" font-family="Figo,sans-serif" font-size="12" letter-spacing="1">Cedro · 50 ml</text>
+   </g>
+   <path d="M203 202V398M395 190V396" stroke="#f8e6c6" stroke-width="5" opacity=".32"/>
+   <path d="M218 186Q235 172 270 171" stroke="#fcdfb6" stroke-width="8" opacity=".6" fill="none"/>
+  </symbol>
+ </defs>
+</svg>
+<header class="sheet row">
+ <a href="#inicio" class="brand" aria-label="Mila Reis, início">MR<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#spark"/></svg></a>
+ <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#perfil">Perfil</a></nav>
+ <button type="button" class="pill" data-brief>Criar briefing<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+</header>
+<main class="sheet">
+ <div class="stage">
+  <div class="portrait"><img src="retrato.webp" alt="Retrato de Mila Reis" width="1024" height="1536" fetchpriority="high"></div>
+  <div class="stamp micro"><span>Direção de arte</span><span><i aria-hidden="true">✦</i>São Paulo</span></div>
+  <h1 aria-label="Mila Reis">MIL<span class="traced">A R</span>EIS</h1>
+  <div class="byline">
+   <p>Identidades, livros e objetos que começam no papel e ganham a rua.</p>
+   <a class="down" href="#projetos">Ver projetos<span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 13l8 8 8-8"/></svg></span></a>
+  </div>
+ </div>
+ <section id="projetos" aria-labelledby="selected">
+  <div class="headline"><h2 id="selected">Projetos selecionados</h2><small class="micro">01 — 03</small></div>
+  <div class="works" id="works"></div>
+  <noscript>Ative o JavaScript para explorar os estudos e montar seu briefing.</noscript>
+ </section>
+ <section id="perfil" class="profile" aria-labelledby="bio">
+  <span class="micro">Perfil</span>
+  <div>
+   <h2 id="bio">Meu primeiro teste é imprimir o desenho, sair do estúdio e olhar de longe.</h2>
+   <p>Sou Mila, designer e diretora de arte em São Paulo. Trabalho com editoras, marcas independentes e festivais. Gosto de descobrir o que muda quando a mesma ideia passa de um cartaz de rua para a palma da mão.</p>
+   <button type="button" class="pill inverse" data-brief>Criar briefing<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+ </section>
+</main>
+<footer class="sheet row">
+ <a href="../galeria.html#colecao">← Galeria SixM</a>
+ <p>Estudo fictício da SixM · Projetos de demonstração</p>
+ <a class="up" href="#inicio">Início<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 11l8-8 8 8"/></svg></a>
+</footer>
+<dialog id="detail" aria-labelledby="project-name">
+ <div class="closebar"><span class="micro" id="type"></span><button type="button" class="pill" data-close>Fechar ×</button></div>
+ <div class="case">
+  <figure id="art"></figure>
+  <div>
+   <h2 id="project-name"></h2>
+   <p id="process"></p>
+   <button type="button" class="pill" id="next">Próximo projeto →</button>
+  </div>
+ </div>
+</dialog>
+<dialog id="brief" aria-labelledby="brief-name">
+ <div class="closebar"><span class="micro">Seu projeto</span><button type="button" class="pill" data-close>Fechar ×</button></div>
+ <h2 id="brief-name">Vamos ao papel.</h2>
+ <p>Monte um arquivo de texto para discutir com a equipe. As informações ficam no seu aparelho.</p>
+ <form id="request">
+  <label>Tipo de projeto
+   <select name="tipo"><option>Identidade visual</option><option>Design editorial</option><option>Embalagem</option><option>Outro</option></select>
+  </label>
+  <label>O que você quer criar?
+   <textarea name="objetivo" required maxlength="2000" placeholder="Um catálogo de fotografia para uma exposição…"></textarea>
+  </label>
+  <button type="submit" class="pill inverse" id="download">Baixar briefing ↓</button>
+  <p id="notice" role="status"></p>
+ </form>
+</dialog>
+<script>
+'use strict';
+(()=>{
+ const $=id=>document.getElementById(id);
+ const ns='http://www.w3.org/2000/svg';
+ function shape(parent,tag,attributes){
+  const node=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
+  parent.append(node);
+  return node;
+ }
+ for(let i=0;i<64;i++){
+  const t=i*Math.PI/32;
+  shape($('loops'),'ellipse',{rx:139,ry:45+17*Math.cos(3*t),transform:'rotate('+(i*360/64)+') translate(0 41)'});
+ }
+ for(let i=0;i<15;i++){
+  shape($('steps'),'path',{d:'M23 0H147l42 12H65Z',transform:'translate('+(47*(1+Math.cos(i*.39)))+' '+(138+i*13)+')'});
+ }
+ const works=[
+  {id:'orbe',name:'Orbe',type:'Identidade visual',alt:'Anéis metálicos sobre um fundo escuro',description:'O cartaz de um festival itinerante precisava ser reconhecido mesmo sem o nome. Desenhei um anel para cada batida de um trecho de música. A mesma trama vira um selo nos ingressos e cresce até ocupar a fachada do palco.'},
+  {id:'serie',name:'Série Nº 7',type:'Design editorial',alt:'Livro de capa escura com uma sequência de faixas claras',description:'Para a edição de inverno, usei uma única régua de papel dobrado como matriz. A sequência de dobras atravessa a capa e reaparece nas margens, indicando ao leitor a passagem de um ensaio para o próximo.'},
+  {id:'nevoa',name:'Casa Névoa',type:'Embalagem',alt:'Frasco de perfume âmbar com rótulo em papel marfim',description:'A cor do vidro fez o papel de uma segunda tinta. Reduzi o rótulo a uma faixa de papel marfim para revelar o âmbar acima e abaixo da marca. Cada fragrância ganha uma palavra curta na base do frasco.'}
+ ];
+ function artwork(parent,w){
+  const svg=shape(parent,'svg',{viewBox:'0 0 600 500',class:'art',role:'img','aria-label':w.alt});
+  shape(svg,'use',{href:'#'+w.id,width:600,height:500});
+ }
+ const detail=$('detail'),brief=$('brief');
+ let current=0,opener;
+ function show(dialog,trigger){opener=trigger;dialog.showModal();dialog.scrollTop=0}
+ function project(i){
+  current=i;
+  const w=works[i];
+  $('type').textContent=w.type+' · 0'+(i+1)+'/03';
+  $('project-name').textContent=w.name;
+  $('process').textContent=w.description;
+  $('art').replaceChildren();artwork($('art'),w);
+  if(detail.open){$('project-name').focus({preventScroll:true});detail.scrollTop=0}
+ }
+ for(const [i,w] of works.entries()){
+  const button=document.createElement('button');
+  button.type='button';button.className='open';button.setAttribute('aria-haspopup','dialog');
+  button.setAttribute('aria-label','Abrir '+w.name+' · '+w.type);
+  artwork(button,w);
+  const title=document.createElement('span');
+  title.className='meta';
+  title.innerHTML='<span><strong></strong><small></small></span><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span>';
+  title.querySelector('strong').textContent=w.name;
+  title.querySelector('small').textContent=w.type;
+  button.append(title);
+  button.onclick=()=>{project(i);show(detail,button)};
+  $('works').append(button);
+ }
+ $('project-name').tabIndex=-1;
+ $('next').onclick=()=>project((current+1)%works.length);
+ for(const button of document.querySelectorAll('[data-brief]')){
+  button.setAttribute('aria-haspopup','dialog');
+  button.onclick=()=>show(brief,button);
+ }
+ for(const dialog of [detail,brief]){
+  dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+  dialog.onclose=()=>opener?.focus({preventScroll:true});
+ }
+ const form=$('request');
+ form.oninput=()=>{form.elements.objetivo.setCustomValidity('');$('notice').textContent=''};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const field=form.elements.objetivo,value=field.value.trim();
+  if(!value){field.setCustomValidity('Descreva o projeto em poucas palavras.');field.reportValidity();return}
+  const text='Briefing de projeto\n\n'+form.elements.tipo.value+'\n\n'+value+'\n';
+  const file=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=file;a.download='briefing.txt';form.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(file),30000);
+  $('notice').textContent='Arquivo preparado. Confira os downloads do navegador.';
+ };
+})();
+</script>
+</body>
+</html>
