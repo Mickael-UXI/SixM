@@ -74,6 +74,8 @@ jobs:
       - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright@1.58.2 react@19 react-dom@19 esbuild@0.25.12
       - run: npx --no-install playwright install --with-deps ${{ matrix.motor }}
       - run: node tools/assinaturas.mjs ${{ matrix.motor }}
+      - run: node tools/acabamento.mjs
+        if: matrix.motor == 'chromium'
       - uses: actions/upload-artifact@v5
         if: always()
         with:

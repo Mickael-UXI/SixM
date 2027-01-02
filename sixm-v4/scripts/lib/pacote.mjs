@@ -28,7 +28,10 @@ export async function checkPackage(report) {
   const { files, escaping } = await listFiles(SKILL, { all: true });
   const read = (file) => readFile(join(SKILL, file), 'utf8');
   const has = new Set(files);
-  report.list(`até ${MOST_FILES} arquivos`, files.length > MOST_FILES ? [`são ${files.length}`] : [], { observado: String(files.length) });
+  const covers=['assets/estudio/capa.png',...models.map(([id])=>'assets/modelos/'+id+'/capa.png')];
+  const count=files.filter(f=>!covers.includes(f)).length;
+  report.list(`até ${MOST_FILES} arquivos mais as capas do catálogo`, count>MOST_FILES?[`são ${count}`]:[],{observado:String(files.length)});
+  report.list('capas incluídas',covers.filter(f=>!has.has(f)));
   report.list('nada que não deva ser entregue', [...files.filter((file) => NOT_SHIPPED.test(file)), ...escaping.map((file) => `${file} aponta para fora`)]);
 
   /* ---------- SKILL.md ---------- */
@@ -134,7 +137,7 @@ export async function checkPalettes(browser, report) {
   }
 }
 
-const WIDTHS = [320, 390, 768, 1440];
+const WIDTHS = [320, 360, 390, 768, 1440];
 
 export async function checkGalleries(browser, report, { out } = {}) {
   await compare(report, 'galeria, paletas e tabela iguais aos modelos', 'build-galeria.mjs');

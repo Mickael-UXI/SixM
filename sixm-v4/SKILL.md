@@ -1,7 +1,7 @@
 ---
 name: sixm-v4
 description: >-
-  Crie, melhore e audite sites responsivos com a SixM V4. Use em landing pages,
+  Crie, melhore e audite sites responsivos com a SixM V4. Aplique a revisão de 16 detalhes para remover a aparência genérica de IA. Use em landing pages,
   portfólios, vitrines, cardápios, agendamento, painéis, simulações de automação,
   eventos, imóveis, viagens, cursos, revistas, orçamentos e mapas de assentos.
   Inclui 30 modelos locais em HTML, CSS e JavaScript, o visual OxCloud, animação,
@@ -11,7 +11,7 @@ description: >-
   Não use para texto isolado, imagem avulsa ou manutenção exclusiva de servidor.
 ---
 
-# SixM V4.1 · Ultimate Studio
+# SixM V4.2 · Ultimate Studio
 
 30 modelos em HTML, CSS e JavaScript puros, com 99 paletas de interface e o visual fixo de `palco`. Cada pasta funciona sozinha: abre com dois cliques, sem instalar nada e sem internet.
 
@@ -28,6 +28,10 @@ description: >-
 Faça o que foi pedido e só isso. Trocar uma cor não autoriza mexer em preço, texto ou menu.
 
 Descubra quem visita, o que essa pessoa quer resolver, do que precisa para decidir, para onde a ação leva e o que a marca já tem. Procure primeiro no pedido e nos arquivos. Pergunte só o que muda o resultado; no resto, escolha algo fácil de desfazer e diga o que assumiu. Telefone, endereço, preço, horário e destinatário nunca se adivinham.
+
+## Revisão de acabamento
+
+Ao construir ou revisar interfaces, aplique [os 16 critérios](references/acabamento.md). Em site existente, **antes da primeira edição**, mostre os problemas confirmados em uma mensagem com regra, arquivo, linha original e efeito. Separe hipóteses e lacunas de teste. Se o pedido for só análise, pare no diagnóstico. Se incluir correção, preserve conteúdo e conceito, resolva uma causa por vez e teste novamente.
 
 ## 2. Decidir a direção
 
@@ -129,6 +133,8 @@ No modo padrão, o verificador lê os arquivos, abre o site no computador e no c
 | pendente | precisa do seu olho; não conta como aprovado |
 
 Depois abra as capturas e olhe: o topo, a tela mais cheia, o erro, o estado vazio. Percorra a ação principal você mesmo. Se mudou uma interação de propósito, ajuste ou apague `data-modelo`, e teste o que entrou no lugar. O que não foi testado, diga que não foi.
+
+Revise as seções em 360 × 800, 390 × 844 e desktop. Verifique a ação principal, foco por teclado, movimento reduzido e a capa de compartilhamento. Informe se houve emulação. Ao pedir a revisão de 16 detalhes, devolva as 16 linhas numeradas com evidência, usando “já estava certo”, “corrigido” ou “não se aplica”. Declare qualquer bloqueio em separado e deixe a medição pendente em vez de inventar aprovação.
 
 ## 7. Entregar
 

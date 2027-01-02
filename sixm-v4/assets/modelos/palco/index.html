@@ -6,6 +6,9 @@
 <title>Orbe Um | Caixa de som</title>
 <meta name="description" content="Caixa de som sem fio que toca para a sala inteira.">
 <meta property="og:title" content="Orbe Um, caixa de som">
+<meta property="og:image" content="capa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:description" content="Caixa de som sem fio. Um canto da casa, som na sala inteira.">
 <meta name="theme-color" content="#f4f4f6">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -55,8 +58,8 @@ header .pill { min-height: 44px; }
 .part { transform: translateY(calc(var(--afasta) * var(--abre, 1))); transition: opacity .35s; }
 .part.away { opacity: .5; }
 /* .fixo: the scene stays on screen while the captions pass. The script only turns it on when there is room and motion is welcome. */
-.fixo .story { height: calc((var(--etapas) * .85 + 1) * 100vh); height: calc((var(--etapas) * .85 + 1) * 100svh); padding-block: 0; }
-.fixo .pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 3.75rem; }
+.fixo .story { height: calc((var(--etapas) * .85 + 1) * 100svh); padding-block: 0; }
+.fixo .pin { position: sticky; top: 0; height: 100svh; padding-top: 3.75rem; }
 .fixo .captions li { grid-area: 1 / 1; align-self: center; opacity: 0; transform: translateY(24px); pointer-events: none; transition: opacity .45s, transform .45s; }
 .fixo .captions li.on { opacity: 1; transform: none; pointer-events: auto; }
 .colors { padding: clamp(4rem, 10vw, 8rem) 1rem; text-align: center; background: var(--stage); transition: background-color .5s; }

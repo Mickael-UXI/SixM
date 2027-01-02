@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Adaptação SixM em português das rotinas audit, harden, adapt e clarify do Impeccable.
 // Implementação local e comparação novas. Créditos em references/direcao.md.
+import { indicios } from './lib/acabamento.mjs';
 import { readSite } from './lib/estatico.mjs';
 import { inside,textOf } from './lib/html.mjs';
 import { execFile } from 'node:child_process';
@@ -43,6 +44,7 @@ async function inspect(dir){
       if(tag==='table'&&!a['aria-label']&&!a['aria-labelledby']&&!page.elements.some(x=>x.tag==='caption'&&x.parent===node))note('revisar','dados','Tabela sem título programático.','Identifique o conjunto e as unidades no caption.');
     }
   }
+  for(const item of await indicios(site))hits.push({...item,area:'acabamento '+item.regra,prioridade:'revisar'});
   hits.sort((a,b)=>ranks.indexOf(a.prioridade)-ranks.indexOf(b.prioridade));
   return {contagem:Object.fromEntries(ranks.map(r=>[r,hits.filter(x=>x.prioridade===r).length])),achados:hits};
 }

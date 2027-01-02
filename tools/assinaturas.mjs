@@ -11,7 +11,7 @@ const browser=await ({chromium,webkit,firefox})[engine].launch();
 const server=await serve(resolve('sixm-v4/assets/estudio'));
 const errors=[];
 try {
-  for(const width of [320,390,768,1440]){
+  for(const width of [320,360,390,768,1440]){
     const p=await browser.newPage({viewport:{width,height:width>900?900:844},hasTouch:width<600,locale:'pt-BR'});
     p.setDefaultTimeout(5000);
     p.on('pageerror',e=>errors.push(e.message));

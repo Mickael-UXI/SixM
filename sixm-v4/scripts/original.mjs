@@ -4,6 +4,7 @@ import { readFile, writeFile, copyFile, mkdir, realpath, rm } from 'node:fs/prom
 import { join, resolve, dirname } from 'node:path';
 import { SKILL } from './lib/estatico.mjs';
 import { insideOf } from './lib/conferir.mjs';
+import { capa, metadados } from './lib/capa.mjs';
 import { contrast } from './lib/png.mjs';
 
 const directions = {
@@ -41,7 +42,7 @@ function art(kind,steps) {
       default: return `<path d="M10 ${235+i*4} Q136 ${285+i*4} 240 ${135+i*8} T410 ${130+i*6} Q500 ${253-i*4} 566 ${155+i*7}"/>`;
     }
   }
-  return `<figure class="arte" aria-hidden="true"><svg viewBox="0 0 576 360" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">${Array.from({length:steps},(_,i)=>stroke(i)).join('')}</svg></figure>`;
+  return `<figure class="arte" aria-hidden="true"><svg preserveAspectRatio="xMinYMid meet" viewBox="0 0 576 360" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">${Array.from({length:steps},(_,i)=>stroke(i)).join('')}</svg></figure>`;
 }
 async function run(){
   must(input && dest && !rest.length,'Uso: node scripts/original.mjs brief.json pasta-nova [direcao] [jmapp|nullstore|drav] ou --listar');
@@ -58,19 +59,34 @@ async function run(){
   const white=contrast(rgb(action),[255,255,255]), black=contrast(rgb(action),[0,0,0]);
   must(contrast(rgb(bg),rgb(ink))>=4.5 && Math.max(white,black)>=4.5 && contrast(rgb(bg),rgb(action))>=3,'Contraste insuficiente');
   const tokens={fundo:'#'+bg,tinta:'#'+ink,acao:'#'+action,sobre:white>black?'#ffffff':'#000000',raio:radius+'px',fonte:fonts[type],peso:type==='serif'?400:700,tracking:type==='mono'?'-0.035em':'-0.045em'};
+  // Conserve a luminosidade do tema e derive os neutros da cor principal.
+  const hue=id==='brutal'?tokens.fundo:tokens.acao;
+  const tone=(color,c)=>`oklch(from ${hue} ${color} ${c} h)`;
+  const dark=white<black;
+  if(id!=='brutal'){
+    tokens.fundo=tone(dark?'.17':'.97',dark?'.026':'.014');
+    tokens.tinta=tone(dark?'.95':'.21','.025');
+  }else tokens.tinta=tokens.acao=tone('.21','.03');
+  tokens.sobre=tone(white>black?'.995':'.115','.004');
   const css=':root{\n'+Object.entries(tokens).map(([k,v])=>'  --'+k+': '+v+';').join('\n')+'\n}\n';
   const [brand,title,desc,cta,section]=[b.marca,b.titulo,b.descricao,b.acao,b.secao].map(esc);
+  if(b.acaoCurta!==undefined)must(clean(b.acaoCurta),'Revise a ação curta.');
+  const short=b.acaoCurta?.trim() || ([...b.acao.trim()].length>18?'Ver guia':b.acao.trim());
+  must(clean(short)&&[...short].length<=18,'Use uma ação curta com até 18 caracteres.');
+  const label=short===b.acao?'':` aria-label="${esc(short)} · ${cta}"`;
+  const social=metadados(b.urlPublica);
   const mark=art(drawing,Math.min(20,9+b.itens.length));
   const summary=`<section class="indice" id="guia" tabindex="-1" aria-labelledby="topico"><h2 id="topico">${section}</h2>
 ${b.itens.map(([key,value])=>'<details><summary>'+esc(key)+'</summary><p>'+esc(value)+'</p></details>').join('\n')}
 </section>`;
-  const feature=`<div class="texto"><h1>${title}</h1><p>${desc}</p><a class="acao" href="#guia">${cta}<span aria-hidden="true">↓</span></a></div>`;
+  const feature=`<div class="texto"><h1>${title}</h1><p>${desc}</p><a class="acao" href="#guia"${label}>${esc(short)}<span aria-hidden="true">↓</span></a></div>`;
   const combined=['tabela','mosaico'].includes(layout);
   const body=`<!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${brand} · ${title}</title>
 <meta name="description" content="${desc}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">
+${social}
 <link rel="icon" href="marca.svg"><link rel="stylesheet" href="tema.css"><link rel="stylesheet" href="sistema.css">${skin?'<link rel="stylesheet" href="assinaturas.css">':''}</head>
 <body class="sx" data-demo${skin?' data-assinatura="'+skin+'"':''}>
 <a class="pular" href="#principal">Pular para o conteúdo</a>
@@ -91,6 +107,7 @@ ${b.itens.map(([key,value])=>'<details><summary>'+esc(key)+'</summary><p>'+esc(v
   try{
     await writeFile(join(out,'index.html'),body);
     await writeFile(join(out,'tema.css'),css);
+    await writeFile(join(out,'capa.png'),capa(b.marca,({jmapp:'5231bb',nullstore:'7131d7',drav:'ffa94d'})[skin]??(id==='brutal'?bg:action)));
     await writeFile(join(out,'marca.svg'),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="#${action}" d="M0 0h40v40H0z"/><path d="M7 29L20 9l13 20H7Z" stroke="${tokens.sobre}" stroke-width="3" fill="none"/></svg>`);
     if(skin) await copyFile(join(SKILL,'assets/estudio/assinaturas.css'),join(out,'assinaturas.css'));
     await copyFile(join(SKILL,'assets/estudio/sistema.css'),join(out,'sistema.css'));

@@ -2,6 +2,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { whatsappProblem } from './estatico.mjs';
+import { medirTela } from "./acabamento.mjs";
 import { VIEWS, openScene } from './navegador.mjs';
 import { blend, contrast, decodePng } from './png.mjs';
 
@@ -351,6 +352,7 @@ async function pressButtons(scene, base) {
 const MODES = [
   { name: 'computador', view: 'computador' },
   { name: 'celular', view: 'celular' },
+  { name: '360 px', view: {width:360,height:800,touch:true} },
   { name: 'celular estreito', view: 'celular estreito' },
   { name: 'celular deitado', view: 'celular deitado' },
   { name: 'sem movimento', view: 'computador', reduced: true },
@@ -360,7 +362,7 @@ const MODES = [
 ];
 /** Only for pages that change with the device: `prefers-color-scheme` in the styles. */
 const DARK = { name: 'aparelho no modo escuro', view: 'celular', dark: true };
-const MATRIX = [360, 768, 1024, 1440, 1920, 3840].map((width) => ({ name: `${width} px`, view: { width, height: width < 500 ? 800 : Math.min(2160, Math.round(width * 0.62)), touch: width < 800 } }))
+const MATRIX = [768, 1024, 1440, 1920, 3840].map((width) => ({ name: `${width} px`, view: { width, height: width < 500 ? 800 : Math.min(2160, Math.round(width * 0.62)), touch: width < 800 } }))
   // 200% zoom of a 1280 px window gives the page half the room.
   .concat({ name: 'ampliado a 200%', view: { width: 640, height: 400 }, scale: 2 });
 
@@ -376,6 +378,9 @@ async function checkMode(browser, base, path, mode, report, { out, engine, phone
     const wide = await page.evaluate(() => globalThis.__sixm.sideways());
     report.list('sem rolagem lateral', wide ? [wide] : [], { ...extra, evidencia: wide ? top : null });
 
+    const tela=await page.evaluate(medirTela);
+    report.list('largura por seção',tela.falhas.filter(x=>x.regra===13).map(x=>x.elemento+' · '+x.motivo),{...extra,observado:tela.secoes.length+' seções',evidencia:top});
+    for(const x of tela.falhas.filter(x=>x.regra!==13))report.manual('acabamento '+x.regra,x.elemento+' · '+x.motivo,extra);
     const read = await readPage(scene);
     report.list('todo texto pode ser lido', read.missing, { ...extra, observado: `${read.total} textos` });
     report.list('contraste do texto', read.low, extra);

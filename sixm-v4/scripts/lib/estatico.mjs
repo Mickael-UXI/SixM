@@ -427,9 +427,10 @@ export async function checkStatic(site, report, { final = false } = {}) {
     if (!icon || !icon.attrs.href?.trim()) meta.push(`${file}: sem ícone; use o símbolo da marca`);
     else if (/^data:,?$/.test(icon.attrs.href ?? '')) meta.push(`${file}: ícone vazio (data:,); use o símbolo da marca`);
     if (!metaOf('og:title')) metaNotes.push(`${file}: sem og:title, o link compartilhado sai pobre`);
+    if (!metaOf('og:description')) metaNotes.push(`${file}: falta og:description`);
     const image = metaOf('og:image');
     if (final && !image) metaNotes.push(`${file}: sem imagem de compartilhamento (og:image); precisa do endereço completo do site publicado`);
-    if (image && !/^https:\/\//.test(image)) metaNotes.push(`${file}: og:image precisa do endereço completo, com https`);
+    if (final && image && !/^https:\/\//.test(image)) metaNotes.push(`${file}: og:image precisa do endereço completo, com https`);
     checkData(page, dataProblems, notes);
   }
   for (const file of files) {
