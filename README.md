@@ -8,6 +8,41 @@
 
 [**Baixar SixM_V4.skill**](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/SixM_V4.skill) · [**Projeto completo em ZIP**](https://github.com/Mickael-UXI/SixM/archive/refs/heads/main.zip) · [**Teste no celular**](#teste-no-celular) · [Mega prompt](MEGA-PROMPT.md) · [Catálogo](docs/catalogo.md) · [Resultados](docs/validacao.md)
 
+## Matéria · cinco estudos de design
+
+<p align="center">
+  <img src="sixm-v4/assets/estudio/matcha.webp" width="21%" alt="Matcha gelado">
+  <img src="sixm-v4/assets/estudio/burger.webp" width="21%" alt="Burger na brasa">
+  <img src="sixm-v4/assets/estudio/retrato.webp" width="21%" alt="Retrato de Mila Reis">
+  <img src="sixm-v4/assets/estudio/materia.webp" width="30%" alt="Escultura de metal de Matéria">
+</p>
+
+[**Baixar SixM-Materia.html**](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/SixM-Materia.html) · [**Copiar o prompt**](sixm-v4/references/materia.md#prompt-para-copiar) · [Direção de arte e fontes](sixm-v4/references/materia.md)
+
+Abra o HTML baixado em um navegador. Escolha **Abrir acervo 3D** ou desça até **Ver coleção**. O arquivo traz as imagens, as fontes, os quatro estudos abaixo e o Vértice. Funciona offline. A galeria completa com os 30 modelos e os 100 visuais continua em `sixm-v4/assets/galeria.html` no ZIP do projeto.
+
+| Produto central | Comida em movimento |
+| --- | --- |
+| [Dobra Café](sixm-v4/assets/estudio/sabor.html) · Troque o tamanho do copo e confira o total na sacola. | [Na brasa](sixm-v4/assets/estudio/sabor.html) · Selecione **Burger**, escolha Duplo e experimente alterar a quantidade. |
+| **Retrato editorial** | **Planos de vidro** |
+| [Mila Reis](sixm-v4/assets/estudio/retrato.html) · Explore três projetos, preencha o briefing e baixe o TXT. | [Lúmen](sixm-v4/assets/estudio/prisma.html) · Alterne mensal e anual. Simule a escolha para conferir cobrança e economia. |
+
+A marca, o retrato, os produtos e os preços são exemplos. As imagens foram geradas para a coleção. Os estudos funcionam localmente, sem cobrança ou envio de dados. No Dobra, mude de produto pela navegação interna para manter a mesma sacola.
+
+### Adaptar o visual ao seu projeto
+
+> Use a SixM com a coleção Matéria para redesenhar minha página. Escolha uma direção compatível com a marca e a ação principal. Preserve conteúdo e funcionalidades. Antes das edições, apresente os problemas por arquivo e linha. Ao terminar, mostre a ação principal em 360, 390, 768 e 1440 px, o retorno por teclado e a versão com movimento reduzido.
+
+Para alterar os estudos, edite os HTMLs em `sixm-v4/assets/estudio/`. Para a galeria, altere `sixm-v4/scripts/build-galeria.mjs`. Mantenha os arquivos de licença junto das fontes. Na raiz do projeto, reconstrua as entregas na ordem abaixo.
+
+```sh
+node sixm-v4/scripts/build-galeria.mjs
+python3 tools/materia.py
+python3 tools/empacotar.py
+```
+
+[Os testes de Matéria](tools/materia.mjs) verificam as páginas em quatro larguras e abrem o HTML portátil localmente em 360 e 1440 px, com HTTP e HTTPS bloqueados. O [roteiro do Vértice](tools/vertice.mjs) mede a rotação separadamente. As [execuções do GitHub Actions](https://github.com/Mickael-UXI/SixM/actions/workflows/qualidade.yml) guardam capturas temporárias nos artefatos de cada navegador, em arquivos com o prefixo `materia-`.
+
 ## Criar com referências de design
 
 [**Copiar o prompt com nove fontes**](sixm-v4/references/repertorio.md#prompt-para-copiar) · [16 critérios de acabamento](sixm-v4/references/acabamento.md) · [Diagnóstico e testes](docs/acabamento.md)
@@ -24,7 +59,7 @@ Escolha as fontes pela tarefa. Para uma página de produto, explore Inspora, Hor
 
 [![Vértice com busca à esquerda, Trama lunar e quatro coleções](docs/vertice-desktop.png)](docs/vertice-desktop.png)
 
-[Ver em 360 px](docs/vertice-mobile.png) · Capturas do Chromium com movimento reduzido.
+[Ver em 360 px](docs/vertice-mobile.png) · Capturas da versão azul anterior do Vértice. A coleção Matéria usa acabamento metálico.
 
 Abra o HTML baixado no navegador. Busque `003`, escolha **Equinócio**, arraste a peça ou use as setas. Pressione **Home** para restaurar o ângulo. Use o marcador e abra **Salvos**. As oito formas são geradas localmente. Quando o navegador bloqueia o armazenamento, a lista dura apenas até recarregar a página.
 
