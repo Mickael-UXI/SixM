@@ -4,7 +4,7 @@ description: >-
   Crie, melhore e audite sites responsivos com a SixM V4. Aplique a revisão de 16 detalhes para remover a aparência genérica de IA. Use em landing pages,
   portfólios, vitrines, cardápios, agendamento, painéis, simulações de automação,
   eventos, imóveis, viagens, cursos, revistas, orçamentos e mapas de assentos.
-  Inclui 30 modelos locais em HTML, CSS e JavaScript, o visual OxCloud, animação,
+  Inclui 30 modelos locais em HTML, CSS e JavaScript, o visual OxCloud, design abstrato Matéria, animação,
   3D, catálogo 3D inspirado na Kim Library, criação autoral, análise de referências, auditoria de interface, estilos JMApp, Null Store e Drav, API com SQLite e testes para computador e celular. Use também para ajustar um componente
   em React ou Next, corrigir um fluxo ou investigar uma falha visual com DeepWork.
   Preserve o escopo em sites existentes e em pedidos de análise sem edição.
@@ -34,6 +34,8 @@ Descubra quem visita, o que essa pessoa quer resolver, do que precisa para decid
 Ao construir ou revisar interfaces, aplique [os 16 critérios](references/acabamento.md). Em site existente, **antes da primeira edição**, mostre os problemas confirmados em uma mensagem com regra, arquivo, linha original e efeito. Separe hipóteses e lacunas de teste. Se o pedido for só análise, pare no diagnóstico. Se incluir correção, preserve conteúdo e conceito, resolva uma causa por vez e teste novamente.
 
 ## 2. Decidir a direção
+
+Quando o pedido citar Pinterest, design abstrato, produto em destaque, retrato editorial ou planos de vidro, leia [Matéria](references/materia.md). Use a [galeria](assets/galeria.html) para escolher a composição. Combine a aparência com o fluxo funcional adequado e mantenha as quatro demonstrações separadas dos 30 modelos exportáveis.
 
 Para acervos 3D ou pedidos que mencionem Kim Library, nextz0123 ou o endereço do catálogo, leia [Catálogo 3D e prompt](references/catalogo-3d.md) e use [Vértice](assets/estudio/vertice.html) como exemplo. Priorize a referência que a pessoa indicar. Se pedir um prompt, adapte o bloco pronto sem exigir que ela repita o briefing. Preserve as demais direções nos outros projetos.
 

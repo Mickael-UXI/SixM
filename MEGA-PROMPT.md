@@ -37,6 +37,8 @@ Centralize as informações em `assets/modelos/modelos.json`. Verifique a corres
 
 ### 4. Direção visual e referências
 
+Para design abstrato inspirado no Pinterest, leia [Matéria](sixm-v4/references/materia.md). Escolha um foco entre metal, produto, retrato e vidro. Explique como ele conduz à interação principal e confira a versão móvel. Para geração com mais de um agente, separe composição, implementação e validação. Integre as mudanças e revise as capturas antes da entrega.
+
 Para um pedido inspirado em [Kim Library](https://nextz0123.github.io/catalogo-3d/), use o [prompt de catálogo 3D](sixm-v4/references/catalogo-3d.md#prompt-para-copiar). Comece pela busca e pela exploração das peças. Use [Vértice](sixm-v4/assets/estudio/vertice.html) como exemplo local. Se o projeto só tiver fotos, ofereça uma galeria com os ângulos disponíveis. Preserve os dados, a marca e a navegação existentes.
 
 Ofereça caminho independente dos modelos. Receba marca, público, proposta de valor, conteúdo real, objetivo, referências autorizadas e restrições. Esboce duas sequências de leitura possíveis. Escolha pela tarefa do usuário, pelo custo de interação e pela força da composição. Explore minimalismo de produto, SaaS, cyberpunk, brutalismo, editorial, espacial, Bento Grid, vidro, industrial, comércio de luxo, painel empresarial e cinema. Construa uma peça visual apropriada ao negócio. Se a ação inicial for uma comparação, mostre os dados a comparar.
