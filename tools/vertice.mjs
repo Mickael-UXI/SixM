@@ -27,14 +27,35 @@ try{
   assert.ok(start.length>15000);
   await p.waitForTimeout(170);
   assert.ok(start===await signature(),'A cena se move com preferência por movimento reduzido.');
+  const scene=p.locator('#scene');
+  await scene.scrollIntoViewIfNeeded();
+  await scene.evaluate(n=>{
+    window.trace=[];
+    for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture']){
+      n.addEventListener(type,e=>window.trace.push([type,e.pointerType,e.pointerId,e.clientX,e.isPrimary]));
+    }
+  });
+  const rect=await scene.boundingBox();
+  const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+  await p.mouse.move(x,y);
+  await p.mouse.down();
+  for(let i=1;i<=5;i++){
+    await p.mouse.move(x+i*rect.width*.04,y);
+    await p.evaluate(()=>new Promise(r=>requestAnimationFrame(r)));
+  }
+  await p.mouse.up();
+  assert.ok(start!==await signature(),'Arrasto: '+JSON.stringify(await p.evaluate(()=>window.trace))+' '+errors.join('; '));
+  await scene.press('Home');assert.ok(start===await signature());
+  if(width<600){
+    const touch={pointerType:'touch',pointerId:8,isPrimary:true,clientX:x,clientY:y,button:0};
+    await scene.dispatchEvent('pointerdown',touch);
+    await scene.dispatchEvent('pointerup',{...touch,clientX:x-50});
+    assert.ok(start!==await signature(),'Deslocamento final no toque simulado');
+    await scene.press('Home');assert.ok(start===await signature());
+  }
   await p.locator('#scene').press('ArrowRight');
   assert.ok(start!==await signature(),'As setas devem alterar a orientação.');
   await click('#reset');assert.ok(start===await signature());
-  const rect=await p.locator('#scene').boundingBox();
-  await p.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
-  await p.mouse.down();await p.mouse.move(rect.x+rect.width*.7,rect.y+rect.height/2,{steps:5});await p.mouse.up();
-  assert.notEqual(start===await signature(),true,'O arrasto deve girar a peça');
-  await p.locator('#scene').press('Home');assert.ok(start===await signature());
   await click('#next');assert.equal(await p.locator('#serial').innerText(),'002');
   await click('#prev');assert.equal(await p.locator('#serial').innerText(),'001');
   await p.fill('#query','orbita');assert.equal(await p.locator('.tile').count(),2);

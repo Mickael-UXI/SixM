@@ -275,9 +275,19 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
  el('reset').onclick=()=>rotate(0);
  scene.onkeydown=e=>{if(!canvas.hidden&&['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();rotate(e.key==='Home'?0:angle+(e.key==='ArrowRight'?.2:-.2))}};
  let drag=null;
- scene.onpointerdown=e=>{if(!canvas.hidden&&e.isPrimary){scene.setPointerCapture(e.pointerId);drag={x:e.clientX,a:angle}}};
- scene.onpointermove=e=>{if(drag&&e.isPrimary&&Math.abs(e.clientX-drag.x)>2)rotate(drag.a+(e.clientX-drag.x)*.013)};
- scene.onpointercancel=scene.onlostpointercapture=scene.onpointerup=()=>{drag=null};
+ scene.onpointerdown=e=>{
+  if(canvas.hidden||!e.isPrimary||e.button!==0)return;
+  drag={id:e.pointerId,x:e.clientX,a:angle};
+  if(e.isTrusted)scene.setPointerCapture(e.pointerId);
+ };
+ function move(e){
+  if(drag?.id===e.pointerId&&Math.abs(e.clientX-drag.x)>2)rotate(drag.a+(e.clientX-drag.x)*.013);
+ }
+ function end(e){if(drag?.id===e.pointerId)drag=null}
+ scene.onpointermove=move;
+ // Ao agrupar eventos rápidos o navegador pode entregar o último deslocamento só ao soltar.
+ scene.onpointerup=e=>{move(e);end(e)};
+ scene.onpointercancel=scene.onlostpointercapture=end;
  motion.addEventListener('change',()=>{if(motion.matches){playing=false;sync()}});
  document.addEventListener('visibilitychange',sync);
  choose(0);list();sync();

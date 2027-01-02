@@ -22,6 +22,10 @@ Escolha as fontes pela tarefa. Para uma página de produto, explore Inspora, Hor
 
 > Use a SixM para criar meu catálogo com a direção visual da Kim Library. Quero busca por nome e ID, coleções com prévias, uma peça em destaque e favoritos. Mantenha minha marca e use as outras referências só onde ajudarem. Teste em 360, 390 e 1440 px.
 
+[![Vértice com busca à esquerda, Trama lunar e quatro coleções](docs/vertice-desktop.png)](docs/vertice-desktop.png)
+
+[Ver em 360 px](docs/vertice-mobile.png) · Capturas do Chromium com movimento reduzido.
+
 Abra o HTML baixado no navegador. Busque `003`, escolha **Equinócio**, arraste a peça ou use as setas. Pressione **Home** para restaurar o ângulo. Use o marcador e abra **Salvos**. As oito formas são geradas localmente. Quando o navegador bloqueia o armazenamento, a lista dura apenas até recarregar a página.
 
 A demonstração projeta curvas 3D em Canvas 2D e oferece prévias em SVG quando o Canvas está indisponível. Para um catálogo com arquivos GLB ou apenas fotos, siga a [escolha de implementação](sixm-v4/references/catalogo-3d.md#como-escolher-a-implementação).
