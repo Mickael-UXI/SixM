@@ -16,6 +16,16 @@
 
 Escolha as fontes pela tarefa. Para uma página de produto, explore Inspora, HorizonX, Land-book e SaaSpo. Para navegação e interação, experimente BoardUI, affectUI e Bencho. Consulte 60fps para movimento e Footer Design para o fim da página. O [guia de referências](sixm-v4/references/repertorio.md) traz os nove endereços, critérios de escolha e exemplos. A skill inclui o roteiro de pesquisa e criação. A consulta a exemplos atuais precisa de acesso à internet.
 
+### Catálogo 3D com a direção da Kim Library
+
+[**Copiar o prompt de catálogo 3D**](sixm-v4/references/catalogo-3d.md#prompt-para-copiar) · [Baixar a demonstração Vértice](https://github.com/Mickael-UXI/SixM/raw/refs/heads/main/sixm-v4/assets/estudio/vertice.html) · [Referência visual](https://nextz0123.github.io/catalogo-3d/)
+
+> Use a SixM para criar meu catálogo com a direção visual da Kim Library. Quero busca por nome e ID, coleções com prévias, uma peça em destaque e favoritos. Mantenha minha marca e use as outras referências só onde ajudarem. Teste em 360, 390 e 1440 px.
+
+Abra o HTML baixado no navegador. Busque `003`, escolha **Equinócio**, arraste a peça ou use as setas. Pressione **Home** para restaurar o ângulo. Use o marcador e abra **Salvos**. As oito formas são geradas localmente. Quando o navegador bloqueia o armazenamento, a lista dura apenas até recarregar a página.
+
+A demonstração projeta curvas 3D em Canvas 2D e oferece prévias em SVG quando o Canvas está indisponível. Para um catálogo com arquivos GLB ou apenas fotos, siga a [escolha de implementação](sixm-v4/references/catalogo-3d.md#como-escolher-a-implementação).
+
 ## Três maneiras de começar
 
 | Se você quer… | Faça isto | Como saber se funcionou |

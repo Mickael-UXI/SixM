@@ -50,14 +50,18 @@ input::placeholder{color:var(--muted)}
 input:focus-visible{outline-offset:2px}
 .primary{color:#0a1a2a;background:var(--ice);padding-inline:19px}
 .primaryLink{display:inline-flex;min-height:44px;align-items:center;font-size:15px;font-weight:650}.text{padding-inline:0;color:var(--ice)}
-.viewer{isolation:isolate;position:relative;min-width:0;display:grid;justify-items:center;align-content:center}
+.viewer{grid-template-columns:minmax(0,1fr);isolation:isolate;position:relative;min-width:0;display:grid;justify-items:center;align-content:center}
 .scene{position:relative;width:100%;height:clamp(360px,32vw,495px);display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse closest-side in oklch,#2c5174aa,transparent);border-radius:20px;touch-action:pan-y;cursor:grab}
 .scene:active{cursor:grabbing}
-.scene::before,.scene::after{content:"";position:absolute;inset:30% 2%;border-radius:50%;border:1px solid #8cc6ff55;border-bottom-color:#b4dcff99;transform:rotate(-23deg);z-index:-1}
-.scene::after{transform:rotate(-37deg);inset:34% 4%;opacity:.48}
+.orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.orbits ellipse{fill:none;stroke:#a8d7ff70;vector-effect:non-scaling-stroke}
 .scene canvas,.poster{position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.poster{max-width:72%}
-.controls{justify-content:center;gap:7px;padding-top:5px;flex-wrap:wrap}
+.poster{max-width:90%}
+.scene[data-static]{cursor:auto}
+button:disabled{opacity:.45;cursor:default}
+.tile canvas,.tile svg{min-width:0}
+.tile svg{width:100%;height:128px;stroke:var(--ice);fill:none}
+.controls{max-width:100%;justify-content:center;gap:7px;padding-top:5px;flex-wrap:wrap}
 .controls button{width:44px;padding:0}
 #name{font-size:15px;font-weight:650;letter-spacing:-.02em}
 #label{display:flex;align-items:center;gap:10px;justify-content:center;margin:0 0 10px}
@@ -99,6 +103,10 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
 </div>
 <div class="viewer">
 <div class="scene" id="scene" role="group" tabindex="0" aria-label="Peça em 3D. Arraste na horizontal ou use as setas para girar.">
+<svg class="orbits" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+<ellipse cx="200" cy="150" rx="191" ry="59" transform="rotate(-23 200 150)"/>
+<ellipse cx="200" cy="150" rx="180" ry="45" transform="rotate(-37 200 150)" opacity=".55"/>
+</svg>
 <svg class="poster" id="poster" viewBox="0 0 300 240" aria-hidden="true"><g fill="none" stroke="#abd3fa" stroke-width="16"><ellipse cx="150" cy="120" rx="118" ry="48" transform="rotate(-34 150 120)"/><ellipse cx="150" cy="120" rx="118" ry="48" transform="rotate(34 150 120)"/></g></svg>
 <canvas id="art" width="880" height="760" aria-hidden="true"></canvas></div>
 <div id="label" aria-live="polite"><span id="serial" class="serial">001</span><span id="name">Trama lunar</span></div>
@@ -149,14 +157,15 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
  }
  const meshes=items.map(({i})=>Array.from({length:460},(_,j)=>curve(i,2*PI*j/459)));
  const stamp=document.createElement('canvas');stamp.width=stamp.height=144;
- const ink=stamp.getContext('2d');
+ const context=c=>{try{return c.getContext('2d')}catch{return null}};
+ const ink=context(stamp);
  if(ink){
   const g=ink.createRadialGradient(54,39,2,70,71,77);
   for(const [k,col] of [[0,'#f5fbff'],[.11,'#ebf8ff'],[.25,'#98d1ff'],[.45,'#4e8cc5'],[.58,'#27537d'],[.73,'#112c48'],[.86,'#325d88'],[.94,'#afdfff'],[1,'#33597d']])g.addColorStop(k,col);
   ink.fillStyle=g;ink.beginPath();ink.arc(72,72,71,0,PI*2);ink.fill();
  }
  function draw(c,i,a){
-  const ctx=c.getContext('2d');if(!ctx||!ink)return false;
+  const ctx=context(c);if(!ctx||!ink||ctx.isContextLost?.())return false;
   const w=c.width,h=c.height,s=Math.min(w,h)/7.75,r=[.56,.36,.43,.33,.41,.29,.45,.37][i],b=.30+i*.045;
   const ca=cos(a),sa=sin(a),cb=cos(b),sb=sin(b);
   ctx.clearRect(0,0,w,h);
@@ -170,18 +179,36 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
   }
   return true;
  }
+ // SVG não herda a propriedade HTML hidden. Use o atributo e a geometria da peça ativa.
+ function still(svg,i){
+  const line=document.createElementNS(svg.namespaceURI,'polyline');
+  line.setAttribute('points',meshes[i].map(([x,y,z])=>[150+32*x,120+30*y-8*z].join(',')).join(' '));
+  line.setAttribute('fill','none');line.setAttribute('stroke','#abd3fa');
+  line.setAttribute('stroke-width','12');line.setAttribute('stroke-linejoin','round');
+  svg.replaceChildren(line);
+ }
+ const hint=scene.getAttribute('aria-label');
  function paint(){
-  el('poster').hidden=draw(canvas,index,angle);
-  if(!el('poster').hidden){
+  const ok=draw(canvas,index,angle);
+  const poster=el('poster');
+  poster.toggleAttribute('hidden',ok);
+  canvas.hidden=!ok;
+  if(!ok){
    playing=false;
-   for(const id of ['left','right','play','reset'])el(id).disabled=true;
-   scene.setAttribute('aria-label','Amostra estática. O desenho interativo não está disponível.');
+   still(poster,index);
+  }
+  if(scene.hasAttribute('data-static')===ok){
+   scene.toggleAttribute('data-static',!ok);
+   for(const id of ['left','right','play','reset'])el(id).disabled=!ok;
+   scene.setAttribute('aria-label',ok?hint:'Prévia estática. A rotação está indisponível.');
   }
  }
+ canvas.addEventListener('contextlost',e=>{e.preventDefault();paint();sync()});
+ canvas.addEventListener('contextrestored',()=>{paint();sync()});
  function tick(t){
   if(!playing||!visible||document.hidden)return;
   if(last)angle+=Math.min(50,t-last)*.00032;
-  last=t;paint();frame=requestAnimationFrame(tick);
+  last=t;paint();if(playing)frame=requestAnimationFrame(tick);else sync();
  }
  function sync(){
   cancelAnimationFrame(frame);last=0;
@@ -217,7 +244,12 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
    tile.querySelector('.line span').textContent=overview?matches.filter(x=>x.group===o.group).length+' peças':'#'+o.id;
    tile.querySelector('strong').textContent=overview?o.group:o.name;
    tile.querySelector('em').textContent=overview?matches.filter(x=>x.group===o.group).map(x=>x.name).join(' · '):o.group;
-   draw(tile.querySelector('canvas'),o.i,.47);
+   const preview=tile.querySelector('canvas');
+   if(!draw(preview,o.i,.47)){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 300 240');svg.setAttribute('aria-hidden','true');
+    still(svg,o.i);preview.replaceWith(svg);
+   }
    tile.onclick=()=>{
     if(overview){filter=o.group;list();showList()}
     else{choose(o.i);scene.focus({preventScroll:true});scene.scrollIntoView({block:'center'})}
@@ -241,9 +273,9 @@ footer{padding:23px 0 36px;border-top:1px solid var(--edge);color:var(--muted);f
  el('play').onclick=()=>{playing=!playing;sync()};
  el('left').onclick=()=>rotate(angle-.4);el('right').onclick=()=>rotate(angle+.4);
  el('reset').onclick=()=>rotate(0);
- scene.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();rotate(e.key==='Home'?0:angle+(e.key==='ArrowRight'?.2:-.2))}};
+ scene.onkeydown=e=>{if(!canvas.hidden&&['ArrowLeft','ArrowRight','Home'].includes(e.key)){e.preventDefault();rotate(e.key==='Home'?0:angle+(e.key==='ArrowRight'?.2:-.2))}};
  let drag=null;
- scene.onpointerdown=e=>{if(e.isPrimary){scene.setPointerCapture(e.pointerId);drag={x:e.clientX,a:angle}}};
+ scene.onpointerdown=e=>{if(!canvas.hidden&&e.isPrimary){scene.setPointerCapture(e.pointerId);drag={x:e.clientX,a:angle}}};
  scene.onpointermove=e=>{if(drag&&e.isPrimary&&Math.abs(e.clientX-drag.x)>2)rotate(drag.a+(e.clientX-drag.x)*.013)};
  scene.onpointercancel=scene.onlostpointercapture=scene.onpointerup=()=>{drag=null};
  motion.addEventListener('change',()=>{if(motion.matches){playing=false;sync()}});

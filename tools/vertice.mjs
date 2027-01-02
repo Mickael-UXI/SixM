@@ -15,7 +15,7 @@ try{
   p.on('pageerror',e=>errors.push(e.message));
   p.setDefaultTimeout(6000);
   const click=async selector=>width<600?p.locator(selector).tap():p.locator(selector).click();
-  const measure=()=>p.evaluate(()=>[document.documentElement,...document.querySelectorAll('main,header,section,.controls,footer,button')].filter(n=>n.getClientRects().length&&n.scrollWidth>n.clientWidth+1).map(n=>n.id||n.tagName));
+  const measure=()=>p.evaluate(()=>[document.documentElement,...document.querySelectorAll('main,header,section,.viewer,#scene,.controls,footer,button')].filter(n=>n.getClientRects().length&&n.scrollWidth>n.clientWidth+1).map(n=>n.id||n.tagName));
   const signature=()=>p.locator('#art').evaluate(c=>c.toDataURL());
   await p.goto(server.url+'vertice.html');
   await p.locator('.tile').first().waitFor();
@@ -30,6 +30,11 @@ try{
   await p.locator('#scene').press('ArrowRight');
   assert.ok(start!==await signature(),'As setas devem alterar a orientação.');
   await click('#reset');assert.ok(start===await signature());
+  const rect=await p.locator('#scene').boundingBox();
+  await p.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
+  await p.mouse.down();await p.mouse.move(rect.x+rect.width*.7,rect.y+rect.height/2,{steps:5});await p.mouse.up();
+  assert.notEqual(start===await signature(),true,'O arrasto deve girar a peça');
+  await p.locator('#scene').press('Home');assert.ok(start===await signature());
   await click('#next');assert.equal(await p.locator('#serial').innerText(),'002');
   await click('#prev');assert.equal(await p.locator('#serial').innerText(),'001');
   await p.fill('#query','orbita');assert.equal(await p.locator('.tile').count(),2);
@@ -44,14 +49,24 @@ try{
   assert.deepEqual(await measure(),[]);
   await p.locator('#scene').scrollIntoViewIfNeeded();
   await p.emulateMedia({reducedMotion:'no-preference'});
-  await click('#play');
+  const paused=await signature();await click('#play');
   const times=await p.evaluate(async()=>{
     const a=[];while(a.length<28)a.push(await new Promise(r=>requestAnimationFrame(r)));return a;
   });
+  assert.ok(paused!==await signature(),'A rotação não iniciou');
   const fps=1000*(times.length-1)/(times.at(-1)-times[0]);
   await p.emulateMedia({reducedMotion:'reduce'});
   await p.waitForFunction(()=>document.querySelector('#play').title==='Iniciar rotação');
   const stopped=await signature();await p.waitForTimeout(100);assert.ok(stopped===await signature());
+  await p.addInitScript(()=>{HTMLCanvasElement.prototype.getContext=()=>null});
+  await p.reload();
+  assert.ok(await p.locator('#poster').isVisible());
+  assert.ok(await p.locator('#art').isHidden());
+  assert.ok(await p.locator('#play').isDisabled());
+  const points=()=>p.locator('#poster polyline').getAttribute('points');
+  const first=await points();await click('#next');assert.ok(first!==await points());
+  await p.fill('#query','mare');assert.equal(await p.locator('.tile svg').count(),1);
+  assert.deepEqual(await measure(),[]);
   assert.deepEqual(errors,[]);
   console.log('Vértice',engine,width,'ok · callbacks/s',fps.toFixed(1));
   runs.push({engine,width,fps});
