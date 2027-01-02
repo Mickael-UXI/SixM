@@ -71,6 +71,19 @@ try{
     const frame=p.frameLocator('#view iframe');
     await frame.locator(selector).first().waitFor({state:'attached'});
     await frame.locator('body').evaluate(async n=>{const doc=n.ownerDocument;await doc.fonts.ready;await Promise.all([...doc.images].map(img=>img.decode()))});
+    if(key==='retrato'){
+     await frame.locator('.down').click();
+     await frame.locator('.open').first().click();
+     assert.ok(await frame.locator('#detail').isVisible());
+    }
+    if(key==='prisma'){
+     await frame.locator('#anual').click();
+     assert.equal(await frame.locator('#anual').getAttribute('aria-pressed'),'true');
+    }
+    if(key==='vertice'){
+     await frame.locator('#query').fill('003');await frame.locator('.tile').click();
+     assert.equal(await frame.locator('#serial').innerText(),'003');
+    }
     if(key==='burger'||key==='matcha'){
      await frame.locator('#adicionar').click();
      assert.ok(await frame.locator('#sacola').isVisible());

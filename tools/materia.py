@@ -8,7 +8,7 @@ demo=src/'estudio'
 def data(path):
     mime={'.webp':'image/webp','.woff2':'font/woff2','.png':'image/png'}[path.suffix]
     return 'data:'+mime+';base64,'+b64encode(path.read_bytes()).decode('ascii')
-media={p.name:data(p) for p in demo.glob('*.webp')}
+media={p.name:data(p) for p in sorted(demo.glob('*.webp'))}
 def inline(text):
     text=re.sub(r'(?:\.\./)?modelos/[\w-]+/fonts/[\w-]+\.woff2',lambda m:data(src/m[0].removeprefix('../')),text)
     text=text.replace('estudio/capa.png', 'capa.png').replace('capa.png',data(demo/'capa.png'))
@@ -25,10 +25,18 @@ for name in media: cover=cover.replace('src="estudio/'+name+'"','data-asset="'+n
 pages={}
 for name in ['prisma','vertice','retrato','sabor']:
     page=inline((demo/(name+'.html')).read_text()).replace('../galeria.html#colecao','#colecao" target="_parent')
-    page=page.replace("el('foto').src=id+'.webp'","el('foto').src=window.parent.imagens[id+'.webp']")
-    page=page.replace("if(new URLSearchParams(location.search).get('produto')==='burger')","if(parent.location.hash==='#burger')")
+    page=page.replace("el('foto').src=id+'.webp'","el('foto').src=window.fotos[id]")
+    page=page.replace("if(new URLSearchParams(location.search).get('produto')==='burger')","if(window.burgerInicial)")
+    page=page.replace('</body>',"""<script>
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.defaultPrevented||a.target==='_parent')return;
+ const el=document.getElementById(a.hash.slice(1));
+ if(el){e.preventDefault();el.scrollIntoView();el.focus({preventScroll:true})}
+});
+</script></body>""")
     pages[name]=page
-licenses='\n'.join(f.read_text() for name in ['rota','caderno','painel'] for f in (src/'modelos'/name/'fonts').glob('LICENSE*.txt') if 'instrument' not in f.name)
+licenses='\n'.join(f.read_text() for name in ['rota','caderno','painel'] for f in sorted((src/'modelos'/name/'fonts').glob('LICENSE*.txt')) if 'instrument' not in f.name)
 def js(o):return json.dumps(o,ensure_ascii=False).replace('<','\\u003c')
 text=head+'''<style>
 body:has(#view:not([hidden])){margin:0;padding:0;max-width:none}
@@ -53,7 +61,9 @@ function route(){
  view.hidden=!opened;cover.hidden=opened;
  if(opened){
   from=key;
-  frame.srcdoc=pages[id].replaceAll('src="retrato.webp"','src="'+imagens['retrato.webp']+'"').replaceAll('src="matcha.webp"','src="'+imagens['matcha.webp']+'"');
+  const data=id==='sabor'?JSON.stringify({matcha:imagens['matcha.webp'],burger:imagens['burger.webp']}):'{}';
+  const init='<script>window.fotos='+data+';window.burgerInicial='+(key==='burger')+';</scr'+'ipt>';
+  frame.srcdoc=pages[id].replace('<head>','<head>'+init).replaceAll('src="retrato.webp"','src="'+imagens['retrato.webp']+'"').replaceAll('src="matcha.webp"','src="'+imagens['matcha.webp']+'"');
   view.querySelector('a').focus();window.scrollTo(0,0);
  }else{
   frame.removeAttribute('srcdoc');
