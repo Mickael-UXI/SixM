@@ -71,8 +71,9 @@ async function run(){
   const css=':root{\n'+Object.entries(tokens).map(([k,v])=>'  --'+k+': '+v+';').join('\n')+'\n}\n';
   const [brand,title,desc,cta,section]=[b.marca,b.titulo,b.descricao,b.acao,b.secao].map(esc);
   if(b.acaoCurta!==undefined)must(clean(b.acaoCurta),'Revise a ação curta.');
-  const short=b.acaoCurta?.trim() || ([...b.acao.trim()].length>18?'Ver guia':b.acao.trim());
-  must(clean(short)&&[...short].length<=18,'Use uma ação curta com até 18 caracteres.');
+  const cabe=t=>[...t].reduce((n,c)=>n+(/[MW@%]/.test(c)?1.7:1),0)<=18;
+  const short=b.acaoCurta?.trim() || (!cabe(b.acao.trim())?'Ver guia':b.acao.trim());
+  must(clean(short)&&cabe(short),'Use uma ação curta com até 18 caracteres.');
   const label=short===b.acao?'':` aria-label="${esc(short)} · ${cta}"`;
   const social=metadados(b.urlPublica);
   const mark=art(drawing,Math.min(20,9+b.itens.length));

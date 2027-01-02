@@ -54,8 +54,12 @@ export function medirTela(){
   const st=getComputedStyle(n);
   if(st.visibility==='hidden')continue;
   if(n.matches('header,main,footer,article,section,aside,nav,figure,[role=region],.abertura,.texto,.sx-painel')){
-   const excesso=Math.max(0,-b.left,b.right-vw,n.scrollWidth-n.clientWidth);
-   secoes.push({elemento:nome(n),excesso});
+   // Uma faixa navegável pode conter mais itens do que cabem de uma vez.
+   // Meça a caixa externa sempre. Só separe a rolagem quando identificada e focável.
+   const faixa=['auto','scroll'].includes(st.overflowX)&&n.tabIndex>=0&&n.getAttribute('role')==='region'&&!!n.getAttribute('aria-label')?.trim();
+   const interno=Math.max(0,n.scrollWidth-n.clientWidth);
+   const excesso=Math.max(0,-b.left,b.right-vw,faixa?0:interno);
+   secoes.push({elemento:nome(n),excesso,rolagemInterna:faixa?interno:0});
    if(excesso>1)falha(13,n,'Excesso horizontal de '+excesso+' px');
   }
   if(n.matches('.acao,button,input[type=submit],input[type=button],[role=button]')){

@@ -5,7 +5,7 @@ Use os comandos na raiz da SixM. Guarde cada projeto, captura, briefing de clien
 ## Escolher uma estrutura
 
 1. Escreva a pergunta mais importante do visitante. Coloque no topo a resposta que ele consegue conferir. Uma calculadora deve mostrar as entradas e a unidade do resultado. Um portfólio pode começar pela obra e um seletor de projetos.
-2. Desenhe duas ordens possíveis de leitura para 390 e 1440 pixels. Compare o que a pessoa consegue fazer sem rolar, qual dado justifica a ação e qual estado muda com o primeiro toque. Evite transportar blocos de uma indústria para outra só porque o efeito é bonito.
+2. Desenhe duas ordens possíveis de leitura para 360, 390 e 1440 pixels. Compare o que a pessoa consegue fazer sem rolar, qual dado justifica a ação e qual estado muda com o primeiro toque. Evite transportar blocos de uma indústria para outra só porque o efeito é bonito.
 3. Defina uma repetição funcional e uma quebra deliberada de ritmo. Uma grade é útil na comparação de produtos equivalentes. Um texto longo pede largura de leitura, títulos, links de localização e espaço.
 4. Substitua promessas genéricas por ação e resultado verificáveis. Abra a tela mais cheia e a vazia. Se uma seção puder ser removida sem perda de informação, remova ou funde com outra.
 5. Se o pedido exigir um trabalho do zero, crie marcação própria. O gerador abaixo só serve de ponto de partida. Ele produz um guia interativo com destino local, títulos, ilustração geométrica e itens expansíveis. Um checkout, reserva ou painel com sincronização precisa de implementação específica.
@@ -23,7 +23,7 @@ node scripts/original.mjs assets/estudio/brief.json ../oficina-b cinema
 | Direção | Uso recomendado | Decisão de composição |
 | --- | --- | --- |
 | `minimal` · Apple minimalista | um produto com explicação breve | eixo central e grande área livre, sem elementos da marca de referência |
-| `saas` · SaaS premium | recurso com demonstração | texto e demonstração em paralelo |
+| `saas` · SaaS premium | recurso com demonstração | texto e demonstração no mesmo eixo |
 | `cyber` · Cyberpunk | palco digital | contraste de luz e faixa tipográfica |
 | `brutal` · Brutalismo moderno | chamadas diretas | letras compactas e bordas firmes |
 | `editorial` · Luxo editorial | autor, estúdio, história | imagem primeiro no desktop e texto serifado |
@@ -31,7 +31,7 @@ node scripts/original.mjs assets/estudio/brief.json ../oficina-b cinema
 | `bento` · Bento Grid | diferentes níveis de informação | uma área principal e duas de apoio |
 | `vidro` · Glassmorphism | produto digital com camadas | superfície translúcida sobre base legível |
 | `industrial` · Industrial futurista | ferramenta ou equipamento | grade de desenho, medidas, fonte monoespaçada |
-| `loja` · E-commerce de luxo | peça de coleção | chamada curta e produto lateral, adicione venda se pedida |
+| `loja` · E-commerce de luxo | peça de coleção | chamada curta e produto alinhado à esquerda, adicione venda se pedida |
 | `dados` · Dashboard empresarial | perguntas e estados de um produto | índice lateral na tela larga |
 | `cinema` · Portfólio cinematográfico | narrativa visual | faixa panorâmica e texto de apoio |
 

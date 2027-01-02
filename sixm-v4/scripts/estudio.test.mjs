@@ -130,3 +130,31 @@ test('a geração aplica somente as três assinaturas cadastradas',async t=>{
   }
   await assert.rejects(cli('original',brief,join(dir,'x'),'loja','invalida'));
 });
+
+test('auditoria identifica as linhas das seis regras de CSS e o tamanho real da capa',async t=>{
+  const dir=await work(t), folder=join(dir,'site');
+  await cli('original',brief,folder);
+  assert.deepEqual((await revisar(folder)).achados.filter(x=>x.regra),[]);
+  await writeFile(join(folder,'capa.png'),png(0));
+  await writeFile(join(folder,'falha.css'),[
+    '.x{min-height:100vh}', '.x{font-weight:300;}', 'button{outline:none}',
+    '.y{transition:all 2s}', '.z{box-shadow:0 0 1px black}', '.t{background:linear-gradient(red,blue)}'
+  ].join('\n'));
+  const r=await revisar(folder);
+  for(const [i,n] of [14,5,15,12,3,2].entries())
+    assert.ok(r.achados.some(x=>x.regra===n&&x.linha===i+1&&x.arquivo==='falha.css'));
+  assert.ok(r.achados.some(x=>x.regra===16&&x.linha&&x.problema.includes('3 × 3')));
+});
+test('ação comprida, nome acessível e URL da capa em subpasta',async t=>{
+  const dir=await work(t),folder=join(dir,'dest'),input=join(dir,'brief.json');
+  const data={...JSON.parse(await read(brief)),acao:'Comparar os desenhos de todas as pranchas',urlPublica:'https://example.org/loja'};
+  await writeFile(input,JSON.stringify(data));
+  await cli('original',input,folder);
+  const html=await read(join(folder,'index.html'));
+  assert.ok(html.includes('>Ver guia<span')&&html.includes('Ver guia · '+data.acao));
+  assert.ok(html.includes('https://example.org/loja/capa.png'));
+  await writeFile(input,JSON.stringify({...data,urlPublica:'javascript:alert(1)'}));
+  await assert.rejects(cli('original',input,join(dir,'ruim')));
+  await writeFile(input,JSON.stringify({...data,acaoCurta:'WWWWWWWWWWWWWWWWWW'}));
+  await assert.rejects(cli('original',input,join(dir,'largo')));
+});

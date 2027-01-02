@@ -6,9 +6,9 @@ Abra a [demonstração de assinaturas](../assets/estudio/assinaturas.html) no na
 
 | Identificador | Quando usar | Elementos adaptados | Como conferir |
 | --- | --- | --- | --- |
-| `jmapp` | Organizar tarefas ou apresentar uma ferramenta | Fundo claro com luz violeta e ciano, título de peso médio, explicação ao lado do painel | Marque as três tarefas, desmarque a primeira e confira se a pauta volta a apontar a etapa pendente. |
+| `jmapp` | Organizar tarefas ou apresentar uma ferramenta | Fundo claro com variações de violeta, título de peso médio, explicação ao lado do painel | Marque as três tarefas, desmarque a primeira e confira se a pauta volta a apontar a etapa pendente. |
 | `nullstore` | Comparar e escolher um produto digital | Violeta sobre fundo escuro pontilhado, ícones em pixels, preço destacado e família monoespaçada | Adicione o pacote pessoal. Escolha o de equipe sem confirmar. O subtotal deve permanecer em R$ 24. Troque o pacote e confira R$ 46. Retire o pacote. |
-| `drav` | Dar destaque a uma consulta curta | Composição central, fundo preto aquecido por âmbar, ilustração linear e texto de apoio de alto contraste | Mude a prioridade pelo teclado e verifique se a recomendação acompanha o valor selecionado. |
+| `drav` | Dar destaque a uma consulta curta | Bloco central alinhado à esquerda, fundo escuro aquecido por âmbar, ilustração linear e texto de apoio de alto contraste | Mude a prioridade pelo teclado e verifique se a recomendação acompanha o valor selecionado. |
 
 As referências vieram das interfaces JMApp, Null Store e Drav. O CSS, as ilustrações e os fluxos desta demonstração foram escritos para a SixM. Os exemplos não usam os servidores, cadastros, pagamentos ou modelos de IA dos projetos originais. Os três estilos são opções de personalização e ficam fora da soma de 100 visuais do catálogo.
 

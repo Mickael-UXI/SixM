@@ -48,6 +48,7 @@
  .sx .abertura{justify-items:stretch}
  .sx .central{width:min(100%,52rem);margin-inline:auto}
  .sx .invertida .arte,.sx .filme .arte{grid-row:1}
+ .sx .invertida .arte svg{max-height:34svh}
  .sx :is(.invertida,.dupla,.tecnico,.vidro,.faixa,.mosaico){--titulo:clamp(3rem,6vw,7.5rem)}
  .sx .dupla .arte,.sx .tecnico .arte{max-width:42rem}
  .sx .mosaico,.sx .tabela{grid-template-columns:minmax(0,3fr) minmax(0,2fr);--titulo:clamp(2.5rem,4vw,6rem)}

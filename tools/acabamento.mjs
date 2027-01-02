@@ -42,6 +42,16 @@ try{
     return !!(get('title')&&get('description')&&im.naturalWidth===1200&&im.naturalHeight===630);
    });
    if(!og)report.erros.push([id,width,'capa ou metadado ausente']);
+   if(id==='botica'&&width<600){
+    const rail=p.locator('#rail');
+    await rail.evaluate(n=>n.scrollTo({left:n.scrollWidth,behavior:'instant'}));
+    await p.waitForFunction(()=>{
+     const rail=document.querySelector('#rail');
+     const b=rail.querySelector('li:last-child').getBoundingClientRect();
+     return b.left>=-1&&b.right<=innerWidth+1&&window.scrollX===0;
+    });
+    item.ultimoProdutoVisivel=true;
+   }
    if(tipo==='catalogo')continue;
    if(tipo==='assinatura')assert.equal(await p.locator('body').getAttribute('data-assinatura'),id);
    if(tipo==='assinatura'||id==='editorial')await p.screenshot({path:out+'/tela-'+id+'-'+width+'.png',fullPage:true,animations:'disabled'});
